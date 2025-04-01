@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portafolio - Esteban Jara</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #333333;
+        color: #fff;
+        font-family: "Snell Roundhand", cursive;
+        position: relative;
+      }
+
+      .container {
+        text-align: center;
+      }
+
+      h1 {
+        font-size: 4rem;
+        font-weight: normal;
+      }
+
+      /* Estilos para los bloques de luces */
+      .bloque-inferior-izquierda {
+        width: 343px;
+        height: 318px;
+        position: absolute;
+        left: 0px;
+        top: 514px;
+        background: #d9d9d9;
+        box-shadow: 322.8px 322.8px 322.8px;
+        filter: blur(322.8px);
+      }
+
+      .bloque-superior-derecha {
+        width: 343px;
+        height: 318px;
+        position: absolute;
+        left: 1054px;
+        top: -49px;
+        background: #d9d9d9;
+        box-shadow: 322.8px 322.8px 322.8px;
+        filter: blur(322.8px);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Bloques de luces -->
+    <div class="bloque-inferior-izquierda"></div>
+    <div class="bloque-superior-derecha"></div>
+
+    <!-- Contenedor del texto -->
+    <div class="container fade-out">
+      <h1>Esteban Jara</h1>
+    </div>
+
+    <script>
+
+
+
+
+
+
+
+      // Verificar si hay una URL almacenada en sessionStorage
+      const urlAnterior = sessionStorage.getItem("redireccion");
+      setTimeout(function() {
+    // Antes de redirigir, establece la bandera para saber que viene de la landing
+    localStorage.setItem('redirected_from_landing', 'true');
+    // Redirigir a /home/
+    window.location.href = '/home/';
+  }, 3000); // Redirige después de 3 segundos
+    </script>
+  </body>
+</html>

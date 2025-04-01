@@ -1,0 +1,790 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Vibes:wght@400&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Zain:wght@200;300;400;700;800&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      body {
+        margin: 0;
+        font-family: "Zain", sans-serif;
+        background-color: #333;
+        color: #fff;
+        overflow-x: hidden; /* Oculta el desbordamiento horizontal */
+        overflow-y: auto; /* Permite el desplazamiento vertical */
+      }
+
+      .rectangle-div {
+        width: 343px; /* Ancho ajustado a 343px */
+        height: 180px; /* Altura ajustada a 318px */
+        position: absolute; /* Posiciona el div de manera absoluta */
+        top: 0; /* Lo coloca en la parte superior */
+        left: 0; /* Lo coloca en la parte izquierda */
+        background: rgba(
+          255,
+          255,
+          255,
+          0.6
+        ); /* Un color blanco suave con 60% de opacidad */
+        filter: blur(180px); /* Ajusta el desenfoque para el efecto de brillo */
+        z-index: -1; /* Asegura que esté detrás de otros elementos */
+      }
+
+      .header {
+        text-align: center;
+        margin-top: 10px;
+        background-color: transparent;
+        transition: background-color 0.3s ease; /* Transición suave */
+      }
+
+      .header h1 {
+        font-size: 40px;
+        font-family: "Vibes", cursive;
+        color: #fff;
+        text-shadow: 0px 5px 5px rgba(0, 0, 0, 0.25);
+      }
+
+      .navigation {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: transparent; /* Fondo transparente inicialmente */
+        padding: 10px 0;
+        transition: background-color 0.3s ease; /* Transición suave */
+      }
+
+      /* Cuando la página se desplaza hacia abajo */
+      .header.scrolled,
+      .navigation.scrolled {
+        background-color: rgba(0, 0, 0, 0.8); /* Fondo oscuro con opacidad */
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); /* Sombra para resaltar el efecto */
+      }
+
+      .navigation a {
+        margin: 0 15px;
+        font-size: 24px;
+        text-decoration: none;
+        color: #fff;
+      }
+
+      .navigation a:hover {
+        text-decoration: underline;
+      }
+
+      .container {
+        display: flex;
+        flex-wrap: wrap; /* Permite que los elementos se ajusten a nuevas líneas si es necesario */
+        justify-content: center; /* Centra el contenido en pantallas pequeñas */
+        padding: 20px; /* Reduce el padding para pantallas pequeñas */
+        width: 100%; /* Usa el 100% del ancho disponible */
+        max-width: 900px; /* Mantiene un límite en pantallas grandes */
+        margin: 0 auto;
+        align-items: center;
+      }
+
+      .text-block {
+        flex-grow: 1;
+        max-width: 60%;
+      }
+
+      .text-block h2 {
+        font-size: 60px;
+        margin-bottom: 5px;
+      }
+
+      .text-block p {
+        font-size: 30px;
+        font-weight: 200;
+        margin-top: 10px;
+      }
+
+      .x {
+        color: #d27373;
+      }
+      .p {
+        color: #695e5e;
+      }
+      .e {
+        color: #fff;
+      }
+      .r {
+        color: #93ffb9;
+      }
+      .i {
+        color: #edcc93;
+      }
+      .e1 {
+        color: #6f6f6f;
+      }
+      .n {
+        color: #ff9deb;
+      }
+      .c {
+        color: #ad7ca3;
+      }
+      .e2 {
+        color: #f3b66c;
+      }
+      .s {
+        color: #9d9d9d;
+      }
+
+      .experiences {
+        font-size: 46px;
+        font-weight: bold;
+        margin-top: -40px;
+      }
+
+      .social-icons {
+        margin-top: 20px;
+      }
+
+      .social-icons a {
+        margin-right: 15px;
+        color: #fff;
+        font-size: 30px;
+        text-decoration: none;
+      }
+
+      .image-container {
+        width: 35%;
+        height: auto;
+        min-width: 300px;
+      }
+
+      .image-container img {
+        width: 100%; /* Ajusta la imagen al 100% del contenedor */
+        max-width: 230px; /* Establece un ancho máximo para pantallas más grandes */
+        border-radius: 20px;
+        object-fit: cover;
+        margin-left: 0; /* Ajusta el margen en pantallas pequeñas */
+      }
+
+      /* Nuevos bloques para "Brands", "Recents" y Trabajos */
+      .brands {
+        text-align: center;
+        margin-top: 50px;
+      }
+
+      .title-section {
+        position: relative;
+        padding: 10px 70px;
+        border-radius: 50px;
+        display: inline-block;
+        margin: 0 auto;
+        margin-bottom: 60px;
+        z-index: 1; /* Asegura que el texto esté sobre el pseudo-elemento */
+      }
+      .title-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('{% static "images/titlegrain.png" %}');
+        background-size: cover;
+        background-position: center;
+        border-radius: 50px;
+        z-index: -1; /* Coloca el pseudo-elemento detrás del texto */
+        transform: rotate(-10deg); /* Aplica la rotación deseada a la imagen */
+      }
+
+      .title-section h2 {
+        font-family: "Zain", sans-serif; /* Aplica la fuente que usas en el resto del sitio */
+        color: white;
+        margin: 0;
+        text-align: center; /* Centra el texto */
+        font-size: 25px;
+      }
+
+      .dots {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .dot {
+        width: 20px;
+        height: 20px;
+        background-color: #fff;
+        border-radius: 50%;
+        animation: blink 1.5s infinite ease-in-out;
+      }
+
+      .dot:nth-child(1) {
+        animation-delay: 0s;
+      }
+
+      .dot:nth-child(2) {
+        animation-delay: 0.3s;
+      }
+
+      .dot:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+
+      .dot:nth-child(4) {
+        animation-delay: 0.9s;
+      }
+
+      .dot:nth-child(5) {
+        animation-delay: 1.2s;
+      }
+
+      .dot:nth-child(6) {
+        animation-delay: 1.5s;
+      }
+
+      .recents {
+        text-align: center;
+        margin: 50px 0 20px 0;
+        font-size: 25px; /* Ajusta el tamaño de la fuente según tu preferencia */
+      }
+
+      .trabajos {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        margin-bottom: 50px;
+      }
+
+      .trabajo {
+        background-color: #555;
+        border-radius: 15px;
+        width: 80%;
+        max-width: 900px;
+        height: 250px;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        padding: 20px;
+        position: relative; /* Asegúrate de que esto esté presente */
+        overflow: hidden; /* Para evitar que el video se salga del contenedor */
+        transition: transform 0.3s ease; /* Añade una transición suave */
+      }
+
+      .trabajo video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 15px;
+        object-fit: cover;
+        opacity: 0.7;
+        transition: opacity 0.3s ease;
+      }
+      .trabajo:hover {
+        transform: scale(1.05); /* Agranda la tarjeta un poco al hacer hover */
+      }
+
+      .trabajo:hover video {
+        opacity: 1;
+      }
+
+      .trabajo button {
+        background-color: transparent;
+        border: 2px solid #fff;
+        padding: 10px 20px;
+        border-radius: 30px;
+        color: #fff;
+        z-index: 1;
+        position: absolute; /* Cambiar a absolute */
+        bottom: 20px; /* Asegura que esté en la parte inferior */
+        right: 20px; /* Asegura que esté en la parte derecha */
+        cursor: pointer;
+      }
+
+      .trabajo button:hover {
+        background-color: #fff;
+        color: #333;
+      }
+
+      /* Sección de "Let's connect" */
+      .connect {
+        text-align: center;
+        margin: 50px 0;
+      }
+      .gradient-background {
+        pointer-events: none;
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        transition: background 0.3s ease;
+      }
+      .connect input {
+        width: 300px;
+        padding: 10px;
+        border-radius: 20px;
+        border: 1px solid #fff;
+        margin-bottom: 10px;
+        background-color: transparent;
+        color: #fff;
+      }
+
+      .connect button {
+        display: block;
+        margin: 10px auto;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 30px;
+        background-color: #fff;
+        color: #333;
+        cursor: pointer;
+      }
+
+      .connect button:hover {
+        background-color: #333;
+        color: #fff;
+        border: 2px solid #fff;
+      }
+
+      .check-for-more {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: -5px; /* Centra el contenedor horizontalmente en la página */
+      }
+
+      .check-for-more button {
+        padding: 10px 20px;
+        border-radius: 30px;
+        background-color: transparent;
+        color: white;
+        border: none;
+        cursor: pointer;
+        z-index: 1; /* Asegura que el botón esté por encima de la imagen */
+        position: relative; /* Para mantener el botón por encima de la imagen */
+        transition: color 0.3s ease; /* Transición suave para el cambio de color */
+      }
+
+      .check-for-more img.circle-doodle {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 150px;
+        height: auto;
+        z-index: 0;
+        opacity: 0.7; /* Imagen parcialmente visible */
+        transition: opacity 0.3s ease, transform 0.3s ease; /* Transiciones suaves */
+        pointer-events: none; /* La imagen no debe interferir con el botón */
+      }
+
+      /* Al hacer hover en el contenedor, cambia la imagen y el texto */
+      .check-for-more:hover .circle-doodle {
+        opacity: 1; /* La imagen se vuelve completamente visible */
+        transform: translate(-50%, -50%) scale(1.1); /* La imagen crece ligeramente */
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          flex-wrap: nowrap;
+          justify-content: space-between;
+          padding: 20px;
+        }
+
+        .trabajo {
+          height: 200px;
+        }
+
+        .text-block {
+          flex-grow: 1;
+          max-width: 60%;
+          text-align: left;
+        }
+
+        .image-container {
+          width: 35%;
+          min-width: 200px;
+          height: auto;
+        }
+
+        .image-container img {
+          width: 100%;
+          border-radius: 10px;
+        }
+
+        .text-block h2 {
+          font-size: 40px;
+        }
+
+        .text-block p,
+        .experiences {
+          font-size: 24px;
+        }
+      }
+
+      /* Footer */
+      .footer {
+        padding: 20px 0;
+        background-color: #222;
+        color: #ccc;
+        border-top: 1px solid #555;
+      }
+
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .footer-icons a {
+        margin-right: 15px;
+        font-size: 24px;
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .footer-icons a:hover {
+        color: #999;
+      }
+
+      .footer-copyright p {
+        font-size: 14px;
+        margin: 0;
+        color: #ccc;
+      }
+
+      .recents .title-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('{% static "images/titlegrain.png" %}');
+        background-size: cover;
+        background-position: center;
+        border-radius: 50px;
+        z-index: -1;
+        transform: rotate(8deg); /* Aplica la rotación de 101.78 grados */
+      }
+
+      .recents .title-section h2 {
+        font-size: 25px; /* Ajusta el tamaño de la fuente según tu preferencia */
+        font-family: "Zain", sans-serif;
+        color: white;
+        margin: 0;
+        text-align: center;
+      }
+
+      /* Asegurarse que las redes estén alineadas en móviles */
+      @media (max-width: 768px) {
+        .footer-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .footer-icons {
+          margin-bottom: 10px;
+        }
+      }
+      /* Animación para los dots */
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 0.2;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.2);
+        }
+      }
+      .cartel-img {
+        width: 100px; /* Ajusta el tamaño del cartel */
+        height: auto; /* Mantén la proporción del cartel */
+        display: block;
+        object-fit: contain; /* Asegura que la imagen se ajuste sin deformarse */
+        margin-right: -100px;
+      }
+
+      .dots-cartel-container {
+        display: flex;
+        justify-content: center;
+        align-items: center; /* Alinea verticalmente en el centro */
+        gap: 10px; /* Espacio entre los puntos y el cartel */
+      }
+    </style>
+  </head>
+  <body>
+    <div class="gradient-background"></div>
+
+    <div class="rectangle-div"></div>
+    <!-- Div que estará en la esquina superior izquierda -->
+
+    <div class="header">
+      <h1>esteban</h1>
+    </div>
+
+    <div class="navigation">
+      <a href="{% url 'about_page' %}">About</a>
+      <a href="{% url 'experience_page' %}">Experience</a>
+      <a href="{% url 'studies_page' %}">Studies</a>
+    </div>
+
+    <div class="container">
+      <div class="text-block">
+        <h2>esteban jara</h2>
+        <p>digital</p>
+        <div class="experiences">
+          <span class="e">e</span>
+          <span class="x">x</span>
+          <span class="p">p</span>
+          <span class="e1">e</span>
+          <span class="r">r</span>
+          <span class="i">i</span>
+          <span class="e2">e</span>
+          <span class="n">n</span>
+          <span class="c">c</span>
+          <span class="e2">e</span>
+          <span class="s">s</span>
+        </div>
+
+        <div class="social-icons">
+          <a href="https://www.instagram.com/manu.noceda/"
+            ><i class="fab fa-instagram"></i
+          ></a>
+          <a href="https://www.linkedin.com/in/estebanjaran/"
+            ><i class="fab fa-linkedin"></i
+          ></a>
+          <a href="#"><i class="fab fa-dribbble"></i></a>
+          <a href="https://github.com/stiv89"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+
+      <div class="image-container">
+        <img
+          src="{% static 'images/esteban.png' %}"
+          alt="Esteban en la naturaleza"
+        />
+      </div>
+    </div>
+
+    <!-- Bloque Brands -->
+    <div class="brands">
+      <div class="title-section">
+        <h2>Brands</h2>
+      </div>
+
+      <div class="dots-cartel-container">
+        <div class="dots">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+
+        <!-- Aquí agregamos el cartel -->
+        <div class="cartel">
+          <img
+            src="{% static 'images/cartel.png' %}"
+            alt="Cartel"
+            class="cartel-img"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección Recents -->
+    <div class="recents">
+      <div class="title-section">
+        <h2>Recents</h2>
+      </div>
+    </div>
+
+    <!-- Trabajos con video -->
+    <div class="trabajos">
+      <div class="trabajo">
+        <video
+          src="{% static 'videos/trabajo1.mp4' %}"
+          muted
+          preload="auto"
+        ></video>
+        <a href="{% url 'experience_page' %}?project_id=1">
+          <button>take a look</button>
+        </a>
+      </div>
+
+      <div class="trabajo">
+        <video
+          src="{% static 'videos/trabajo2.mp4' %}"
+          muted
+          preload="auto"
+        ></video>
+        <a href="{% url 'experience_page' %}?project_id=2">
+          <button>take a look</button>
+        </a>
+      </div>
+    </div>
+
+    <div class="check-for-more">
+      <a href="{% url 'experience_page' %}">
+        <button>check more</button>
+      </a>
+      <img
+        src="{% static 'images/circle-doodle.png' %}"
+        alt="Circle doodle"
+        class="circle-doodle"
+      />
+    </div>
+
+    <!-- Sección de Connect -->
+    <form id="emailForm" method="POST">
+      {% csrf_token %}
+      <div class="connect">
+        <p>Let's connect</p>
+        <input
+          type="email"
+          name="email"
+          id="emailInput"
+          placeholder="Enter your email"
+          required
+        />
+        <button type="submit">Send</button>
+        <div
+          id="emailSentMessage"
+          style="display: none; color: lightgreen; margin-top: 10px"
+        >
+          ¡Email enviado!
+        </div>
+        <div
+          id="emailErrorMessage"
+          style="display: none; color: red; margin-top: 10px"
+        >
+          Error al enviar el correo.
+        </div>
+      </div>
+    </form>
+
+    <!-- Pie de página con redes sociales -->
+    <div class="footer">
+      <div class="footer-content">
+        <!-- Iconos sociales -->
+        <div class="footer-icons">
+          <a href="https://www.instagram.com/manu.noceda/"
+            ><i class="fab fa-instagram"></i
+          ></a>
+          <a href="https://www.linkedin.com/in/estebanjaran/"
+            ><i class="fab fa-linkedin"></i
+          ></a>
+          <a href="#"><i class="fab fa-dribbble"></i></a>
+          <a href="https://github.com/stiv89"><i class="fab fa-github"></i></a>
+        </div>
+        <!-- Texto de derechos reservados -->
+        <div class="footer-copyright">
+          <p>©2024 Esteban Jara. All Rights Reserved.</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+  // Detectar si la página fue recargada
+  if (performance.navigation.type === performance.navigation.TYPE_RELOAD) {
+    // Si es una recarga, entonces redirigimos a la landing
+    if (localStorage.getItem('redirected_from_landing') === 'true') {
+      // Si ya hemos redirigido desde la landing, no redirigimos de nuevo
+      localStorage.removeItem('redirected_from_landing');
+    } else {
+      // Si no ha sido redirigido, enviarlo a la landing ("/")
+      window.location.href = '/';
+    }
+  }
+
+      document.querySelectorAll(".trabajo").forEach((trabajo) => {
+        const video = trabajo.querySelector("video");
+        trabajo.addEventListener("mouseenter", () => {
+          video.currentTime = 0;
+          video.play();
+        });
+        trabajo.addEventListener("mouseleave", () => {
+          video.pause();
+          video.currentTime = 0;
+        });
+      });
+      document
+        .getElementById("emailForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault(); // Evita que la página se recargue
+
+          const formData = new FormData(this); // Obtiene los datos del formulario
+          const emailSentMessage = document.getElementById("emailSentMessage");
+          const emailErrorMessage =
+            document.getElementById("emailErrorMessage");
+
+          fetch("{% url 'send_email' %}", {
+            method: "POST",
+            headers: {
+              "X-CSRFToken": document.querySelector(
+                "[name=csrfmiddlewaretoken]"
+              ).value,
+            },
+            body: formData,
+          })
+            .then((response) => response.json())
+            .then((data) => {
+              if (data.success) {
+                // Muestra el mensaje de éxito
+                emailSentMessage.style.display = "block";
+                emailErrorMessage.style.display = "none";
+              } else {
+                // Muestra el mensaje de error
+                emailSentMessage.style.display = "none";
+                emailErrorMessage.style.display = "block";
+              }
+
+              // Oculta los mensajes después de 3 segundos
+              setTimeout(function () {
+                emailSentMessage.style.display = "none";
+                emailErrorMessage.style.display = "none";
+              }, 3000);
+            })
+            .catch((error) => {
+              console.error("Error:", error);
+              emailSentMessage.style.display = "none";
+              emailErrorMessage.style.display = "block";
+            });
+        });
+
+      const gradientDiv = document.querySelector(".gradient-background");
+
+      // Verificamos si el ancho de la pantalla es mayor a 768px
+      if (window.innerWidth > 768) {
+        // Función que se ejecuta cada vez que el cursor se mueve
+        function updateGradient(event) {
+          // Obtenemos las coordenadas del cursor
+          const x = event.clientX;
+          const y = event.clientY;
+
+          // Actualizamos el estilo del fondo para que el gradiente siga al cursor con un color blanco
+          gradientDiv.style.background = `radial-gradient(600px at ${x}px ${y}px, rgba(255, 255, 255, 0.15), transparent 80%)`;
+        }
+
+        // Escucha el evento de movimiento del cursor en toda la página
+        document.addEventListener("mousemove", updateGradient);
+      }
+      
+    </script>
+  </body>
+</html>

@@ -1,0 +1,272 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Vibes:wght@400&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Zain:wght@200;300;400;700;800&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+html, body {
+    width: 100%; /* Asegura que el ancho esté limitado al 100% */
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden; /* Oculta el desbordamiento horizontal */
+}
+
+      body {
+        margin: 0;
+        font-family: "Zain", sans-serif;
+        background-color: #333;
+        color: #fff;
+        flex: 1;
+        overflow-x: hidden; /* Oculta el desbordamiento horizontal */
+        overflow-y: auto; /* Permite el desplazamiento vertical */
+      }
+
+      .rectangle-div {
+        width: 343px;
+        height: 180px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        background: rgba(255, 255, 255, 0.6);
+        filter: blur(180px);
+        z-index: -1;
+      }
+
+      .header {
+        text-align: center;
+        margin-top: 10px;
+        background-color: transparent;
+        transition: background-color 0.3s ease;
+      }
+
+      .header h1 {
+        font-size: 40px;
+        font-family: "Vibes", cursive;
+        color: #fff;
+        text-shadow: 0px 5px 5px rgba(0, 0, 0, 0.25);
+      }
+
+      .header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .navigation {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: transparent;
+        padding: 10px 0;
+        transition: background-color 0.3s ease;
+      }
+
+      .header.scrolled,
+      .navigation.scrolled {
+        background-color: rgba(0, 0, 0, 0.8);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .navigation a {
+        margin: 0 15px;
+        font-size: 24px;
+        text-decoration: none;
+        color: #fff;
+      }
+
+      .navigation a:hover {
+        text-decoration: underline;
+      }
+
+      .container {
+    flex: 1; /* Esto asegura que el contenedor crezca para ocupar el espacio disponible */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+      .text-block {
+        flex-grow: 1;
+        max-width: 60%;
+      }
+
+      .text-block h2 {
+        font-size: 60px;
+        margin-bottom: 5px;
+      }
+
+      .text-block p {
+        font-size: 30px;
+        font-weight: 200;
+        margin-top: 10px;
+      }
+
+      .image-container {
+        width: 35%;
+        height: auto;
+        min-width: 300px;
+      }
+
+      .image-container img {
+    width: 100%; /* Asegura que la imagen se ajuste completamente al contenedor */
+    max-width: 100%; /* Evita que la imagen exceda el contenedor */
+    margin-left: 0; /* Elimina el margen que podría estar causando el desplazamiento */
+}
+
+.footer {
+    width: 100%; /* Asegura que abarque todo el ancho */
+    background-color: #222;
+    color: #ccc;
+    border-top: 1px solid #555;
+    padding: 20px 0;
+    flex-shrink: 0; /* Asegura que el footer no se encoja */
+    text-align: center;
+}
+
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .footer-icons a {
+        margin-right: 15px;
+        font-size: 24px;
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .footer-icons a:hover {
+        color: #999;
+      }
+
+      .footer-copyright p {
+        font-size: 14px;
+        margin: 0;
+        color: #ccc;
+      }
+
+      .navigation a.active {
+        text-decoration: underline;
+      }
+      @media (max-width: 768px) {
+        .container {
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+    }
+
+        .text-block {
+          max-width: 100%; /* Permite que el bloque de texto ocupe todo el ancho */
+          text-align: center; /* Centra el texto */
+        }
+
+        .image-container {
+          width: 100%; /* Asegura que el contenedor de la imagen ocupe todo el ancho disponible */
+          margin-top: 20px; /* Añade margen para separar la imagen del texto */
+        }
+
+        .image-container img {
+        width: 100%; /* Asegura que la imagen no cause desplazamiento */
+        max-width: 100%;
+    }
+      }
+      @media (max-width: 768px) {
+        .text-block h2 {
+          font-size: 40px; /* Reduce el tamaño de la cabecera en pantallas pequeñas */
+        }
+
+        .text-block p {
+          font-size: 18px; /* Ajusta el tamaño del párrafo para pantallas pequeñas */
+        }
+      }
+
+      @media (max-width: 768px) {
+        .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+        .footer-icons {
+          margin-bottom: 10px; /* Añade un pequeño margen debajo de los íconos */
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="rectangle-div"></div>
+
+    <div class="header">
+      <a href="{% url 'home' %}"><h1>esteban</h1></a>
+    </div>
+
+    <div class="navigation">
+      <a
+        href="{% url 'about_page' %}"
+        class="{% if request.resolver_match.url_name == 'about_page' %}active{% endif %}"
+        >About</a
+      >
+      <a
+        href="{% url 'experience_page' %}"
+        class="{% if request.resolver_match.url_name == 'experience_page' %}active{% endif %}"
+        >Experience</a
+      >
+      <a
+        href="{% url 'studies_page' %}"
+        class="{% if request.resolver_match.url_name == 'studies_page' %}active{% endif %}"
+        >Studies</a
+      >
+    </div>
+
+    <div class="container">
+      <div class="text-block">
+        <h2>About Esteban Jara</h2>
+        <p>
+          Esteban Jara is a digital designer and engineering student passionate about
+          technology and creativity. With experience in various projects,
+          Esteban combines design and functionality to create impactful digital
+          solutions.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="footer-content">
+        <div class="footer-icons">
+          <a href="https://www.instagram.com/manu.noceda/"
+            ><i class="fab fa-instagram"></i
+          ></a>
+          <a href="https://www.linkedin.com/in/estebanjaran/"
+            ><i class="fab fa-linkedin"></i
+          ></a>
+          <a href="#"><i class="fab fa-dribbble"></i></a>
+          <a href="https://github.com/stiv89"><i class="fab fa-github"></i></a>
+        </div>
+        <div class="footer-copyright">
+          <p>©2024 Esteban Jara. All Rights Reserved.</p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

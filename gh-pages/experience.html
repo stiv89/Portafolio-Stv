@@ -1,0 +1,642 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Vibes:wght@400&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Zain:wght@200;300;400;700;800&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Zain", sans-serif;
+        background-color: #333;
+        color: #fff;
+        flex: 1;
+      }
+
+      .rectangle-div {
+        width: 343px;
+        height: 180px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        background: rgba(255, 255, 255, 0.6);
+        filter: blur(180px);
+        z-index: -1;
+      }
+
+      .header {
+        text-align: center;
+        margin-top: 10px;
+        background-color: transparent;
+        transition: background-color 0.3s ease;
+      }
+
+      .header h1 {
+        font-size: 40px;
+        font-family: "Vibes", cursive;
+        color: #fff;
+        text-shadow: 0px 5px 5px rgba(0, 0, 0, 0.25);
+      }
+
+      .header a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .navigation {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: transparent;
+        padding: 10px 0;
+        transition: background-color 0.3s ease;
+      }
+
+      .header.scrolled,
+      .navigation.scrolled {
+        background-color: rgba(0, 0, 0, 0.8);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .navigation a {
+        margin: 0 15px;
+        font-size: 24px;
+        text-decoration: none;
+        color: #fff;
+      }
+
+      .navigation a.active {
+        text-decoration: underline;
+      }
+
+      .container {
+    width: 100%; /* Asegura que el contenedor ocupe el 100% del ancho */
+    padding: 20px;
+    box-sizing: border-box; /* Incluye padding en el tamaño total */
+    margin: 0 auto;
+    text-align: center;
+}
+
+      .text-block {
+    width: 100%; /* Asegura que el contenedor ocupe todo el ancho disponible */
+    max-width: 100%; /* Evita desbordamientos */
+    text-align: center; /* Centra el texto */
+    padding: 20px;
+}
+      .text-block h2 {
+        font-size: 48px;
+        margin-bottom: 10px;
+      }
+
+      .text-block p {
+        font-size: 20px;
+        font-weight: 200;
+        margin-top: 10px;
+        line-height: 1.6;
+      }
+
+      .image-container {
+        width: 35%;
+        height: auto;
+        min-width: 300px;
+      }
+
+      .image-container img {
+        width: 400px;
+        border-radius: 20px;
+        object-fit: cover;
+        margin-left: -20px;
+      }
+
+      .footer {
+        padding: 20px 0;
+        background-color: #222;
+        color: #ccc;
+        border-top: 1px solid #555;
+        flex-shrink: 0;
+      }
+
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .footer-icons a {
+        margin-right: 15px;
+        font-size: 24px;
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .footer-icons a:hover {
+        color: #999;
+      }
+
+      .footer-copyright p {
+        font-size: 14px;
+        margin: 0;
+        color: #ccc;
+      }
+
+      .recents {
+        text-align: center;
+        margin: 50px 0 20px 0;
+        font-size: 25px;
+      }
+
+      .recents .title-section {
+        position: relative;
+        padding: 10px 70px;
+        border-radius: 50px;
+        display: inline-block;
+        margin: 0 auto;
+        margin-bottom: 60px;
+        z-index: 1;
+      }
+
+      .recents .title-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('{% static "images/titlegrain.png" %}');
+        background-size: cover;
+        background-position: center;
+        border-radius: 50px;
+        z-index: -1;
+        transform: rotate(8deg);
+      }
+
+      .recents .title-section h2 {
+        font-size: 25px;
+        font-family: "Zain", sans-serif;
+        color: white;
+        margin: 0;
+        text-align: center;
+      }
+
+      .trabajos {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        margin-bottom: 50px;
+      }
+
+      .trabajo {
+        background-color: #555;
+        border-radius: 15px;
+        width: 80%;
+        max-width: 900px;
+        height: 250px;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        padding: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .trabajo video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 15px;
+        object-fit: cover;
+        opacity: 0.7;
+        transition: opacity 0.3s ease;
+      }
+
+      .trabajo:hover video {
+        opacity: 1;
+      }
+
+      .trabajo button {
+        background-color: transparent;
+        border: 2px solid #fff;
+        padding: 10px 20px;
+        border-radius: 30px;
+        color: #fff;
+        z-index: 1;
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        cursor: pointer;
+      }
+
+      .trabajo button:hover {
+        background-color: #fff;
+        color: #333;
+      }
+
+      /* Estilos para el modal */
+      .modal {
+        display: none; /* Oculto por defecto */
+        position: fixed;
+        z-index: 100; /* Asegurarse de que esté por encima de otros elementos */
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7); /* Fondo semi-transparente */
+        justify-content: center;
+        align-items: center;
+      }
+
+      .modal-content {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        width: 80%;
+        max-width: 800px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative; /* Para posicionar la 'X' */
+      }
+      .modal-title {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 20px;
+        text-align: center;
+        color: #000;
+      }
+      .close {
+        position: absolute;
+        color: #000;
+        top: 20px;
+        right: 20px;
+        font-size: 24px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .close:hover,
+      .close:focus {
+        color: #000;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      @media (max-width: 768px) {
+        .container {
+        padding: 20px; /* Ajusta el padding para pantallas pequeñas */
+        text-align: center; /* Centra todo el contenido */
+    }
+
+        .text-block {
+          max-width: 100%; /* Asegura que el bloque de texto ocupe todo el ancho */
+          text-align: center;
+        }
+
+        .text-block h2 {
+        font-size: 36px; /* Reduce aún más el tamaño del texto en pantallas pequeñas */
+    }
+
+        .text-block p {
+          font-size: 18px; /* Reduce el tamaño del párrafo para mejor lectura */
+        }
+
+        .image-container img {
+          width: 100%; /* Asegura que la imagen ocupe todo el ancho en pantallas pequeñas */
+          max-width: 230px; /* Limita el ancho máximo de la imagen */
+          margin-left: 0;
+        }
+
+        .trabajos {
+          gap: 20px; /* Reduce el espacio entre los trabajos en pantallas pequeñas */
+        }
+
+        .trabajo {
+          height: 200px; /* Reduce la altura de los videos en pantallas pequeñas */
+        }
+
+        .recents .title-section h2 {
+          font-size: 20px; /* Ajusta el tamaño del texto en la sección "Recents" */
+        }
+      }
+
+      @media (max-width: 768px) {
+        .modal-content {
+          width: 90%; /* Ajusta el ancho del modal en pantallas pequeñas */
+          max-width: 300px;
+          padding: 15px; /* Reduce el padding para pantallas pequeñas */
+        }
+      }
+
+      .modal-content {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        width: 80%;
+        max-width: 800px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .slideshow {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        height: 200px;
+        margin-bottom: 20px;
+      }
+
+      .slide {
+        flex: 1;
+        margin: 10px;
+        background-color: #eee;
+        border: 2px solid black;
+        border-radius: 20px;
+        transition: flex 0.5s ease;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 40px;
+      }
+
+      .slide:hover {
+        flex: 3;
+      }
+
+      .slide-info {
+        text-align: center;
+        width: 100%;
+        color: #000;
+      }
+
+      #slide-title {
+        font-size: 24px;
+        font-weight: bold;
+      }
+
+      #slide-description {
+        margin-top: 10px;
+        font-size: 16px;
+      }
+
+      .website-link {
+        margin-top: 20px;
+        display: block;
+        color: blue;
+        text-decoration: none;
+        text-align: right;
+      }
+      .website-link:hover {
+        text-decoration: underline;
+      }
+      #slide-link:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="rectangle-div"></div>
+
+    <div class="header">
+      <a href="{% url 'home' %}"><h1>esteban</h1></a>
+    </div>
+
+    <div class="navigation">
+      <a
+        href="{% url 'about_page' %}"
+        class="{% if request.resolver_match.url_name == 'about_page' %}active{% endif %}"
+        >About</a
+      >
+      <a
+        href="{% url 'experience_page' %}"
+        class="{% if request.resolver_match.url_name == 'experience_page' %}active{% endif %}"
+        >Experience</a
+      >
+      <a
+        href="{% url 'studies_page' %}"
+        class="{% if request.resolver_match.url_name == 'studies_page' %}active{% endif %}"
+        >Studies</a
+      >
+    </div>
+
+    <div class="container">
+      <div class="text-block">
+        <h2>Experience of Esteban Jara</h2>
+        <p>
+          Esteban Jara has worked on several creative and technical projects,
+          blending his expertise in digital design and engineering to deliver
+          innovative solutions.
+        </p>
+      </div>
+    </div>
+    <!-- Sección Recents -->
+    <div class="recents">
+      <div class="title-section">
+        <h2>Recents</h2>
+      </div>
+    </div>
+
+    <!-- Trabajos con video -->
+    <div class="trabajos">
+      <div class="trabajo">
+        <video
+          src="{% static 'videos/trabajo1.mp4' %}"
+          muted
+          preload="auto"
+        ></video>
+        <button class="modalBtn">take a look</button>
+      </div>
+
+      <div class="trabajo">
+        <video
+          src="{% static 'videos/trabajo2.mp4' %}"
+          muted
+          preload="auto"
+        ></video>
+        <button class="modalBtn">take a look</button>
+      </div>
+    </div>
+
+    <!-- Modal -->
+<!-- Modal -->
+<div id="myModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <!-- Aquí cambiamos la clase modal-title a tener un id para poder acceder desde JavaScript -->
+    <h3 id="modal-title">Slideshow Title</h3>
+    <div class="slideshow">
+      <div class="slide" data-number="1">1</div>
+      <div class="slide" data-number="2">2</div>
+      <div class="slide" data-number="3">3</div>
+    </div>
+    <div class="slide-info">
+      <h3 id="slide-title">Slide 1</h3>
+      <p id="slide-description">This is slide number 1.</p>
+      <a id="slide-link" href="#" class="website-link">Go to website</a>
+    </div>
+  </div>
+</div>
+
+
+    <div class="footer">
+      <div class="footer-content">
+        <div class="footer-icons">
+          <a href="https://www.instagram.com/manu.noceda/"
+            ><i class="fab fa-instagram"></i
+          ></a>
+          <a href="https://www.linkedin.com/in/estebanjaran/"
+            ><i class="fab fa-linkedin"></i
+          ></a>
+          <a href="#"><i class="fab fa-dribbble"></i></a>
+          <a href="https://github.com/stiv89"><i class="fab fa-github"></i></a>
+        </div>
+        <div class="footer-copyright">
+          <p>©2024 Esteban Jara. All Rights Reserved.</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Reproducir el video al pasar el mouse
+      document.querySelectorAll(".trabajo").forEach((trabajo) => {
+        const video = trabajo.querySelector("video");
+        trabajo.addEventListener("mouseenter", () => {
+          video.currentTime = 0;
+          video.play();
+        });
+        trabajo.addEventListener("mouseleave", () => {
+          video.pause();
+          video.currentTime = 0;
+        });
+      });
+
+      const modal = document.getElementById('myModal');
+const modalBtns = document.querySelectorAll('.modalBtn');
+const closeBtn = document.querySelector('.close');
+const slidesContainer = document.querySelector('.slideshow'); // Contenedor de los slides
+const title = document.getElementById('slide-title');
+const modalTitle = document.getElementById('modal-title'); // El título del modal (Slideshow Title)
+const description = document.getElementById('slide-description');
+const link = document.getElementById('slide-link'); // Este es el enlace personalizado
+
+// Datos de trabajos (puedes agregar más)
+const trabajos = [
+  {
+    id: 1,
+    title: 'Blinq',
+    description: 'A content management system (CMS) based on Django. A CMS allows users to manage and publish content on a website',
+    link: 'http://www.blinqlive.tech/',
+    images: [
+      "{% static 'images/project1_image1.jpg' %}",
+      "{% static 'images/project1_image2.jpg' %}",
+      "{% static 'images/project1_image3.jpg' %}"
+    ]
+  },
+  {
+    id: 2,
+    title: 'Medical System',
+    description: 'A UX/UI design for a course in college, based on a Medical Website for patients/admin/doctors',
+    link: 'https://www.estebanportafolio.me/experience/',
+    images: [
+      "{% static 'images/project2_image1.jpg' %}",
+      "{% static 'images/project2_image2.jpg' %}",
+      "{% static 'images/project2_image3.jpg' %}"
+    ]
+  },
+];
+
+// Función para generar los slides dinámicamente
+function generateSlides(images) {
+  slidesContainer.innerHTML = ''; // Limpiar slides anteriores
+  images.forEach((image, index) => {
+    const slide = document.createElement('div');
+    slide.classList.add('slide');
+    slide.innerHTML = `<img src="${image}" alt="Slide ${index + 1}" style="width: 100%; height: 100%; border-radius: 20px;">`;
+    slidesContainer.appendChild(slide);
+  });
+}
+
+// Mostrar el modal al hacer clic en cualquier botón "take a look"
+modalBtns.forEach((button, index) => {
+  button.addEventListener('click', function () {
+    const trabajo = trabajos[index]; // Obtener los datos del trabajo correspondiente
+    title.textContent = trabajo.title;
+    modalTitle.textContent = trabajo.title; // Actualizar el título del modal
+    description.textContent = trabajo.description;
+    link.href = trabajo.link; // Personalizar el enlace "Go to website"
+    
+    // Generar slides para el proyecto
+    generateSlides(trabajo.images);
+    
+    modal.style.display = 'flex';
+  });
+});
+
+// Cerrar el modal al hacer clic en el botón de cerrar
+closeBtn.addEventListener('click', function () {
+  modal.style.display = 'none';
+});
+
+// Cerrar el modal al hacer clic fuera del contenido modal
+window.addEventListener('click', function (event) {
+  if (event.target === modal) {
+    modal.style.display = 'none';
+  }
+});
+window.onload = function () {
+  // Obtener los parámetros de la URL
+  const params = new URLSearchParams(window.location.search);
+  const projectId = params.get('project_id'); // Obtener el parámetro 'project_id'
+
+  // Si hay un project_id en la URL, abrir el modal correspondiente
+  if (projectId) {
+    // Busca el índice del proyecto en el array 'trabajos' (suponiendo que los IDs coinciden con el índice)
+    const projectIndex = trabajos.findIndex(t => t.id == projectId);
+    
+    if (projectIndex !== -1) {
+      // Abrir el modal para el proyecto correspondiente
+      const trabajo = trabajos[projectIndex];
+      title.textContent = trabajo.title;
+      modalTitle.textContent = trabajo.title; // Actualizar el título del modal
+      description.textContent = trabajo.description;
+      link.href = trabajo.link; // Personalizar el enlace "Go to website"
+
+      // Generar slides para el proyecto
+      generateSlides(trabajo.images);
+
+      // Mostrar el modal
+      modal.style.display = 'flex';
+    }
+  }
+};
+
+
+    </script>
+  </body>
+</html>
