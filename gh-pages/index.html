@@ -27,7 +27,6 @@
         font-weight: normal;
       }
 
-      /* Estilos para los bloques de luces */
       .bloque-inferior-izquierda {
         width: 343px;
         height: 318px;
@@ -62,21 +61,12 @@
     </div>
 
     <script>
-
-
-
-
-
-
-
-      // Verificar si hay una URL almacenada en sessionStorage
       const urlAnterior = sessionStorage.getItem("redireccion");
       setTimeout(function() {
-    // Antes de redirigir, establece la bandera para saber que viene de la landing
-    localStorage.setItem('redirected_from_landing', 'true');
-    // Redirigir a /home/
-    window.location.href = '/home/';
-  }, 3000); // Redirige después de 3 segundos
+        localStorage.setItem('redirected_from_landing', 'true');
+        // Ruta relativa corregida
+        window.location.href = 'home.html';
+      }, 3000);
     </script>
   </body>
 </html>

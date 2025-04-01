@@ -1,4 +1,3 @@
-{% load static %}
 <!DOCTYPE html>
 <html lang="es">
   <head>
@@ -194,7 +193,7 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background-image: url('{% static "images/titlegrain.png" %}');
+        background-image: url('static/images/titlegrain.png');
         background-size: cover;
         background-position: center;
         border-radius: 50px;
@@ -471,7 +470,7 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background-image: url('{% static "images/titlegrain.png" %}');
+        background-image: url('static/images/titlegrain.png');
         background-size: cover;
         background-position: center;
         border-radius: 50px;
@@ -537,9 +536,9 @@
     </div>
 
     <div class="navigation">
-      <a href="{% url 'about_page' %}">About</a>
-      <a href="{% url 'experience_page' %}">Experience</a>
-      <a href="{% url 'studies_page' %}">Studies</a>
+      <a href="about.html">About</a>
+      <a href="experience.html">Experience</a>
+      <a href="studies.html">Studies</a>
     </div>
 
     <div class="container">
@@ -574,7 +573,7 @@
 
       <div class="image-container">
         <img
-          src="{% static 'images/esteban.png' %}"
+          src="static/images/esteban.png"
           alt="Esteban en la naturaleza"
         />
       </div>
@@ -599,7 +598,7 @@
         <!-- Aquí agregamos el cartel -->
         <div class="cartel">
           <img
-            src="{% static 'images/cartel.png' %}"
+            src="static/images/cartel.png"
             alt="Cartel"
             class="cartel-img"
           />
@@ -618,33 +617,33 @@
     <div class="trabajos">
       <div class="trabajo">
         <video
-          src="{% static 'videos/trabajo1.mp4' %}"
+          src="static/videos/trabajo1.mp4"
           muted
           preload="auto"
         ></video>
-        <a href="{% url 'experience_page' %}?project_id=1">
+        <a href="experience.html">
           <button>take a look</button>
         </a>
       </div>
 
       <div class="trabajo">
         <video
-          src="{% static 'videos/trabajo2.mp4' %}"
+          src="static/videos/trabajo2.mp4"
           muted
           preload="auto"
         ></video>
-        <a href="{% url 'experience_page' %}?project_id=2">
+        <a href="experience.html">
           <button>take a look</button>
         </a>
       </div>
     </div>
 
     <div class="check-for-more">
-      <a href="{% url 'experience_page' %}">
+      <a href="experience.html">
         <button>check more</button>
       </a>
       <img
-        src="{% static 'images/circle-doodle.png' %}"
+        src="static/images/circle-doodle.png"
         alt="Circle doodle"
         class="circle-doodle"
       />
@@ -652,7 +651,6 @@
 
     <!-- Sección de Connect -->
     <form id="emailForm" method="POST">
-      {% csrf_token %}
       <div class="connect">
         <p>Let's connect</p>
         <input
@@ -708,7 +706,7 @@
       localStorage.removeItem('redirected_from_landing');
     } else {
       // Si no ha sido redirigido, enviarlo a la landing ("/")
-      window.location.href = '/';
+      window.location.href = 'index.html';
     }
   }
 

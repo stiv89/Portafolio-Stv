@@ -1,4 +1,3 @@
-{% load static %}
 <!DOCTYPE html>
 <html lang="es">
   <head>
@@ -218,25 +217,14 @@ html, body {
     <div class="rectangle-div"></div>
 
     <div class="header">
-      <a href="{% url 'home' %}"><h1>esteban</h1></a>
+      <a href="index.html"><h1>esteban</h1></a>
     </div>
 
     <div class="navigation">
-      <a
-        href="{% url 'about_page' %}"
-        class="{% if request.resolver_match.url_name == 'about_page' %}active{% endif %}"
-        >About</a
-      >
-      <a
-        href="{% url 'experience_page' %}"
-        class="{% if request.resolver_match.url_name == 'experience_page' %}active{% endif %}"
-        >Experience</a
-      >
-      <a
-        href="{% url 'studies_page' %}"
-        class="{% if request.resolver_match.url_name == 'studies_page' %}active{% endif %}"
-        >Studies</a
-      >
+      <a href="about.html" class="active">About</a>
+      <a href="experience.html">Experience</a>
+      <a href="studies.html">Studies</a>
+
     </div>
 
     <div class="container">

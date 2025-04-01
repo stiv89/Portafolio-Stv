@@ -1,4 +1,3 @@
-{% load static %}
 <!DOCTYPE html>
 <html lang="es">
   <head>
@@ -185,7 +184,7 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background-image: url('{% static "images/titlegrain.png" %}');
+        background-image: url('static/images/titlegrain.png');
         background-size: cover;
         background-position: center;
         border-radius: 50px;
@@ -424,25 +423,13 @@
     <div class="rectangle-div"></div>
 
     <div class="header">
-      <a href="{% url 'home' %}"><h1>esteban</h1></a>
+      <a href="index.html">
     </div>
 
     <div class="navigation">
-      <a
-        href="{% url 'about_page' %}"
-        class="{% if request.resolver_match.url_name == 'about_page' %}active{% endif %}"
-        >About</a
-      >
-      <a
-        href="{% url 'experience_page' %}"
-        class="{% if request.resolver_match.url_name == 'experience_page' %}active{% endif %}"
-        >Experience</a
-      >
-      <a
-        href="{% url 'studies_page' %}"
-        class="{% if request.resolver_match.url_name == 'studies_page' %}active{% endif %}"
-        >Studies</a
-      >
+      <a href="about.html">
+      <a href="experience.html" class="active"> <!-- si estás en esta página -->
+      <a href="studies.html">
     </div>
 
     <div class="container">
@@ -466,8 +453,8 @@
     <div class="trabajos">
       <div class="trabajo">
         <video
-          src="{% static 'videos/trabajo1.mp4' %}"
-          muted
+        src="static/videos/trabajo1.mp4"
+        muted
           preload="auto"
         ></video>
         <button class="modalBtn">take a look</button>
@@ -475,8 +462,8 @@
 
       <div class="trabajo">
         <video
-          src="{% static 'videos/trabajo2.mp4' %}"
-          muted
+        src="static/videos/trabajo2.mp4"
+        muted
           preload="auto"
         ></video>
         <button class="modalBtn">take a look</button>
@@ -553,9 +540,9 @@ const trabajos = [
     description: 'A content management system (CMS) based on Django. A CMS allows users to manage and publish content on a website',
     link: 'http://www.blinqlive.tech/',
     images: [
-      "{% static 'images/project1_image1.jpg' %}",
-      "{% static 'images/project1_image2.jpg' %}",
-      "{% static 'images/project1_image3.jpg' %}"
+      "static/images/project1_image1.jpg",
+      "static/images/project1_image2.jpg",
+      "static/images/project1_image3.jpg",
     ]
   },
   {
@@ -564,9 +551,9 @@ const trabajos = [
     description: 'A UX/UI design for a course in college, based on a Medical Website for patients/admin/doctors',
     link: 'https://www.estebanportafolio.me/experience/',
     images: [
-      "{% static 'images/project2_image1.jpg' %}",
-      "{% static 'images/project2_image2.jpg' %}",
-      "{% static 'images/project2_image3.jpg' %}"
+      "static/images/project2_image1.jpg",
+      "static/images/project2_image2.jpg",
+      "static/images/project2_image3.jpg",
     ]
   },
 ];
