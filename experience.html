@@ -423,13 +423,13 @@
     <div class="rectangle-div"></div>
 
     <div class="header">
-      <a href="index.html">
+      <h1 style="cursor: pointer;" onclick="window.location.href='home.html'">Esteban</h1>
     </div>
 
     <div class="navigation">
-      <a href="about.html">
-      <a href="experience.html" class="active"> <!-- si estás en esta página -->
-      <a href="studies.html">
+      <a href="about.html">About</a>
+      <a href="experience.html" class="active">Experience</a>
+      <a href="studies.html">Studies</a>
     </div>
 
     <div class="container">
@@ -468,6 +468,14 @@
         ></video>
         <button class="modalBtn">take a look</button>
       </div>
+      <div class="trabajo">
+        <video
+        src="static/videos/trabajo3.mp4"
+        muted
+          preload="auto"
+        ></video>
+        <button class="modalBtn">take a look</button>
+    </div>
     </div>
 
     <!-- Modal -->
@@ -554,6 +562,17 @@ const trabajos = [
       "static/images/project2_image1.jpg",
       "static/images/project2_image2.jpg",
       "static/images/project2_image3.jpg",
+    ]
+  },
+  {
+    id: 3,
+    title: 'DIMO',
+    description: 'Old project at my old job.',
+    link: '',
+    images: [
+      "static/images/project3_image1.jpg",
+      "static/images/project3_image2.jpg",
+      "static/images/project3_image3.jpg",
     ]
   },
 ];
