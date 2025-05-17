@@ -140,20 +140,6 @@
         }
       }
 
-      .gradient-background {
-        background: linear-gradient(270deg, #ff9deb, #6ee7b7, #f3b66c);
-        background-size: 600% 600%;
-        animation: moveGradient 20s ease infinite;
-      }
-
-      @keyframes moveGradient {
-        0% {
-          background-position: 0% 50%;
-        }
-        100% {
-          background-position: 100% 50%;
-        }
-      }
 
       .text-block p {
         font-size: 30px;
@@ -796,23 +782,6 @@
         });
       });
 
-      const gradientDiv = document.querySelector(".gradient-background");
-
-      // Verificamos si el ancho de la pantalla es mayor a 768px
-      if (window.innerWidth > 768) {
-        // Función que se ejecuta cada vez que el cursor se mueve
-        function updateGradient(event) {
-          // Obtenemos las coordenadas del cursor
-          const x = event.clientX;
-          const y = event.clientY;
-
-          // Actualizamos el estilo del fondo para que el gradiente siga al cursor con un color blanco
-          gradientDiv.style.background = `radial-gradient(600px at ${x}px ${y}px, rgba(255, 255, 255, 0.15), transparent 80%)`;
-        }
-
-        // Escucha el evento de movimiento del cursor en toda la página
-        document.addEventListener("mousemove", updateGradient);
-      }
       
     </script>
   </body>
