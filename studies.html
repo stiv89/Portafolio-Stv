@@ -146,6 +146,51 @@
         text-decoration: none;
       }
 
+      .section strong {
+        color: #ff6b35;
+        font-weight: 600;
+      }
+
+      .section em {
+        color: #999;
+        font-style: italic;
+        font-size: 16px;
+        display: block;
+        margin-top: 5px;
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-top: 20px;
+      }
+
+      .skill-category {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 20px;
+        border-radius: 10px;
+        border-left: 4px solid #ff6b35;
+        transition: transform 0.3s ease;
+      }
+
+      .skill-category:hover {
+        transform: translateY(-5px);
+      }
+
+      .skill-category h4 {
+        color: #ff6b35;
+        font-size: 18px;
+        margin-bottom: 10px;
+        font-weight: 600;
+      }
+
+      .skill-category p {
+        font-size: 16px;
+        line-height: 1.5;
+        margin: 0;
+      }
+
       .section a:hover {
         text-decoration: underline;
       }
@@ -221,6 +266,23 @@
         .footer-icons a {
           font-size: 20px;
         }
+
+        .skills-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .skill-category {
+          padding: 15px;
+        }
+
+        .skill-category h4 {
+          font-size: 16px;
+        }
+
+        .skill-category p {
+          font-size: 14px;
+        }
       }
     </style>
   </head>
@@ -239,23 +301,27 @@
 
     <div class="container">
       <div class="text-block">
-        <h2>Studies of Esteban Jara</h2>
-        <p></p>
+        <h2>Education & Continuous Learning</h2>
+        <p>
+          Currently pursuing Software Engineering degree while actively building real-world applications 
+          and earning industry-recognized certifications. Committed to staying current with emerging 
+          technologies and best practices in software development.
+        </p>
       </div>
     </div>
 
     <!-- Sección Recents -->
     <div class="section">
       <div class="title-section">
-        <h3>Recents</h3>
+        <h3>Education</h3>
       </div>
-      <p>María Auxiliadora Private School (2015-2020)</p>
-      <p>
-        Software Engineering <br /><a href="https://www.una.py" target="_blank"
-          >Universidad Nacional de Asunción</a
-        >
-        (2021-Present)
-      </p>
+      <p><strong>Software Engineering</strong> (Expected 2025)<br />
+      <a href="https://www.una.py" target="_blank">Universidad Nacional de Asunción</a><br />
+      <em>Relevant Coursework: Data Structures, Database Systems, Software Architecture, Web Development</em></p>
+      
+      <p><strong>High School Diploma</strong> (2015-2020)<br />
+      María Auxiliadora Private School<br />
+      <em>Mathematics and Science Focus</em></p>
     </div>
 
     <!-- Sección Certifications -->
@@ -263,26 +329,41 @@
       <div class="title-section">
         <h3>Certifications</h3>
       </div>
-      <p>The Complete 2024 Web Development Bootcamp (2024)</p>
-      <p>
-        <a
-          href="https://www.coursera.org/account/accomplishments/specialization/CXNR5SHXIY51"
-          target="_blank"
-          >Google UX Design</a
-        >
-      </p>
+      <p><strong>Google UX Design Professional Certificate</strong> (2024)<br />
+      <a href="https://www.coursera.org/account/accomplishments/specialization/CXNR5SHXIY51" target="_blank">View Certificate</a><br />
+      <em>User Research, Wireframing, Prototyping, Usability Testing, Design Systems</em></p>
+      
+      <p><strong>The Complete 2024 Web Development Bootcamp</strong> (2024)<br />
+      <em>Full-Stack Development: HTML, CSS, JavaScript, Node.js, React, MongoDB, Express</em></p>
     </div>
 
     <!-- Sección Skills -->
     <div class="section">
       <div class="title-section">
-        <h3>Skills</h3>
+        <h3>Technical Skills</h3>
       </div>
-      <p>Python Django / Flask JavaScript Node.js / Express.js</p>
-      <p>
-        API REST Design SQL (PostgreSQL / MySQL) (JWT / OAuth) Responsive Web
-        Design
-      </p>
+      
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h4>Backend Development</h4>
+          <p>Python (Django, Flask) • Node.js (Express.js) • RESTful APIs • JWT Authentication</p>
+        </div>
+        
+        <div class="skill-category">
+          <h4>Frontend Development</h4>
+          <p>JavaScript (ES6+) • React.js • HTML5 & CSS3 • Bootstrap • Responsive Design</p>
+        </div>
+        
+        <div class="skill-category">
+          <h4>Database & DevOps</h4>
+          <p>PostgreSQL • MySQL • MongoDB • Docker • AWS EC2 • Git & GitHub</p>
+        </div>
+        
+        <div class="skill-category">
+          <h4>UX/UI Design</h4>
+          <p>Figma • Adobe XD • Photoshop • User Research • Wireframing • Prototyping</p>
+        </div>
+      </div>
     </div>
 
     <div class="footer">
