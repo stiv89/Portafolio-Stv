@@ -7,6 +7,11 @@
     <meta name="description" content="Software Engineering student with 3+ years building scalable web applications using Python/Django, JavaScript, and modern UX/UI principles. Available for freelance projects.">
     <meta name="keywords" content="Full-Stack Developer, Python Django, JavaScript React, UX UI Designer, Software Engineer, Web Development, Paraguay">
     <meta name="author" content="Esteban Jara">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💻%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💻%3C/text%3E%3C/svg%3E">
+    
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
     <style>
@@ -35,6 +40,16 @@
             color: var(--text-primary);
             overflow-x: hidden;
             cursor: url("data:image/svg+xml,%3Csvg width='20' height='20' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='10' cy='10' r='8' fill='%23ff6b35' opacity='0.8'/%3E%3C/svg%3E"), auto;
+        }
+
+        /* Custom cursor for interactive elements */
+        a, button, .project-card, .tech-tag, .metric-card, .contact-item {
+            cursor: url("data:image/svg+xml,%3Csvg width='24' height='24' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='12' cy='12' r='8' fill='%23ff6b35'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23ffffff'/%3E%3C/svg%3E"), pointer !important;
+        }
+
+        /* Custom cursor for text inputs */
+        input, textarea {
+            cursor: url("data:image/svg+xml,%3Csvg width='20' height='20' xmlns='http://www.w3.org/2000/svg'%3E%3Cline x1='10' y1='4' x2='10' y2='16' stroke='%23ff6b35' stroke-width='2'/%3E%3C/svg%3E"), text !important;
         }
 
         /* Noise Texture */
@@ -1123,7 +1138,7 @@
                 </h1>
                 <p class="hero-description">
                     Software Engineering student with 3+ years building scalable web applications using Python/Django, JavaScript, and modern UX/UI principles. 
-                    Delivered 15+ projects including CMS platforms and medical systems with 99% uptime.
+                    Delivered 15+ projects including CMS platforms and medical systems with 99% uptime. Currently leading development at <strong style="color: var(--accent-1);">digita.com.py</strong> startup.
                 </p>
                 <div class="experience-text">
                     <span>3</span><span>+</span><span> </span><span>y</span><span>e</span><span>a</span><span>r</span><span>s</span><span> </span><span>e</span><span>x</span><span>p</span><span>e</span><span>r</span><span>i</span><span>e</span><span>n</span><span>c</span><span>e</span>
@@ -1221,6 +1236,68 @@
         </div>
     </section>
 
+    <!-- Startup Section -->
+    <section class="startup-section">
+        <div class="startup-container">
+            <div class="startup-content">
+                <div class="startup-badge">
+                    <span class="badge-text">🚀 CURRENT PROJECT</span>
+                </div>
+                <h2 class="startup-title">digita.com.py</h2>
+                <p class="startup-description">
+                    Leading a digital transformation startup focused on web solutions for Paraguayan businesses. 
+                    Building scalable platforms that connect local companies with modern technology.
+                </p>
+                <div class="startup-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">2024</div>
+                        <div class="stat-label">Founded</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">3+</div>
+                        <div class="stat-label">Clients</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Digital Focus</div>
+                    </div>
+                </div>
+                <div class="startup-features">
+                    <div class="feature">
+                        <div class="feature-icon">🌐</div>
+                        <div class="feature-text">Web Development</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">📱</div>
+                        <div class="feature-text">Mobile Solutions</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">☁️</div>
+                        <div class="feature-text">Cloud Services</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🎨</div>
+                        <div class="feature-text">UX/UI Design</div>
+                    </div>
+                </div>
+                <a href="https://digita.com.py" class="startup-btn" target="_blank">
+                    Visit digita.com.py <i class="fas fa-external-link-alt"></i>
+                </a>
+            </div>
+            <div class="startup-visual">
+                <div class="startup-logo">
+                    <div class="logo-background"></div>
+                    <div class="logo-text">digita<span>.com.py</span></div>
+                </div>
+                <div class="floating-shapes">
+                    <div class="shape shape-1"></div>
+                    <div class="shape shape-2"></div>
+                    <div class="shape shape-3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Contact Section -->
     <section class="contact" id="contact">
         <div class="section-header">
@@ -1303,3 +1380,163 @@
                     <p class="project-description">Full-stack web application • React.js frontend • Node.js backend</p>
                     <button class="project-btn">View Project</button>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-text">
+                © 2024 Esteban Jara. All rights reserved.
+            </div>
+            <div class="footer-social">
+                <a href="https://www.linkedin.com/in/estebanjaran/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/stiv89" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://www.instagram.com/manu.noceda/" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Video autoplay on hover for project cards
+        document.querySelectorAll('.project-card').forEach(card => {
+            const video = card.querySelector('.project-video');
+            
+            card.addEventListener('mouseenter', () => {
+                video.currentTime = 0;
+                video.play();
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                video.pause();
+                video.currentTime = 0;
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                
+                // Handle navigation to other pages
+                if (targetId === '#about') {
+                    window.location.href = 'about.html';
+                    return;
+                }
+                
+                const targetSection = document.querySelector(targetId);
+                
+                if (targetSection) {
+                    const offsetTop = targetSection.offsetTop - 100;
+                    
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update active link
+                    document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Update active nav link on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 150;
+                const sectionHeight = section.offsetHeight;
+                
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Project card click functionality
+        document.querySelectorAll('.project-card').forEach((card, index) => {
+            card.addEventListener('click', function() {
+                // Redirect to experience page with project parameter
+                window.location.href = `experience.html?project_id=${index + 1}`;
+            });
+        });
+
+        // Make project buttons functional
+        document.querySelectorAll('.project-btn').forEach((btn, index) => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation(); // Prevent card click
+                window.location.href = `experience.html?project_id=${index + 1}`;
+            });
+        });
+
+        // External links functionality
+        document.querySelectorAll('.social-links a, .contact-details a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.href && this.href !== '#') {
+                    return true;
+                }
+            });
+        });
+
+        // Tech tag interactions
+        document.querySelectorAll('.tech-tag').forEach(tag => {
+            tag.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+
+        // Add intersection observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for scroll animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const animateElements = document.querySelectorAll('.metric-card, .tech-category, .contact-item');
+            animateElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
