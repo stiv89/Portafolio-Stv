@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Esteban Jara - Full-Stack Developer & UX Designer Portfolio</title>
+    <meta name="page-title" data-es="Esteban Jara - Desarrollador Full-Stack & Diseñador UX Portfolio" data-en="Esteban Jara - Full-Stack Developer & UX Designer Portfolio">
     <meta name="description" content="Software Engineering student with 3+ years building scalable web applications using Python/Django, JavaScript, and modern UX/UI principles. Available for freelance projects.">
     <meta name="keywords" content="Full-Stack Developer, Python Django, JavaScript React, UX UI Designer, Software Engineer, Web Development, Paraguay">
     <meta name="author" content="Esteban Jara">
@@ -12,8 +13,16 @@
     <link rel="icon" type="image/x-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💻%3C/text%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💻%3C/text%3E%3C/svg%3E">
     
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="static/css/global.css">
     <style>
         :root {
             --primary-bg: #0a0a0a;
@@ -1917,6 +1926,20 @@
     </style>
 </head>
 <body>
+    <!-- Language and Theme Controls -->
+    <div style="position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; gap: 10px;">
+        <!-- Language Selector -->
+        <select id="languageSelector" style="background: #111; color: white; border: 1px solid #333; border-radius: 8px; padding: 8px 12px; font-size: 14px;">
+            <option value="es">🇪🇸 ES</option>
+            <option value="en">🇺🇸 EN</option>
+        </select>
+        
+        <!-- Theme Toggle -->
+        <button id="themeToggle" style="background: #111; color: white; border: 1px solid #333; border-radius: 8px; padding: 8px; cursor: pointer; transition: all 0.3s ease;">
+            <i class="fas fa-sun" style="font-size: 14px;"></i>
+        </button>
+    </div>
+
     <!-- Navigation -->
     <nav class="nav-container" id="navbar">
         <div class="nav-content">
@@ -2554,6 +2577,122 @@
                     this.reset();
                 }, 3000);
             });
+        }
+
+        // Global state management for theme and language
+        let currentLang = localStorage.getItem('portfolio-lang') || 'es';
+        let currentTheme = localStorage.getItem('portfolio-theme') || 'dark';
+
+        // Initialize theme and language on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeTheme();
+            initializeLanguage();
+            setupControlsListeners();
+        });
+
+        // Theme management
+        function initializeTheme() {
+            const themeToggle = document.getElementById('themeToggle');
+            
+            if (currentTheme === 'light') {
+                enableLightMode();
+                themeToggle.innerHTML = '<i class="fas fa-moon" style="font-size: 14px;"></i>';
+            } else {
+                enableDarkMode();
+                themeToggle.innerHTML = '<i class="fas fa-sun" style="font-size: 14px;"></i>';
+            }
+        }
+
+        function enableLightMode() {
+            document.documentElement.style.setProperty('--primary-bg', '#ffffff');
+            document.documentElement.style.setProperty('--secondary-bg', '#f8f9fa');
+            document.documentElement.style.setProperty('--text-primary', '#1a1a1a');
+            document.documentElement.style.setProperty('--text-secondary', '#4a5568');
+            document.documentElement.style.setProperty('--text-muted', '#718096');
+            document.body.style.backgroundColor = '#ffffff';
+            document.body.style.color = '#1a1a1a';
+        }
+
+        function enableDarkMode() {
+            document.documentElement.style.setProperty('--primary-bg', '#0a0a0a');
+            document.documentElement.style.setProperty('--secondary-bg', '#111111');
+            document.documentElement.style.setProperty('--text-primary', '#ffffff');
+            document.documentElement.style.setProperty('--text-secondary', '#a0a0a0');
+            document.documentElement.style.setProperty('--text-muted', '#666666');
+            document.body.style.backgroundColor = '#0a0a0a';
+            document.body.style.color = '#ffffff';
+        }
+
+        function toggleTheme() {
+            const themeToggle = document.getElementById('themeToggle');
+            
+            if (currentTheme === 'dark') {
+                currentTheme = 'light';
+                enableLightMode();
+                themeToggle.innerHTML = '<i class="fas fa-moon" style="font-size: 14px;"></i>';
+            } else {
+                currentTheme = 'dark';
+                enableDarkMode();
+                themeToggle.innerHTML = '<i class="fas fa-sun" style="font-size: 14px;"></i>';
+            }
+            
+            localStorage.setItem('portfolio-theme', currentTheme);
+        }
+
+        // Language management
+        function initializeLanguage() {
+            const languageSelector = document.getElementById('languageSelector');
+            languageSelector.value = currentLang;
+            updateLanguage();
+        }
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('portfolio-lang', lang);
+            updateLanguage();
+        }
+
+        function updateLanguage() {
+            // Add data-translate attributes to elements that need translation
+            const translations = {
+                es: {
+                    'nav.home': 'Inicio',
+                    'nav.about': 'Acerca',
+                    'nav.projects': 'Proyectos',
+                    'nav.contact': 'Contacto'
+                },
+                en: {
+                    'nav.home': 'Home',
+                    'nav.about': 'About',
+                    'nav.projects': 'Projects',
+                    'nav.contact': 'Contact'
+                }
+            };
+
+            // Update navigation links
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach((link, index) => {
+                const keys = ['nav.home', 'nav.about', 'nav.projects', 'nav.contact'];
+                if (keys[index] && translations[currentLang][keys[index]]) {
+                    link.textContent = translations[currentLang][keys[index]];
+                }
+            });
+        }
+
+        function setupControlsListeners() {
+            // Theme toggle
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', toggleTheme);
+            }
+
+            // Language selector
+            const languageSelector = document.getElementById('languageSelector');
+            if (languageSelector) {
+                languageSelector.addEventListener('change', function() {
+                    changeLanguage(this.value);
+                });
+            }
         }
     </script>
 </body>

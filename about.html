@@ -1,309 +1,380 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>About Esteban Jara - Full-Stack Developer & UX Designer</title>
+    <meta name="page-title" data-es="Acerca de Esteban Jara - Desarrollador Full-Stack & Diseñador UX" data-en="About Esteban Jara - Full-Stack Developer & UX Designer">
     <meta name="description" content="Learn about Esteban Jara's background, experience in software development, and achievements in full-stack development and UX design.">
     
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💻%3C/text%3E%3C/svg%3E">
     
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Vibes:wght@400&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Zain:wght@200;300;400;700;800&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-    />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="static/css/global.css">
+    
     <style>
-html, body {
-    width: 100%; /* Asegura que el ancho esté limitado al 100% */
-    height: 100%;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    overflow-x: hidden; /* Oculta el desbordamiento horizontal */
-}
-
-      body {
-        margin: 0;
-        font-family: "Zain", sans-serif;
-        background-color: #333;
-        color: #fff;
-        flex: 1;
-        overflow-x: hidden; /* Oculta el desbordamiento horizontal */
-        overflow-y: auto; /* Permite el desplazamiento vertical */
-      }
-
-      .rectangle-div {
-        width: 343px;
-        height: 180px;
-        position: absolute;
-        top: 0;
-        left: 0;
-        background: rgba(255, 255, 255, 0.6);
-        filter: blur(180px);
-        z-index: -1;
-      }
-
-      .header {
-        text-align: center;
-        margin-top: 10px;
-        background-color: transparent;
-        transition: background-color 0.3s ease;
-      }
-
-      .header h1 {
-        font-size: 40px;
-        font-family: "Vibes", cursive;
-        color: #fff;
-        text-shadow: 0px 5px 5px rgba(0, 0, 0, 0.25);
-      }
-
-      .header a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      .navigation {
+      .hero-section {
+        min-height: 100vh;
         display: flex;
-        justify-content: center;
         align-items: center;
-        background-color: transparent;
-        padding: 10px 0;
-        transition: background-color 0.3s ease;
+        justify-content: center;
+        position: relative;
+        padding-top: 80px;
       }
 
-      .header.scrolled,
-      .navigation.scrolled {
-        background-color: rgba(0, 0, 0, 0.8);
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-      }
-
-      .navigation a {
-        margin: 0 15px;
-        font-size: 24px;
-        text-decoration: none;
-        color: #fff;
-      }
-
-      .navigation a:hover {
-        text-decoration: underline;
-      }
-
-      .container {
-    flex: 1; /* Esto asegura que el contenedor crezca para ocupar el espacio disponible */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    box-sizing: border-box;
-}
-
-      .text-block {
-        flex-grow: 1;
-        max-width: 60%;
-      }
-
-      .text-block h2 {
-        font-size: 60px;
-        margin-bottom: 5px;
-      }
-
-      .text-block p {
-        font-size: 30px;
-        font-weight: 200;
-        margin-top: 10px;
-      }
-
-      .key-achievements {
-        margin-top: 40px;
-        padding: 30px;
-        background: rgba(255, 255, 255, 0.05);
-        border-radius: 15px;
-        border-left: 4px solid #ff6b35;
-      }
-
-      .key-achievements h3 {
-        font-size: 32px;
-        margin-bottom: 20px;
-        color: #ff6b35;
-        font-weight: 600;
-      }
-
-      .key-achievements ul {
-        list-style: none;
-        padding: 0;
-      }
-
-      .key-achievements li {
-        font-size: 22px;
-        margin-bottom: 15px;
-        padding-left: 10px;
-        transition: transform 0.3s ease;
-      }
-
-      .key-achievements li:hover {
-        transform: translateX(10px);
-      }
-
-      .image-container {
-        width: 35%;
-        height: auto;
-        min-width: 300px;
-      }
-
-      .image-container img {
-    width: 100%; /* Asegura que la imagen se ajuste completamente al contenedor */
-    max-width: 100%; /* Evita que la imagen exceda el contenedor */
-    margin-left: 0; /* Elimina el margen que podría estar causando el desplazamiento */
-}
-
-.footer {
-    width: 100%; /* Asegura que abarque todo el ancho */
-    background-color: #222;
-    color: #ccc;
-    border-top: 1px solid #555;
-    padding: 20px 0;
-    flex-shrink: 0; /* Asegura que el footer no se encoja */
-    text-align: center;
-}
-
-      .footer-content {
-        display: flex;
-        justify-content: space-between;
+      .hero-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
         align-items: center;
         max-width: 1200px;
         margin: 0 auto;
-        padding: 0 20px;
+        padding: 0 2rem;
       }
 
-      .footer-icons a {
-        margin-right: 15px;
-        font-size: 24px;
-        color: #fff;
-        text-decoration: none;
-      }
-
-      .footer-icons a:hover {
-        color: #999;
-      }
-
-      .footer-copyright p {
-        font-size: 14px;
-        margin: 0;
-        color: #ccc;
-      }
-
-      .navigation a.active {
-        text-decoration: underline;
-      }
-      @media (max-width: 768px) {
-        .container {
+      .hero-text {
+        display: flex;
         flex-direction: column;
-        align-items: center;
-        padding: 20px;
-    }
+        gap: 1.5rem;
+      }
 
-        .text-block {
-          max-width: 100%; /* Permite que el bloque de texto ocupe todo el ancho */
-          text-align: center; /* Centra el texto */
+      .hero-image {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .image-container {
+        width: 400px;
+        height: 400px;
+        border-radius: 50%;
+        background: var(--gradient-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .image-container::before {
+        content: '';
+        position: absolute;
+        inset: 4px;
+        border-radius: 50%;
+        background: var(--bg-primary);
+      }
+
+      .profile-placeholder {
+        width: 90%;
+        height: 90%;
+        border-radius: 50%;
+        background: var(--gradient-accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 6rem;
+        color: white;
+        position: relative;
+        z-index: 1;
+      }
+
+      .achievements-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-top: 3rem;
+      }
+
+      .achievement-card {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: 1rem;
+        padding: 1.5rem;
+        border-left: 4px solid var(--accent-orange);
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .achievement-card:hover {
+        transform: translateY(-5px);
+        border-left-color: var(--accent-blue);
+      }
+
+      .achievement-icon {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        display: inline-block;
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .achievement-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: var(--text-primary);
+      }
+
+      .achievement-description {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      .stats-section {
+        padding: 4rem 2rem;
+        background: var(--bg-secondary);
+        margin: 4rem 0;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .stat-item {
+        text-align: center;
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: block;
+      }
+
+      .stat-label {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .hero-content {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+          text-align: center;
         }
 
         .image-container {
-          width: 100%; /* Asegura que el contenedor de la imagen ocupe todo el ancho disponible */
-          margin-top: 20px; /* Añade margen para separar la imagen del texto */
+          width: 300px;
+          height: 300px;
         }
 
-        .image-container img {
-        width: 100%; /* Asegura que la imagen no cause desplazamiento */
-        max-width: 100%;
-    }
-      }
-      @media (max-width: 768px) {
-        .text-block h2 {
-          font-size: 40px; /* Reduce el tamaño de la cabecera en pantallas pequeñas */
+        .profile-placeholder {
+          font-size: 4rem;
         }
 
-        .text-block p {
-          font-size: 18px; /* Ajusta el tamaño del párrafo para pantallas pequeñas */
+        .achievements-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
         }
       }
 
-      @media (max-width: 768px) {
-        .footer-content {
-        flex-direction: column;
-        text-align: center;
-    }
+      @media (max-width: 480px) {
+        .image-container {
+          width: 250px;
+          height: 250px;
+        }
 
-        .footer-icons {
-          margin-bottom: 10px; /* Añade un pequeño margen debajo de los íconos */
+        .stats-grid {
+          grid-template-columns: 1fr;
         }
       }
     </style>
   </head>
-  <body>
-    <div class="rectangle-div"></div>
+  <body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="nav-unified">
+      <div class="nav-content">
+        <a href="home.html" class="nav-logo" data-es="Esteban" data-en="Esteban">Esteban</a>
+        
+        <div class="nav-links">
+          <a href="home.html" class="nav-link" data-es="Inicio" data-en="Home">Inicio</a>
+          <a href="about.html" class="nav-link active" data-es="Acerca" data-en="About">Acerca</a>
+          <a href="experience.html" class="nav-link" data-es="Experiencia" data-en="Experience">Experiencia</a>
+          <a href="studies.html" class="nav-link" data-es="Estudios" data-en="Studies">Estudios</a>
+        </div>
 
-    <div class="header">
-      <a href="index.html"><h1>esteban</h1></a>
-    </div>
-
-    <div class="navigation">
-      <a href="about.html" class="active">About</a>
-      <a href="experience.html">Experience</a>
-      <a href="studies.html">Studies</a>
-
-    </div>
-
-    <div class="container">
-      <div class="text-block">
-        <h2>Full-Stack Developer & UX Designer</h2>
-        <p>
-          Software Engineering student at Universidad Nacional de Asunción with 3+ years of hands-on experience 
-          building scalable web applications. Specialized in Python/Django backend development and modern 
-          JavaScript frameworks. Led development of content management systems serving 500+ active users, 
-          designed medical platform interfaces improving user experience by 40%, and implemented RESTful APIs 
-          with 99% uptime. Certified in Google UX Design and continuously expanding expertise in cloud technologies 
-          and modern development practices.
-        </p>
-        <div class="key-achievements">
-          <h3>Key Achievements</h3>
-          <ul>
-            <li>🚀 Deployed 15+ web applications with Django and React</li>
-            <li>📊 Improved user engagement by 40% through UX/UI optimization</li>
-            <li>⚡ Maintained 99% uptime across production systems</li>
-            <li>🎓 Google UX Design Certified Professional</li>
-            <li>🔧 Proficient in full development lifecycle from design to deployment</li>
-          </ul>
+        <div class="controls">
+          <select id="languageSelector" class="language-selector">
+            <option value="es">🇪🇸 ES</option>
+            <option value="en">🇺🇸 EN</option>
+          </select>
+          <button id="themeToggle" class="control-btn">
+            <i class="fas fa-sun"></i>
+          </button>
         </div>
       </div>
-    </div>
+    </nav>
 
-    <div class="footer">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-content slide-up">
+        <div class="hero-text">
+          <h1 class="heading-primary text-gradient" data-es="Desarrollador Full-Stack & Diseñador UX" data-en="Full-Stack Developer & UX Designer">
+            Desarrollador Full-Stack & Diseñador UX
+          </h1>
+          <p class="text-large mb-8" data-es="Estudiante de Ingeniería de Software en la Universidad Nacional de Asunción con más de 3 años de experiencia práctica construyendo aplicaciones web escalables. Especializado en desarrollo backend con Python/Django y frameworks modernos de JavaScript. He liderado el desarrollo de sistemas de gestión de contenido que sirven a más de 500 usuarios activos, diseñado interfaces de plataformas médicas mejorando la experiencia del usuario en un 40%, e implementado APIs RESTful con 99% de tiempo de actividad. Certificado en Google UX Design y expandiendo continuamente mi experiencia en tecnologías de la nube y prácticas modernas de desarrollo." data-en="Software Engineering student at Universidad Nacional de Asunción with 3+ years of hands-on experience building scalable web applications. Specialized in Python/Django backend development and modern JavaScript frameworks. Led development of content management systems serving 500+ active users, designed medical platform interfaces improving user experience by 40%, and implemented RESTful APIs with 99% uptime. Certified in Google UX Design and continuously expanding expertise in cloud technologies and modern development practices.">
+            Estudiante de Ingeniería de Software en la Universidad Nacional de Asunción con más de 3 años de experiencia práctica construyendo aplicaciones web escalables. Especializado en desarrollo backend con Python/Django y frameworks modernos de JavaScript.
+          </p>
+          
+          <div class="flex gap-4">
+            <a href="static/docs/cv-esteban.pdf" target="_blank" class="btn-primary">
+              <i class="fas fa-download"></i>
+              <span data-es="Descargar CV" data-en="Download CV">Descargar CV</span>
+            </a>
+            <a href="experience.html" class="btn-secondary">
+              <span data-es="Ver Proyectos" data-en="View Projects">Ver Proyectos</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <div class="image-container">
+            <div class="profile-placeholder">
+              <i class="fas fa-user"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Achievements -->
+    <section class="section-padding">
+      <div class="container">
+        <h2 class="heading-secondary text-center mb-8" data-es="Logros Clave" data-en="Key Achievements">Logros Clave</h2>
+        
+        <div class="achievements-grid">
+          <div class="achievement-card slide-up">
+            <div class="achievement-icon">🚀</div>
+            <h3 class="achievement-title" data-es="Aplicaciones Desplegadas" data-en="Deployed Applications">Aplicaciones Desplegadas</h3>
+            <p class="achievement-description" data-es="Más de 15 aplicaciones web desarrolladas con Django y React, desde el concepto hasta la producción" data-en="15+ web applications built with Django and React, from concept to production">
+              Más de 15 aplicaciones web desarrolladas con Django y React, desde el concepto hasta la producción
+            </p>
+          </div>
+
+          <div class="achievement-card slide-up">
+            <div class="achievement-icon">📊</div>
+            <h3 class="achievement-title" data-es="Optimización UX/UI" data-en="UX/UI Optimization">Optimización UX/UI</h3>
+            <p class="achievement-description" data-es="Mejora del 40% en la participación del usuario a través de investigación de usuarios y optimización de interfaces" data-en="40% improvement in user engagement through user research and interface optimization">
+              Mejora del 40% en la participación del usuario a través de investigación de usuarios y optimización de interfaces
+            </p>
+          </div>
+
+          <div class="achievement-card slide-up">
+            <div class="achievement-icon">⚡</div>
+            <h3 class="achievement-title" data-es="Tiempo de Actividad del Sistema" data-en="System Uptime">Tiempo de Actividad del Sistema</h3>
+            <p class="achievement-description" data-es="Mantenimiento del 99% de tiempo de actividad en sistemas de producción con monitoreo proactivo" data-en="Maintained 99% uptime across production systems with proactive monitoring">
+              Mantenimiento del 99% de tiempo de actividad en sistemas de producción con monitoreo proactivo
+            </p>
+          </div>
+
+          <div class="achievement-card slide-up">
+            <div class="achievement-icon">🎓</div>
+            <h3 class="achievement-title" data-es="Certificación Google UX" data-en="Google UX Certification">Certificación Google UX</h3>
+            <p class="achievement-description" data-es="Profesional certificado en Google UX Design con experiencia en investigación de usuarios y prototipado" data-en="Google UX Design Certified Professional with expertise in user research and prototyping">
+              Profesional certificado en Google UX Design con experiencia en investigación de usuarios y prototipado
+            </p>
+          </div>
+
+          <div class="achievement-card slide-up">
+            <div class="achievement-icon">🔧</div>
+            <h3 class="achievement-title" data-es="Ciclo de Desarrollo Completo" data-en="Full Development Lifecycle">Ciclo de Desarrollo Completo</h3>
+            <p class="achievement-description" data-es="Competente en todo el ciclo de desarrollo desde el diseño hasta el despliegue en la nube" data-en="Proficient in full development lifecycle from design to cloud deployment">
+              Competente en todo el ciclo de desarrollo desde el diseño hasta el despliegue en la nube
+            </p>
+          </div>
+
+          <div class="achievement-card slide-up">
+            <div class="achievement-icon">🌟</div>
+            <h3 class="achievement-title" data-es="Fundador de Startup" data-en="Startup Founder">Fundador de Startup</h3>
+            <p class="achievement-description" data-es="Fundador y líder técnico de digita.com.py, enfocado en la transformación digital" data-en="Founder and technical leader of digita.com.py, focused on digital transformation">
+              Fundador y líder técnico de digita.com.py, enfocado en la transformación digital
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+      <div class="container">
+        <h2 class="heading-secondary text-center mb-8" data-es="En Números" data-en="By The Numbers">En Números</h2>
+        
+        <div class="stats-grid">
+          <div class="stat-item slide-up">
+            <span class="stat-number">3+</span>
+            <p class="stat-label" data-es="Años de Experiencia" data-en="Years of Experience">Años de Experiencia</p>
+          </div>
+          
+          <div class="stat-item slide-up">
+            <span class="stat-number">15+</span>
+            <p class="stat-label" data-es="Proyectos Completados" data-en="Completed Projects">Proyectos Completados</p>
+          </div>
+          
+          <div class="stat-item slide-up">
+            <span class="stat-number">500+</span>
+            <p class="stat-label" data-es="Usuarios Activos" data-en="Active Users">Usuarios Activos</p>
+          </div>
+          
+          <div class="stat-item slide-up">
+            <span class="stat-number">99%</span>
+            <p class="stat-label" data-es="Tiempo de Actividad" data-en="System Uptime">Tiempo de Actividad</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-unified">
       <div class="footer-content">
-        <div class="footer-icons">
-          <a href="https://www.instagram.com/manu.noceda/"
-            ><i class="fab fa-instagram"></i
-          ></a>
-          <a href="https://www.linkedin.com/in/estebanjaran/"
-            ><i class="fab fa-linkedin"></i
-          ></a>
-          <a href="#"><i class="fab fa-dribbble"></i></a>
-          <a href="https://github.com/stiv89"><i class="fab fa-github"></i></a>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/manu.noceda/" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/estebanjaran/" aria-label="LinkedIn">
+            <i class="fab fa-linkedin"></i>
+          </a>
+          <a href="#" aria-label="Dribbble">
+            <i class="fab fa-dribbble"></i>
+          </a>
+          <a href="https://github.com/stiv89" aria-label="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
         </div>
         <div class="footer-copyright">
-          <p>©2024 Esteban Jara. All Rights Reserved.</p>
+          <p>
+            ©2024 Esteban Jara. 
+            <span data-es="Todos los derechos reservados" data-en="All rights reserved">Todos los derechos reservados</span>
+          </p>
         </div>
       </div>
-    </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="static/js/global.js"></script>
   </body>
 </html>

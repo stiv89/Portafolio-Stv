@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" id="html-root">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,69 +9,234 @@
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💻%3C/text%3E%3C/svg%3E">
     
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+      // Theme and language initialization
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              'primary': ['Inter', 'sans-serif'],
+              'heading': ['Space Grotesk', 'sans-serif'],
+            },
+            colors: {
+              primary: {
+                50: '#f0f9ff',
+                500: '#3b82f6',
+                600: '#2563eb',
+                700: '#1d4ed8',
+                900: '#1e3a8a',
+              },
+              accent: {
+                orange: '#ff6b35',
+                blue: '#667eea',
+                purple: '#764ba2',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    
     <style>
-      body {
-        margin: 0;
-        padding: 0;
-        height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background: #333333;
-        color: #fff;
-        font-family: "Snell Roundhand", cursive;
-        position: relative;
+      :root {
+        --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --gradient-accent: linear-gradient(135deg, #ff6b35 0%, #f093fb 100%);
       }
 
-      .container {
-        text-align: center;
+      .gradient-text {
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
       }
 
-      h1 {
-        font-size: 4rem;
-        font-weight: normal;
+      .gradient-bg {
+        background: var(--gradient-primary);
       }
 
-      .bloque-inferior-izquierda {
-        width: 343px;
-        height: 318px;
-        position: absolute;
-        left: 0px;
-        top: 514px;
-        background: #d9d9d9;
-        box-shadow: 322.8px 322.8px 322.8px;
-        filter: blur(322.8px);
+      .fade-in {
+        animation: fadeIn 2s ease-in-out;
       }
 
-      .bloque-superior-derecha {
-        width: 343px;
-        height: 318px;
-        position: absolute;
-        left: 1054px;
-        top: -49px;
-        background: #d9d9d9;
-        box-shadow: 322.8px 322.8px 322.8px;
-        filter: blur(322.8px);
+      .pulse-slow {
+        animation: pulse 3s ease-in-out infinite;
+      }
+
+      @keyframes fadeIn {
+        0% { opacity: 0; transform: translateY(20px); }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+
+      .blob {
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        animation: blob 7s ease-in-out infinite;
+      }
+
+      @keyframes blob {
+        0%, 100% { transform: translate(0px, 0px) scale(1); }
+        33% { transform: translate(30px, -50px) scale(1.1); }
+        66% { transform: translate(-20px, 20px) scale(0.9); }
       }
     </style>
   </head>
-  <body>
-    <!-- Bloques de luces -->
-    <div class="bloque-inferior-izquierda"></div>
-    <div class="bloque-superior-derecha"></div>
+  <body class="min-h-screen bg-gray-900 dark:bg-gray-900 text-white font-primary relative overflow-hidden transition-colors duration-300">
+    <!-- Language and Theme Controls -->
+    <div class="fixed top-4 right-4 z-50 flex gap-2">
+      <!-- Language Selector -->
+      <div class="relative">
+        <select id="languageSelector" class="bg-gray-800 text-white rounded-lg px-3 py-2 text-sm border border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-500">
+          <option value="es">🇪🇸 ES</option>
+          <option value="en">🇺🇸 EN</option>
+        </select>
+      </div>
+      
+      <!-- Theme Toggle -->
+      <button id="themeToggle" class="bg-gray-800 hover:bg-gray-700 text-white rounded-lg p-2 transition-colors duration-200 border border-gray-700">
+        <i class="fas fa-moon text-sm"></i>
+      </button>
+    </div>
 
-    <!-- Contenedor del texto -->
-    <div class="container fade-out">
-      <h1>Esteban Jara</h1>
+    <!-- Animated Background Blobs -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="blob absolute top-0 left-0 w-80 h-80 bg-gradient-to-r from-primary-500/20 to-accent-blue/20 blur-3xl"></div>
+      <div class="blob absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-r from-accent-orange/20 to-accent-purple/20 blur-3xl animation-delay-2s"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="relative z-10 min-h-screen flex items-center justify-center">
+      <div class="text-center fade-in">
+        <h1 class="text-6xl md:text-8xl font-heading font-bold gradient-text mb-4 pulse-slow" data-es="Esteban Jara" data-en="Esteban Jara">
+          Esteban Jara
+        </h1>
+        <p class="text-xl md:text-2xl font-light text-gray-300 mb-8" data-es="Desarrollador Full-Stack & Fundador" data-en="Full-Stack Developer & Founder">
+          Desarrollador Full-Stack & Fundador
+        </p>
+        <div class="flex items-center justify-center gap-4">
+          <div class="w-12 h-0.5 bg-gradient-to-r from-transparent to-accent-orange"></div>
+          <span class="text-accent-orange font-medium" data-es="digita.com.py" data-en="digita.com.py">digita.com.py</span>
+          <div class="w-12 h-0.5 bg-gradient-to-l from-transparent to-accent-orange"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Progress Bar -->
+    <div class="fixed bottom-8 left-1/2 transform -translate-x-1/2">
+      <div class="bg-gray-800 rounded-full p-2 border border-gray-700">
+        <div class="w-64 h-1 bg-gray-700 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full gradient-bg transition-all duration-100 ease-out w-0"></div>
+        </div>
+      </div>
     </div>
 
     <script>
-      const urlAnterior = sessionStorage.getItem("redireccion");
-      setTimeout(function() {
-        localStorage.setItem('redirected_from_landing', 'true');
-        // Ruta relativa corregida
-        window.location.href = 'home.html';
-      }, 3000);
+      // Global state
+      let currentLang = localStorage.getItem('portfolio-lang') || 'es';
+      let currentTheme = localStorage.getItem('portfolio-theme') || 'dark';
+
+      // Initialize
+      document.addEventListener('DOMContentLoaded', function() {
+        initializeTheme();
+        initializeLanguage();
+        startLoadingAnimation();
+      });
+
+      // Theme Management
+      function initializeTheme() {
+        const html = document.getElementById('html-root');
+        const themeToggle = document.getElementById('themeToggle');
+        
+        if (currentTheme === 'light') {
+          html.classList.remove('dark');
+          document.body.className = document.body.className.replace('bg-gray-900', 'bg-gray-100');
+          document.body.className = document.body.className.replace('text-white', 'text-gray-900');
+          themeToggle.innerHTML = '<i class="fas fa-sun text-sm"></i>';
+        } else {
+          html.classList.add('dark');
+          themeToggle.innerHTML = '<i class="fas fa-moon text-sm"></i>';
+        }
+        
+        themeToggle.addEventListener('click', toggleTheme);
+      }
+
+      function toggleTheme() {
+        const html = document.getElementById('html-root');
+        const themeToggle = document.getElementById('themeToggle');
+        
+        if (currentTheme === 'dark') {
+          currentTheme = 'light';
+          html.classList.remove('dark');
+          document.body.className = document.body.className.replace('bg-gray-900', 'bg-gray-100');
+          document.body.className = document.body.className.replace('text-white', 'text-gray-900');
+          themeToggle.innerHTML = '<i class="fas fa-sun text-sm"></i>';
+        } else {
+          currentTheme = 'dark';
+          html.classList.add('dark');
+          document.body.className = document.body.className.replace('bg-gray-100', 'bg-gray-900');
+          document.body.className = document.body.className.replace('text-gray-900', 'text-white');
+          themeToggle.innerHTML = '<i class="fas fa-moon text-sm"></i>';
+        }
+        
+        localStorage.setItem('portfolio-theme', currentTheme);
+      }
+
+      // Language Management
+      function initializeLanguage() {
+        const languageSelector = document.getElementById('languageSelector');
+        languageSelector.value = currentLang;
+        updateLanguage();
+        languageSelector.addEventListener('change', function() {
+          currentLang = this.value;
+          localStorage.setItem('portfolio-lang', currentLang);
+          updateLanguage();
+        });
+      }
+
+      function updateLanguage() {
+        const elements = document.querySelectorAll('[data-es][data-en]');
+        elements.forEach(element => {
+          element.textContent = element.getAttribute(`data-${currentLang}`);
+        });
+        
+        // Update page title
+        const titles = {
+          'es': 'Esteban Jara - Desarrollador Full-Stack & Fundador de digita.com.py',
+          'en': 'Esteban Jara - Full-Stack Developer & Founder of digita.com.py'
+        };
+        document.title = titles[currentLang];
+      }
+
+      // Loading Animation
+      function startLoadingAnimation() {
+        const progressBar = document.getElementById('progressBar');
+        let progress = 0;
+        
+        const interval = setInterval(() => {
+          progress += Math.random() * 3;
+          if (progress >= 100) {
+            progress = 100;
+            clearInterval(interval);
+            setTimeout(() => {
+              localStorage.setItem('redirected_from_landing', 'true');
+              localStorage.setItem('portfolio-lang', currentLang);
+              localStorage.setItem('portfolio-theme', currentTheme);
+              window.location.href = 'home.html';
+            }, 500);
+          }
+          progressBar.style.width = progress + '%';
+        }, 50);
+      }
     </script>
   </body>
 </html>

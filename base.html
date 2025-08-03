@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Dynamic Title -->
+    <title data-es="Esteban Jara - Desarrollador Full-Stack & Diseñador UX" data-en="Esteban Jara - Full-Stack Developer & UX Designer">Esteban Jara - Full-Stack Developer & UX Designer</title>
+    
+    <!-- Dynamic Meta Tags -->
+    <meta name="page-title" data-es="Esteban Jara - Desarrollador Full-Stack & Diseñador UX Portfolio" data-en="Esteban Jara - Full-Stack Developer & UX Designer Portfolio">
+    <meta name="description" content="Software Engineering student with 3+ years building scalable web applications using Python/Django, JavaScript, and modern UX/UI principles. Available for freelance projects.">
+    <meta name="keywords" content="Full-Stack Developer, Python Django, JavaScript React, UX UI Designer, Software Engineer, Web Development, Paraguay">
+    <meta name="author" content="Esteban Jara">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💻%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💻%3C/text%3E%3C/svg%3E">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="static/css/global.css">
+    
+    <!-- Page-specific styles will be inserted here -->
+    <style id="page-styles">
+        /* Base styles that are common to all pages */
+        :root {
+            --primary-bg: #0a0a0a;
+            --secondary-bg: #111111;
+            --accent-1: #ff6b35;
+            --accent-2: #f7931e;
+            --accent-3: #00d4aa;
+            --accent-4: #b942f5;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --text-muted: #666666;
+            --grain-opacity: 0.05;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--primary-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            cursor: url("data:image/svg+xml,%3Csvg width='20' height='20' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='10' cy='10' r='8' fill='%23ff6b35' opacity='0.8'/%3E%3C/svg%3E"), auto;
+        }
+
+        /* Custom cursor for interactive elements */
+        a, button, .project-card, .tech-tag, .metric-card, .contact-item {
+            cursor: url("data:image/svg+xml,%3Csvg width='24' height='24' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='12' cy='12' r='8' fill='%23ff6b35'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23ffffff'/%3E%3C/svg%3E"), pointer !important;
+        }
+
+        /* Custom cursor for text inputs */
+        input, textarea {
+            cursor: url("data:image/svg+xml,%3Csvg width='20' height='20' xmlns='http://www.w3.org/2000/svg'%3E%3Cline x1='10' y1='4' x2='10' y2='16' stroke='%23ff6b35' stroke-width='2'/%3E%3C/svg%3E"), text !important;
+        }
+
+        /* Noise Texture */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(185, 66, 245, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(0, 212, 170, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: 
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.02) 1px,
+                    transparent 2px
+                ),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.02) 1px,
+                    transparent 2px
+                );
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--secondary-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, var(--accent-1), var(--accent-2));
+            border-radius: 4px;
+        }
+
+        /* Navigation */
+        .nav-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .nav-scrolled {
+            background: rgba(10, 10, 10, 0.9);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(45deg, var(--accent-1), var(--accent-2));
+            transition: width 0.3s ease;
+        }
+
+        .logo:hover::after {
+            width: 100%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            position: relative;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -10px;
+            right: -10px;
+            bottom: -5px;
+            background: linear-gradient(45deg, var(--accent-1), var(--accent-2));
+            opacity: 0;
+            border-radius: 8px;
+            z-index: -1;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a:hover::before {
+            opacity: 0.1;
+        }
+
+        .nav-links a.active {
+            color: var(--accent-1);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--secondary-bg);
+            padding: 50px 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-text {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--text-muted);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .footer-social a:hover {
+            border-color: var(--accent-1);
+            color: var(--accent-1);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .nav-content {
+                padding: 15px 4%;
+            }
+            
+            .nav-links {
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-content {
+                padding: 15px 5%;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .nav-links a {
+                font-size: 14px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-content {
+                padding: 15px 5%;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Language and Theme Controls -->
+    <div style="position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; gap: 10px;">
+        <!-- Language Selector -->
+        <select id="languageSelector" style="background: #111; color: white; border: 1px solid #333; border-radius: 8px; padding: 8px 12px; font-size: 14px;">
+            <option value="es">🇪🇸 ES</option>
+            <option value="en">🇺🇸 EN</option>
+        </select>
+        
+        <!-- Theme Toggle -->
+        <button id="themeToggle" style="background: #111; color: white; border: 1px solid #333; border-radius: 8px; padding: 8px; cursor: pointer; transition: all 0.3s ease;">
+            <i class="fas fa-sun"></i>
+        </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-container" id="navbar">
+        <div class="nav-content">
+            <div class="logo" onclick="window.location.href='home.html'" data-es="ESTEBAN" data-en="ESTEBAN">ESTEBAN</div>
+            <ul class="nav-links">
+                <li><a href="home.html" id="nav-home" data-es="Inicio" data-en="Home">Inicio</a></li>
+                <li><a href="about.html" id="nav-about" data-es="Acerca" data-en="About">Acerca</a></li>
+                <li><a href="experience.html" id="nav-experience" data-es="Experiencia" data-en="Experience">Experiencia</a></li>
+                <li><a href="studies.html" id="nav-studies" data-es="Estudios" data-en="Studies">Estudios</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+        <!-- Page-specific content will be inserted here -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-text">
+                <span data-es="© 2024 Esteban Jara. Todos los derechos reservados." data-en="© 2024 Esteban Jara. All rights reserved.">
+                    © 2024 Esteban Jara. Todos los derechos reservados.
+                </span>
+            </div>
+            <div class="footer-social">
+                <a href="https://www.linkedin.com/in/estebanjaran/" target="_blank" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="https://github.com/stiv89" target="_blank" aria-label="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.instagram.com/manu.noceda/" target="_blank" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" target="_blank" aria-label="Dribbble">
+                    <i class="fab fa-dribbble"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Base Scripts -->
+    <script src="static/js/global.js"></script>
+    <script>
+        // Base functionality that's common to all pages
+        
+        // Navigation scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Global state management for theme and language
+        let currentLang = localStorage.getItem('portfolio-lang') || 'es';
+        let currentTheme = localStorage.getItem('portfolio-theme') || 'dark';
+
+        // Initialize theme and language on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeTheme();
+            initializeLanguage();
+            setupControlsListeners();
+            setActiveNavLink();
+        });
+
+        // Set active navigation link based on current page
+        function setActiveNavLink() {
+            const currentPage = window.location.pathname.split('/').pop() || 'home.html';
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                const linkPage = link.getAttribute('href');
+                if (linkPage === currentPage || 
+                    (currentPage === '' && linkPage === 'home.html') ||
+                    (currentPage === 'index.html' && linkPage === 'home.html')) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Theme management
+        function initializeTheme() {
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                themeToggle.innerHTML = currentTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            }
+        }
+
+        function enableLightMode() {
+            document.documentElement.setAttribute('data-theme', 'light');
+            document.documentElement.style.setProperty('--primary-bg', '#ffffff');
+            document.documentElement.style.setProperty('--secondary-bg', '#f8f9fa');
+            document.documentElement.style.setProperty('--text-primary', '#333333');
+            document.documentElement.style.setProperty('--text-secondary', '#666666');
+            document.documentElement.style.setProperty('--text-muted', '#999999');
+        }
+
+        function enableDarkMode() {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.documentElement.style.setProperty('--primary-bg', '#0a0a0a');
+            document.documentElement.style.setProperty('--secondary-bg', '#111111');
+            document.documentElement.style.setProperty('--text-primary', '#ffffff');
+            document.documentElement.style.setProperty('--text-secondary', '#a0a0a0');
+            document.documentElement.style.setProperty('--text-muted', '#666666');
+        }
+
+        function toggleTheme() {
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('portfolio-theme', currentTheme);
+            
+            if (currentTheme === 'light') {
+                enableLightMode();
+            } else {
+                enableDarkMode();
+            }
+            
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                themeToggle.innerHTML = currentTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            }
+        }
+
+        // Language management
+        function initializeLanguage() {
+            const languageSelector = document.getElementById('languageSelector');
+            if (languageSelector) {
+                languageSelector.value = currentLang;
+            }
+            updateLanguage();
+        }
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('portfolio-lang', currentLang);
+            updateLanguage();
+        }
+
+        function updateLanguage() {
+            const elements = document.querySelectorAll('[data-es][data-en]');
+            elements.forEach(element => {
+                const text = element.getAttribute(`data-${currentLang}`);
+                if (text) {
+                    if (element.tagName === 'INPUT' && element.type === 'submit') {
+                        element.value = text;
+                    } else if (element.hasAttribute('placeholder')) {
+                        element.placeholder = text;
+                    } else {
+                        element.textContent = text;
+                    }
+                }
+            });
+
+            // Update page title
+            const title = document.querySelector('title');
+            if (title && title.hasAttribute(`data-${currentLang}`)) {
+                title.textContent = title.getAttribute(`data-${currentLang}`);
+            }
+
+            // Update meta description if it has language attributes
+            const metaDesc = document.querySelector('meta[name="description"]');
+            if (metaDesc && metaDesc.hasAttribute(`data-${currentLang}`)) {
+                metaDesc.setAttribute('content', metaDesc.getAttribute(`data-${currentLang}`));
+            }
+        }
+
+        function setupControlsListeners() {
+            const languageSelector = document.getElementById('languageSelector');
+            const themeToggle = document.getElementById('themeToggle');
+
+            if (languageSelector) {
+                languageSelector.addEventListener('change', function() {
+                    changeLanguage(this.value);
+                });
+            }
+
+            if (themeToggle) {
+                themeToggle.addEventListener('click', toggleTheme);
+            }
+        }
+
+        // Smooth scrolling for navigation links (for single page sections)
+        document.querySelectorAll('.nav-links a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // External links functionality
+        document.querySelectorAll('.social-links a, .footer-social a').forEach(link => {
+            if (link.getAttribute('href') !== '#') {
+                link.addEventListener('click', function() {
+                    // Analytics tracking could go here
+                    console.log('External link clicked:', this.href);
+                });
+            }
+        });
+    </script>
+    
+    <!-- Page-specific scripts will be inserted here -->
+    <script id="page-scripts">
+        // Page-specific JavaScript will be added here
+    </script>
+</body>
+</html>
