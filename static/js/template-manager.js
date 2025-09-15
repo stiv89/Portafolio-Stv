@@ -180,11 +180,11 @@ class TemplateManager {
                 <div class="tech-metrics-container">
                     <div class="metrics-grid">
                         <div class="metric-card">
-                            <div class="metric-number">17+</div>
+                            <div class="metric-number">10+</div>
                             <div class="metric-label" data-es="Proyectos Entregados" data-en="Projects Delivered">Proyectos Entregados</div>
                         </div>
                         <div class="metric-card">
-                            <div class="metric-number">1.5K+</div>
+                            <div class="metric-number">12+</div>
                             <div class="metric-label" data-es="Descargas de Apps" data-en="App Downloads">Descargas de Apps</div>
                         </div>
                         <div class="metric-card">
