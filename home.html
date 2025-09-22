@@ -1212,7 +1212,334 @@
             text-decoration: underline;
         }
 
-        /* Technologies & Metrics Section */
+        /* Timeline Section */
+        .timeline-section {
+            padding: 100px 5%;
+            background: var(--secondary-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timeline-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(0, 212, 170, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .timeline-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, 
+                transparent 0%, 
+                var(--accent-1) 10%, 
+                var(--accent-2) 50%, 
+                var(--accent-3) 90%, 
+                transparent 100%);
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 60px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease;
+        }
+
+        .timeline-item.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+            text-align: left;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: 50%;
+            top: 30px;
+            transform: translateX(-50%);
+            z-index: 3;
+        }
+
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent-1), var(--accent-2));
+            border: 4px solid var(--secondary-bg);
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover .timeline-dot {
+            transform: scale(1.3);
+            box-shadow: 0 0 30px rgba(255, 107, 53, 0.5);
+        }
+
+        .timeline-content {
+            flex: 1;
+            max-width: 45%;
+            background: var(--primary-bg);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            width: 0;
+            height: 0;
+            border: 15px solid transparent;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -30px;
+            border-left-color: var(--primary-bg);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -30px;
+            border-right-color: var(--primary-bg);
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-1);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.1);
+        }
+
+        .timeline-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .timeline-badge.current {
+            background: linear-gradient(45deg, var(--accent-3), var(--accent-4));
+            color: white;
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        .timeline-badge.program {
+            background: linear-gradient(45deg, var(--accent-2), var(--accent-1));
+            color: white;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { 
+                box-shadow: 0 0 5px rgba(0, 212, 170, 0.5); 
+            }
+            50% { 
+                box-shadow: 0 0 20px rgba(0, 212, 170, 0.8); 
+            }
+        }
+
+        .timeline-date {
+            font-size: 14px;
+            color: var(--accent-1);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .timeline-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+            line-height: 1.2;
+        }
+
+        .timeline-company {
+            font-size: 18px;
+            color: var(--accent-3);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .timeline-description {
+            margin-bottom: 20px;
+        }
+
+        .timeline-description p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .timeline-technologies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tech-pill {
+            background: rgba(255, 107, 53, 0.1);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            color: var(--accent-1);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .tech-pill:hover {
+            background: var(--accent-1);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .timeline-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent-3);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-link:hover {
+            color: var(--accent-2);
+            transform: translateX(5px);
+        }
+
+        .timeline-link i {
+            font-size: 12px;
+        }
+
+        /* Mobile Responsive for Timeline */
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                flex-direction: row !important;
+                text-align: left !important;
+                margin-bottom: 40px;
+            }
+
+            .timeline-marker {
+                left: 30px;
+                transform: none;
+            }
+
+            .timeline-content {
+                max-width: none;
+                margin-left: 70px;
+            }
+
+            .timeline-content::before {
+                left: -30px !important;
+                right: auto !important;
+                border-left-color: transparent !important;
+                border-right-color: var(--primary-bg) !important;
+            }
+
+            .timeline-title {
+                font-size: 20px;
+            }
+
+            .timeline-company {
+                font-size: 16px;
+            }
+
+            .timeline-technologies {
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .timeline-section {
+                padding: 60px 5%;
+            }
+
+            .timeline-content {
+                padding: 20px;
+                margin-left: 50px;
+            }
+
+            .timeline-marker {
+                left: 20px;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-title {
+                font-size: 18px;
+            }
+
+            .timeline-company {
+                font-size: 14px;
+            }
+
+            .timeline-description p {
+                font-size: 14px;
+            }
+
+            .tech-pill {
+                font-size: 10px;
+                padding: 3px 8px;
+            }
+        }
         .technologies-metrics {
             padding: 100px 5%;
             background: var(--primary-bg);
@@ -1946,7 +2273,7 @@
             <div class="logo" onclick="location.reload()">ESTEBAN</div>
             <ul class="nav-links">
                 <li><a href="#home" class="active">Home</a></li>
-                <li><a href="about.html">About</a></li>
+                <li><a href="#experience">Experience</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
@@ -1986,6 +2313,88 @@
                     <div class="floating-element"></div>
                     <div class="floating-element"></div>
                     <div class="floating-element"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section" id="experience">
+        <div class="timeline-container">
+            <div class="section-header">
+                <h2 class="section-title" data-es="Experiencia Profesional" data-en="Professional Experience">Experiencia Profesional</h2>
+                <p class="section-subtitle" data-es="Mi trayectoria en el desarrollo de software" data-en="My journey in software development">Mi trayectoria en el desarrollo de software</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="timeline-marker">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-line"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-badge current">Actual</div>
+                        <div class="timeline-date">OCT 2024 - Presente</div>
+                        <h3 class="timeline-title">Full stack developer</h3>
+                        <h4 class="timeline-company">Digita Paraguay</h4>
+                        <div class="timeline-description">
+                            <p data-es="Diseñé y desarrollé sitios web personalizados, mejorando la usabilidad y la identidad de marca para los clientes" data-en="Designed and developed customized websites, improving usability and brand identity for clients">Diseñé y desarrollé sitios web personalizados, mejorando la usabilidad y la identidad de marca para los clientes</p>
+                            <p data-es="Gestioné el ciclo completo de desarrollo: recopilación de requisitos, diseño UX/UI, implementación frontend y backend" data-en="Managed the full development cycle: requirements gathering, UX/UI design, frontend & backend implementation">Gestioné el ciclo completo de desarrollo: recopilación de requisitos, diseño UX/UI, implementación frontend y backend</p>
+                        </div>
+                        <div class="timeline-technologies">
+                            <span class="tech-pill">Python</span>
+                            <span class="tech-pill">Django</span>
+                            <span class="tech-pill">JavaScript</span>
+                            <span class="tech-pill">React</span>
+                            <span class="tech-pill">PostgreSQL</span>
+                        </div>
+                        <a href="https://estebanportafolio.me" class="timeline-link" target="_blank">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span data-es="Ver Portfolio" data-en="View Portfolio">Ver Portfolio</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="timeline-marker">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-line"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">JAN - MAY 2025</div>
+                        <h3 class="timeline-title">Frontend Developer</h3>
+                        <h4 class="timeline-company">CABAL PARAGUAY LTDA</h4>
+                        <div class="timeline-description">
+                            <p data-es="Desarrollé y mantuve aplicaciones web responsivas utilizando React, JavaScript y TypeScript (TSX)" data-en="Developed and maintained responsive web applications using React, JavaScript and TypeScript (TSX)">Desarrollé y mantuve aplicaciones web responsivas utilizando React, JavaScript y TypeScript (TSX)</p>
+                        </div>
+                        <div class="timeline-technologies">
+                            <span class="tech-pill">React</span>
+                            <span class="tech-pill">TypeScript</span>
+                            <span class="tech-pill">JavaScript</span>
+                            <span class="tech-pill">HTML5</span>
+                            <span class="tech-pill">CSS3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="timeline-marker">
+                        <div class="timeline-dot"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-badge program">Work & Travel</div>
+                        <div class="timeline-date">2023 - 2024</div>
+                        <h3 class="timeline-title">IT Intern</h3>
+                        <h4 class="timeline-company">Hyatt Regency Lake Tahoe</h4>
+                        <div class="timeline-description">
+                            <p data-es="Asistí al equipo de TI con la resolución de problemas de hardware y software, apoyando las operaciones de red" data-en="Assisted the IT team with troubleshooting hardware and software issues, supporting network operations">Asistí al equipo de TI con la resolución de problemas de hardware y software, apoyando las operaciones de red</p>
+                        </div>
+                        <div class="timeline-technologies">
+                            <span class="tech-pill">Network Support</span>
+                            <span class="tech-pill">Hardware</span>
+                            <span class="tech-pill">Software Troubleshooting</span>
+                            <span class="tech-pill">Windows</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -2482,6 +2891,26 @@
             });
         });
 
+        // Timeline scroll animations
+        function initTimelineAnimations() {
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            
+            const timelineObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                    }
+                });
+            }, {
+                threshold: 0.3,
+                rootMargin: '0px 0px -100px 0px'
+            });
+            
+            timelineItems.forEach(item => {
+                timelineObserver.observe(item);
+            });
+        }
+
         // Add intersection observer for animations
         const observerOptions = {
             threshold: 0.1,
@@ -2499,6 +2928,10 @@
 
         // Observe elements for scroll animations
         document.addEventListener('DOMContentLoaded', function() {
+            // Initialize timeline animations
+            initTimelineAnimations();
+            
+            // Initialize other animations
             const animateElements = document.querySelectorAll('.metric-card, .tech-category, .contact-item');
             animateElements.forEach(el => {
                 el.style.opacity = '0';
@@ -2623,13 +3056,13 @@
             const translations = {
                 es: {
                     'nav.home': 'Inicio',
-                    'nav.about': 'Acerca',
+                    'nav.experience': 'Experiencia',
                     'nav.projects': 'Proyectos',
                     'nav.contact': 'Contacto'
                 },
                 en: {
                     'nav.home': 'Home',
-                    'nav.about': 'About',
+                    'nav.experience': 'Experience',
                     'nav.projects': 'Projects',
                     'nav.contact': 'Contact'
                 }
@@ -2638,7 +3071,7 @@
             // Update navigation links
             const navLinks = document.querySelectorAll('.nav-links a');
             navLinks.forEach((link, index) => {
-                const keys = ['nav.home', 'nav.about', 'nav.projects', 'nav.contact'];
+                const keys = ['nav.home', 'nav.experience', 'nav.projects', 'nav.contact'];
                 if (keys[index] && translations[currentLang][keys[index]]) {
                     link.textContent = translations[currentLang][keys[index]];
                 }
@@ -2659,6 +3092,24 @@
                     changeLanguage(this.value);
                 });
             }
+
+            // Smooth scrolling for navigation links
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href.startsWith('#')) {
+                        e.preventDefault();
+                        const targetSection = document.querySelector(href);
+                        if (targetSection) {
+                            targetSection.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    }
+                });
+            });
         }
     </script>
 </body>
