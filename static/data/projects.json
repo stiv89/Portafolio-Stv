@@ -1,20 +1,22 @@
 {
+  "categories": ["DEVELOPMENT", "UX"],
   "projects": [
     {
       "id": 1,
+      "type": "DEVELOPMENT",
       "title": {
-        "es": "Sistema de Gestión Empresarial",
-        "en": "Business Management System"
+        "es": "Proyecto Dev 1",
+        "en": "Dev Project 1"
       },
       "category": {
         "es": "Aplicación Web",
         "en": "Web Application"
       },
       "description": {
-        "es": "Plataforma completa de gestión empresarial desarrollada con Django y React, incluyendo módulos de inventario, facturación y reportes.",
-        "en": "Complete business management platform developed with Django and React, including inventory, billing and reporting modules."
+        "es": "Descripción del proyecto de desarrollo 1 - COMPLETA AQUÍ TU INFORMACIÓN",
+        "en": "Development project 1 description - ADD YOUR INFO HERE"
       },
-      "image": "static/images/projects/project1.jpg",
+      "image": "static/images/projects/DEVELOPMENT/project-dev-1.jpg",
       "technologies": ["Django", "React", "PostgreSQL", "Docker"],
       "links": {
         "demo": "#",
@@ -23,20 +25,21 @@
     },
     {
       "id": 2,
+      "type": "DEVELOPMENT",
       "title": {
-        "es": "Plataforma E-commerce",
-        "en": "E-commerce Platform"
+        "es": "Proyecto Dev 2",
+        "en": "Dev Project 2"
       },
       "category": {
-        "es": "Comercio Electrónico",
-        "en": "E-commerce"
+        "es": "Aplicación Móvil",
+        "en": "Mobile App"
       },
       "description": {
-        "es": "Tienda en línea completa con pasarela de pagos integrada, panel de administración y sistema de recomendaciones.",
-        "en": "Complete online store with integrated payment gateway, admin panel and recommendation system."
+        "es": "Descripción del proyecto de desarrollo 2 - COMPLETA AQUÍ TU INFORMACIÓN",
+        "en": "Development project 2 description - ADD YOUR INFO HERE"
       },
-      "image": "static/images/projects/project2.jpg",
-      "technologies": ["Python", "Flask", "Stripe API", "MongoDB"],
+      "image": "static/images/projects/DEVELOPMENT/project-dev-2.jpg",
+      "technologies": ["React Native", "Node.js", "MongoDB"],
       "links": {
         "demo": "#",
         "code": "#"
@@ -44,20 +47,21 @@
     },
     {
       "id": 3,
+      "type": "DEVELOPMENT",
       "title": {
-        "es": "Aplicación Móvil de Delivery",
-        "en": "Delivery Mobile App"
+        "es": "Proyecto Dev 3",
+        "en": "Dev Project 3"
       },
       "category": {
-        "es": "Aplicación Móvil",
-        "en": "Mobile App"
+        "es": "API Backend",
+        "en": "Backend API"
       },
       "description": {
-        "es": "App híbrida para delivery de comida con geolocalización, seguimiento en tiempo real y sistema de calificaciones.",
-        "en": "Hybrid food delivery app with geolocation, real-time tracking and rating system."
+        "es": "Descripción del proyecto de desarrollo 3 - COMPLETA AQUÍ TU INFORMACIÓN",
+        "en": "Development project 3 description - ADD YOUR INFO HERE"
       },
-      "image": "static/images/projects/project3.jpg",
-      "technologies": ["React Native", "Node.js", "Socket.io", "Google Maps API"],
+      "image": "static/images/projects/DEVELOPMENT/project-dev-3.jpg",
+      "technologies": ["Python", "FastAPI", "PostgreSQL", "Redis"],
       "links": {
         "demo": "#",
         "code": "#"
@@ -65,20 +69,109 @@
     },
     {
       "id": 4,
+      "type": "DEVELOPMENT",
       "title": {
-        "es": "Dashboard de Visualización de Datos",
-        "en": "Data Visualization Dashboard"
+        "es": "Proyecto Dev 4",
+        "en": "Dev Project 4"
       },
       "category": {
-        "es": "Panel de Control",
-        "en": "Dashboard"
+        "es": "E-commerce",
+        "en": "E-commerce"
       },
       "description": {
-        "es": "Panel interactivo para análisis de datos empresariales con gráficos en tiempo real y reportes automatizados.",
-        "en": "Interactive panel for business data analysis with real-time charts and automated reports."
+        "es": "Descripción del proyecto de desarrollo 4 - COMPLETA AQUÍ TU INFORMACIÓN",
+        "en": "Development project 4 description - ADD YOUR INFO HERE"
       },
-      "image": "static/images/projects/project4.jpg",
-      "technologies": ["D3.js", "Python", "Pandas", "Chart.js"],
+      "image": "static/images/projects/DEVELOPMENT/project-dev-4.jpg",
+      "technologies": ["Next.js", "Stripe", "TailwindCSS"],
+      "links": {
+        "demo": "#",
+        "code": "#"
+      }
+    },
+    {
+      "id": 5,
+      "type": "UX",
+      "title": {
+        "es": "Proyecto UX 1",
+        "en": "UX Project 1"
+      },
+      "category": {
+        "es": "Diseño UX/UI",
+        "en": "UX/UI Design"
+      },
+      "description": {
+        "es": "Descripción del proyecto UX 1 - COMPLETA AQUÍ TU INFORMACIÓN",
+        "en": "UX project 1 description - ADD YOUR INFO HERE"
+      },
+      "image": "static/images/projects/UX/project-ux-1.jpg",
+      "technologies": ["Figma", "Adobe XD", "User Research", "Prototyping"],
+      "links": {
+        "demo": "#",
+        "code": "#"
+      }
+    },
+    {
+      "id": 6,
+      "type": "UX",
+      "title": {
+        "es": "Proyecto UX 2",
+        "en": "UX Project 2"
+      },
+      "category": {
+        "es": "Diseño de Producto",
+        "en": "Product Design"
+      },
+      "description": {
+        "es": "Descripción del proyecto UX 2 - COMPLETA AQUÍ TU INFORMACIÓN",
+        "en": "UX project 2 description - ADD YOUR INFO HERE"
+      },
+      "image": "static/images/projects/UX/project-ux-2.jpg",
+      "technologies": ["Sketch", "InVision", "User Testing", "Wireframing"],
+      "links": {
+        "demo": "#",
+        "code": "#"
+      }
+    },
+    {
+      "id": 7,
+      "type": "UX",
+      "title": {
+        "es": "Proyecto UX 3",
+        "en": "UX Project 3"
+      },
+      "category": {
+        "es": "Diseño de Interfaz",
+        "en": "Interface Design"
+      },
+      "description": {
+        "es": "Descripción del proyecto UX 3 - COMPLETA AQUÍ TU INFORMACIÓN",
+        "en": "UX project 3 description - ADD YOUR INFO HERE"
+      },
+      "image": "static/images/projects/UX/project-ux-3.jpg",
+      "technologies": ["Figma", "Design System", "Accessibility", "Mobile First"],
+      "links": {
+        "demo": "#",
+        "code": "#"
+      }
+    },
+    {
+      "id": 8,
+      "type": "UX",
+      "title": {
+        "es": "Proyecto UX 4",
+        "en": "UX Project 4"
+      },
+      "category": {
+        "es": "Branding & UX",
+        "en": "Branding & UX"
+      },
+      "description": {
+        "es": "Descripción del proyecto UX 4 - COMPLETA AQUÍ TU INFORMACIÓN",
+        "en": "UX project 4 description - ADD YOUR INFO HERE"
+      },
+      "image": "static/images/projects/UX/project-ux-4.jpg",
+      "technologies": ["Adobe Creative Suite", "Branding", "UX Strategy", "Visual Design"],
       "links": {
         "demo": "#",
         "code": "#"
@@ -88,7 +181,7 @@
   "bookCover": {
     "title": "PORTAFOLIO",
     "subtitle": "ESTEBAN JARA",
-    "year": "2024"
+    "year": "2025"
   },
   "backCover": {
     "title": {

@@ -1,4 +1,4 @@
-// Interactive Project Book - Dynamic Data Loading
+// Interactive Project Book - Dynamic Data Loading with Filters
 class ProjectBook {
     constructor() {
         this.currentPage = 0;
@@ -10,12 +10,20 @@ class ProjectBook {
         this.isAnimating = false;
         this.projectsData = null;
         this.currentLang = localStorage.getItem('portfolio-lang') || 'es';
+        this.currentFilter = 'ALL'; // ALL, DEVELOPMENT, UX
+        this.filteredProjects = [];
     }
 
     async init() {
         try {
             // Load projects data from JSON
             await this.loadProjectsData();
+            
+            // Create filter buttons
+            this.createFilterButtons();
+            
+            // Apply initial filter
+            this.applyFilter('ALL');
             
             // Render the book with dynamic content
             this.renderBook();
@@ -73,12 +81,69 @@ class ProjectBook {
         } catch (error) {
             console.error('Error loading projects:', error);
             // Fallback to empty data
-            this.projectsData = { projects: [], bookCover: {}, backCover: {} };
+            this.projectsData = { projects: [], bookCover: {}, backCover: {}, categories: [] };
+        }
+    }
+
+    createFilterButtons() {
+        const sectionHeader = document.querySelector('.projects .section-header');
+        if (!sectionHeader) return;
+
+        // Create filter container
+        const filterContainer = document.createElement('div');
+        filterContainer.className = 'project-filters';
+        filterContainer.innerHTML = `
+            <button class="filter-btn active" data-filter="ALL">
+                <i class="fas fa-th"></i>
+                <span data-es="Todos" data-en="All">Todos</span>
+            </button>
+            <button class="filter-btn" data-filter="DEVELOPMENT">
+                <i class="fas fa-code"></i>
+                <span data-es="Desarrollo" data-en="Development">Desarrollo</span>
+            </button>
+            <button class="filter-btn" data-filter="UX">
+                <i class="fas fa-paint-brush"></i>
+                <span data-es="UX/UI" data-en="UX/UI">UX/UI</span>
+            </button>
+        `;
+
+        // Insert after subtitle
+        sectionHeader.appendChild(filterContainer);
+
+        // Add event listeners to filter buttons
+        const filterButtons = filterContainer.querySelectorAll('.filter-btn');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+                this.applyFilter(filter);
+                
+                // Update active state
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+    }
+
+    applyFilter(filter) {
+        this.currentFilter = filter;
+        
+        if (filter === 'ALL') {
+            this.filteredProjects = this.projectsData.projects;
+        } else {
+            this.filteredProjects = this.projectsData.projects.filter(
+                project => project.type === filter
+            );
+        }
+        
+        // Re-render book with filtered projects
+        if (this.filteredProjects.length > 0) {
+            this.renderBook();
+            this.showPage(0);
         }
     }
 
     renderBook() {
-        if (!this.projectsData || !this.projectsData.projects) return;
+        if (!this.filteredProjects || this.filteredProjects.length === 0) return;
 
         const bookPagesContainer = document.querySelector('.book-pages');
         if (!bookPagesContainer) return;
@@ -92,8 +157,8 @@ class ProjectBook {
         // Clear existing pages
         bookPagesContainer.innerHTML = '';
 
-        // Render each project page
-        this.projectsData.projects.forEach((project, index) => {
+        // Render each filtered project page
+        this.filteredProjects.forEach((project, index) => {
             const pageElement = this.createProjectPage(project, index);
             bookPagesContainer.appendChild(pageElement);
         });
@@ -166,7 +231,7 @@ class ProjectBook {
 
         this.indicators.innerHTML = '';
         
-        this.projectsData.projects.forEach((_, index) => {
+        this.filteredProjects.forEach((_, index) => {
             const indicator = document.createElement('span');
             indicator.className = 'indicator';
             indicator.dataset.page = index;

@@ -1,0 +1,200 @@
+{
+  "categories": ["DEVELOPMENT", "UX"],
+  "projects": [
+    {
+      "id": 1,
+      "type": "DEVELOPMENT",
+      "title": {
+        "es": "Sistema de Gestión Empresarial",
+        "en": "Business Management System"
+      },
+      "category": {
+        "es": "Aplicación Web",
+        "en": "Web Application"
+      },
+      "description": {
+        "es": "Plataforma completa de gestión empresarial con módulos de inventario, facturación y reportes en tiempo real",
+        "en": "Complete business management platform with inventory, billing and real-time reporting modules"
+      },
+      "image": "static/images/projects/DEVELOPMENT/project-dev-1.jpg",
+      "technologies": ["Django", "React", "PostgreSQL", "Docker", "Redis"],
+      "links": {
+        "demo": "https://business-system-demo.com",
+        "code": "https://github.com/stiv89/business-system"
+      }
+    },
+    {
+      "id": 2,
+      "type": "DEVELOPMENT",
+      "title": {
+        "es": "App Móvil de Delivery",
+        "en": "Delivery Mobile App"
+      },
+      "category": {
+        "es": "Aplicación Móvil",
+        "en": "Mobile App"
+      },
+      "description": {
+        "es": "App híbrida para delivery con geolocalización en tiempo real, sistema de calificaciones y chat integrado",
+        "en": "Hybrid delivery app with real-time geolocation, rating system and integrated chat"
+      },
+      "image": "static/images/projects/DEVELOPMENT/project-dev-2.jpg",
+      "technologies": ["React Native", "Node.js", "Socket.io", "MongoDB"],
+      "links": {
+        "demo": "#",
+        "code": "https://github.com/stiv89/delivery-app"
+      }
+    },
+    {
+      "id": 3,
+      "type": "DEVELOPMENT",
+      "title": {
+        "es": "API RESTful para IoT",
+        "en": "RESTful API for IoT"
+      },
+      "category": {
+        "es": "Backend API",
+        "en": "Backend API"
+      },
+      "description": {
+        "es": "API escalable para gestión de dispositivos IoT con autenticación JWT, rate limiting y documentación Swagger",
+        "en": "Scalable API for IoT device management with JWT authentication, rate limiting and Swagger docs"
+      },
+      "image": "static/images/projects/DEVELOPMENT/project-dev-3.jpg",
+      "technologies": ["FastAPI", "PostgreSQL", "Redis", "Docker"],
+      "links": {
+        "demo": "https://api-docs.example.com",
+        "code": "https://github.com/stiv89/iot-api"
+      }
+    },
+    {
+      "id": 4,
+      "type": "DEVELOPMENT",
+      "title": {
+        "es": "E-commerce Completo",
+        "en": "Full E-commerce Platform"
+      },
+      "category": {
+        "es": "Comercio Electrónico",
+        "en": "E-commerce"
+      },
+      "description": {
+        "es": "Tienda online con pasarela de pagos, panel de admin, sistema de recomendaciones y análisis de métricas",
+        "en": "Online store with payment gateway, admin panel, recommendation system and metrics analysis"
+      },
+      "image": "static/images/projects/DEVELOPMENT/project-dev-4.jpg",
+      "technologies": ["Next.js", "Stripe", "TailwindCSS", "Prisma"],
+      "links": {
+        "demo": "https://ecommerce-demo.com",
+        "code": "#"
+      }
+    },
+    {
+      "id": 5,
+      "type": "UX",
+      "title": {
+        "es": "Rediseño de App Bancaria",
+        "en": "Banking App Redesign"
+      },
+      "category": {
+        "es": "Diseño UX/UI",
+        "en": "UX/UI Design"
+      },
+      "description": {
+        "es": "Rediseño completo de experiencia de usuario para app bancaria, con focus en accesibilidad y usabilidad",
+        "en": "Complete user experience redesign for banking app, focused on accessibility and usability"
+      },
+      "image": "static/images/projects/UX/project-ux-1.jpg",
+      "technologies": ["Figma", "User Research", "Prototyping", "A/B Testing"],
+      "links": {
+        "demo": "https://figma.com/banking-redesign",
+        "code": "#"
+      }
+    },
+    {
+      "id": 6,
+      "type": "UX",
+      "title": {
+        "es": "Design System Corporativo",
+        "en": "Corporate Design System"
+      },
+      "category": {
+        "es": "Design System",
+        "en": "Design System"
+      },
+      "description": {
+        "es": "Sistema de diseño completo para empresa tech, con componentes reutilizables y documentación detallada",
+        "en": "Complete design system for tech company, with reusable components and detailed documentation"
+      },
+      "image": "static/images/projects/UX/project-ux-2.jpg",
+      "technologies": ["Figma", "Design Tokens", "Storybook", "Accessibility"],
+      "links": {
+        "demo": "https://design-system.company.com",
+        "code": "https://github.com/company/design-system"
+      }
+    },
+    {
+      "id": 7,
+      "type": "UX",
+      "title": {
+        "es": "Prototipo de App Fitness",
+        "en": "Fitness App Prototype"
+      },
+      "category": {
+        "es": "Prototipado",
+        "en": "Prototyping"
+      },
+      "description": {
+        "es": "Diseño e investigación UX para app de fitness con tracking de ejercicios y planes personalizados",
+        "en": "UX design and research for fitness app with exercise tracking and personalized plans"
+      },
+      "image": "static/images/projects/UX/project-ux-3.jpg",
+      "technologies": ["Figma", "User Testing", "Wireframing", "Mobile First"],
+      "links": {
+        "demo": "https://figma.com/fitness-app",
+        "code": "#"
+      }
+    },
+    {
+      "id": 8,
+      "type": "UX",
+      "title": {
+        "es": "Branding & UX para Startup",
+        "en": "Branding & UX for Startup"
+      },
+      "category": {
+        "es": "Branding & UX",
+        "en": "Branding & UX"
+      },
+      "description": {
+        "es": "Identidad visual completa y diseño de experiencia de usuario para startup tecnológica emergente",
+        "en": "Complete visual identity and user experience design for emerging tech startup"
+      },
+      "image": "static/images/projects/UX/project-ux-4.jpg",
+      "technologies": ["Adobe Creative Suite", "Branding", "UX Strategy", "Visual Design"],
+      "links": {
+        "demo": "https://startup-branding.com",
+        "code": "#"
+      }
+    }
+  ],
+  "bookCover": {
+    "title": "PORTAFOLIO",
+    "subtitle": "ESTEBAN JARA",
+    "year": "2025"
+  },
+  "backCover": {
+    "title": {
+      "es": "¿Te gusta lo que ves?",
+      "en": "Do you like what you see?"
+    },
+    "subtitle": {
+      "es": "Hablemos de tu próximo proyecto",
+      "en": "Let's talk about your next project"
+    },
+    "ctaText": {
+      "es": "Contactame",
+      "en": "Contact Me"
+    }
+  }
+}
