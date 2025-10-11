@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Projects JSON Loader</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: #A6FF4D;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .status.loading {
+            background: rgba(255, 193, 7, 0.1);
+            border: 1px solid #FFC107;
+            color: #FFC107;
+        }
+        
+        .status.success {
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid #4CAF50;
+            color: #4CAF50;
+        }
+        
+        .status.error {
+            background: rgba(244, 67, 54, 0.1);
+            border: 1px solid #F44336;
+            color: #F44336;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: #A6FF4D;
+        }
+        
+        .project-card h3 {
+            color: #A6FF4D;
+            margin-bottom: 10px;
+        }
+        
+        .project-card .category {
+            display: inline-block;
+            background: rgba(166, 255, 77, 0.1);
+            color: #A6FF4D;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+        
+        .project-card .description {
+            color: #a0a0a0;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .project-card .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .tech-tag {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+        
+        .project-card .links {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .project-card .links a {
+            color: #A6FF4D;
+            text-decoration: none;
+            font-size: 14px;
+            transition: opacity 0.3s;
+        }
+        
+        .project-card .links a:hover {
+            opacity: 0.7;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #A6FF4D, #8FE334);
+            color: #0a0a0a;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        button:hover {
+            transform: scale(1.05);
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .info-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #A6FF4D;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .info-box h3 {
+            color: #A6FF4D;
+            margin-bottom: 10px;
+        }
+        
+        .info-box code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #A6FF4D;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test de Carga de Proyectos desde JSON</h1>
+        
+        <div id="status" class="status loading">
+            ⏳ Cargando proyectos...
+        </div>
+        
+        <div class="info-box">
+            <h3>📋 Información del Sistema</h3>
+            <p><strong>Archivo JSON:</strong> <code>static/data/projects.json</code></p>
+            <p><strong>Total de proyectos:</strong> <span id="totalProjects">-</span></p>
+            <p><strong>Idioma actual:</strong> <span id="currentLang">ES</span></p>
+        </div>
+        
+        <div class="controls">
+            <button onclick="loadProjects()">🔄 Recargar Proyectos</button>
+            <button onclick="toggleLanguage()">🌐 Cambiar Idioma</button>
+            <button onclick="testExtended()">📚 Cargar 8 Proyectos</button>
+        </div>
+        
+        <div id="projectsContainer" class="projects-grid"></div>
+    </div>
+
+    <script>
+        let currentLang = 'es';
+        let projectsData = null;
+
+        async function loadProjects(file = 'static/data/projects.json') {
+            const status = document.getElementById('status');
+            const container = document.getElementById('projectsContainer');
+            
+            status.className = 'status loading';
+            status.textContent = '⏳ Cargando proyectos...';
+            container.innerHTML = '';
+
+            try {
+                const response = await fetch(file);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                projectsData = await response.json();
+                
+                // Actualizar info
+                document.getElementById('totalProjects').textContent = projectsData.projects.length;
+                
+                // Renderizar proyectos
+                renderProjects();
+                
+                status.className = 'status success';
+                status.textContent = `✅ ${projectsData.projects.length} proyectos cargados exitosamente`;
+            } catch (error) {
+                status.className = 'status error';
+                status.textContent = `❌ Error al cargar proyectos: ${error.message}`;
+                console.error('Error:', error);
+            }
+        }
+
+        function renderProjects() {
+            if (!projectsData) return;
+            
+            const container = document.getElementById('projectsContainer');
+            container.innerHTML = '';
+            
+            projectsData.projects.forEach(project => {
+                const card = document.createElement('div');
+                card.className = 'project-card';
+                
+                const title = project.title[currentLang] || project.title.es;
+                const category = project.category[currentLang] || project.category.es;
+                const description = project.description[currentLang] || project.description.es;
+                
+                card.innerHTML = `
+                    <h3>${title}</h3>
+                    <span class="category">${category}</span>
+                    <p class="description">${description}</p>
+                    <div class="tech-tags">
+                        ${project.technologies.map(tech => `<span class="tech-tag">${tech}</span>`).join('')}
+                    </div>
+                    <div class="links">
+                        <a href="${project.links.demo}" target="_blank">🔗 Demo</a>
+                        <a href="${project.links.code}" target="_blank">💻 Código</a>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'es' ? 'en' : 'es';
+            document.getElementById('currentLang').textContent = currentLang.toUpperCase();
+            renderProjects();
+        }
+
+        function testExtended() {
+            loadProjects('static/data/projects-extended.json');
+        }
+
+        // Cargar al iniciar
+        loadProjects();
+    </script>
+</body>
+</html>

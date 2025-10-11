@@ -1,0 +1,107 @@
+{
+  "projects": [
+    {
+      "id": 1,
+      "title": {
+        "es": "Sistema de Gestión Empresarial",
+        "en": "Business Management System"
+      },
+      "category": {
+        "es": "Aplicación Web",
+        "en": "Web Application"
+      },
+      "description": {
+        "es": "Plataforma completa de gestión empresarial desarrollada con Django y React, incluyendo módulos de inventario, facturación y reportes.",
+        "en": "Complete business management platform developed with Django and React, including inventory, billing and reporting modules."
+      },
+      "image": "static/images/projects/project1.jpg",
+      "technologies": ["Django", "React", "PostgreSQL", "Docker"],
+      "links": {
+        "demo": "#",
+        "code": "#"
+      }
+    },
+    {
+      "id": 2,
+      "title": {
+        "es": "Plataforma E-commerce",
+        "en": "E-commerce Platform"
+      },
+      "category": {
+        "es": "Comercio Electrónico",
+        "en": "E-commerce"
+      },
+      "description": {
+        "es": "Tienda en línea completa con pasarela de pagos integrada, panel de administración y sistema de recomendaciones.",
+        "en": "Complete online store with integrated payment gateway, admin panel and recommendation system."
+      },
+      "image": "static/images/projects/project2.jpg",
+      "technologies": ["Python", "Flask", "Stripe API", "MongoDB"],
+      "links": {
+        "demo": "#",
+        "code": "#"
+      }
+    },
+    {
+      "id": 3,
+      "title": {
+        "es": "Aplicación Móvil de Delivery",
+        "en": "Delivery Mobile App"
+      },
+      "category": {
+        "es": "Aplicación Móvil",
+        "en": "Mobile App"
+      },
+      "description": {
+        "es": "App híbrida para delivery de comida con geolocalización, seguimiento en tiempo real y sistema de calificaciones.",
+        "en": "Hybrid food delivery app with geolocation, real-time tracking and rating system."
+      },
+      "image": "static/images/projects/project3.jpg",
+      "technologies": ["React Native", "Node.js", "Socket.io", "Google Maps API"],
+      "links": {
+        "demo": "#",
+        "code": "#"
+      }
+    },
+    {
+      "id": 4,
+      "title": {
+        "es": "Dashboard de Visualización de Datos",
+        "en": "Data Visualization Dashboard"
+      },
+      "category": {
+        "es": "Panel de Control",
+        "en": "Dashboard"
+      },
+      "description": {
+        "es": "Panel interactivo para análisis de datos empresariales con gráficos en tiempo real y reportes automatizados.",
+        "en": "Interactive panel for business data analysis with real-time charts and automated reports."
+      },
+      "image": "static/images/projects/project4.jpg",
+      "technologies": ["D3.js", "Python", "Pandas", "Chart.js"],
+      "links": {
+        "demo": "#",
+        "code": "#"
+      }
+    }
+  ],
+  "bookCover": {
+    "title": "PORTAFOLIO",
+    "subtitle": "ESTEBAN JARA",
+    "year": "2024"
+  },
+  "backCover": {
+    "title": {
+      "es": "¿Te gusta lo que ves?",
+      "en": "Do you like what you see?"
+    },
+    "subtitle": {
+      "es": "Hablemos de tu próximo proyecto",
+      "en": "Let's talk about your next project"
+    },
+    "ctaText": {
+      "es": "Contactame",
+      "en": "Contact Me"
+    }
+  }
+}
