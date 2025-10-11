@@ -22,6 +22,9 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
+    <!-- Preload critical hero image -->
+    <link rel="preload" as="image" href="static/images/heropic.png" fetchpriority="high">
+    
     <!-- Global Styles -->
     <link rel="stylesheet" href="static/css/global.css">
     <style>
@@ -783,6 +786,34 @@
             height: 100%;
             object-fit: cover;
             display: block;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            transition: opacity 0.3s ease-in;
+        }
+        
+        /* Blur placeholder mientras carga */
+        .photo-main img.loading {
+            opacity: 0;
+        }
+        
+        .photo-main img.loaded {
+            opacity: 1;
+        }
+        
+        .photo-small img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            transition: opacity 0.3s ease-in;
+        }
+        
+        .photo-small img.loading {
+            opacity: 0;
+        }
+        
+        .photo-small img.loaded {
+            opacity: 1;
         }
 
         /* Resplandor detrás de la foto principal */
@@ -4235,7 +4266,10 @@
                     <img 
                         src="static/images/heropic.png" 
                         alt="Esteban Jara - Full-Stack Developer & UX Designer" 
-                        loading="lazy"
+                        loading="eager"
+                        fetchpriority="high"
+                        decoding="async"
+                        class="hero-img loading"
                     />
                     <!-- Garabato SVG apuntando a la foto -->
                     <svg class="scribble-arrow" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -4251,6 +4285,8 @@
                             src="static/images/heropic2.png" 
                             alt="Esteban Jara trabajando" 
                             loading="lazy"
+                            decoding="async"
+                            class="hero-img-small loading"
                         />
                     </div>
                     <div class="photo-small photo-small-2">
@@ -4258,6 +4294,8 @@
                             src="static/images/heropic3.jpg" 
                             alt="Esteban Jara en acción" 
                             loading="lazy"
+                            decoding="async"
+                            class="hero-img-small loading"
                         />
                     </div>
                 </div>
@@ -4543,6 +4581,29 @@
     </footer>
 
     <script>
+        // Optimized image loading for hero images
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load hero images with fade-in effect
+            const heroImages = document.querySelectorAll('.hero-img, .hero-img-small');
+            
+            heroImages.forEach(img => {
+                if (img.complete) {
+                    img.classList.remove('loading');
+                    img.classList.add('loaded');
+                } else {
+                    img.addEventListener('load', function() {
+                        this.classList.remove('loading');
+                        this.classList.add('loaded');
+                    });
+                    
+                    img.addEventListener('error', function() {
+                        console.warn('Failed to load image:', this.src);
+                        this.classList.remove('loading');
+                    });
+                }
+            });
+        });
+
         // Navigation scroll effect - Glass Mac style
         window.addEventListener('scroll', function() {
             const navbar = document.getElementById('navbar');
