@@ -1,9 +1,8 @@
-// Interactive Project Book - Dynamic Data Loading with Filters
+// Simple Project Carousel - Clean & Easy Navigation
 class ProjectBook {
     constructor() {
         this.currentPage = 0;
         this.pages = [];
-        this.book = document.querySelector('.book');
         this.prevBtn = document.getElementById('prevPage');
         this.nextBtn = document.getElementById('nextPage');
         this.indicators = document.querySelector('.page-indicators');
@@ -282,53 +281,26 @@ class ProjectBook {
             }
         });
 
-        // Touch/swipe support con mejor detección
+        // Touch/swipe support - Simple swipe detection
         let startX = 0;
-        let startY = 0;
-        let endX = 0;
-        let endY = 0;
-        let isSwiping = false;
+        const bookPages = document.querySelector('.book-pages');
 
-        this.book.addEventListener('touchstart', (e) => {
+        bookPages.addEventListener('touchstart', (e) => {
             startX = e.touches[0].clientX;
-            startY = e.touches[0].clientY;
-            isSwiping = true;
         }, { passive: true });
 
-        this.book.addEventListener('touchmove', (e) => {
-            if (!isSwiping) return;
+        bookPages.addEventListener('touchend', (e) => {
+            const endX = e.changedTouches[0].clientX;
+            const diff = startX - endX;
             
-            endX = e.touches[0].clientX;
-            endY = e.touches[0].clientY;
-            
-            const diffX = Math.abs(startX - endX);
-            const diffY = Math.abs(startY - endY);
-            
-            // Si el movimiento es más horizontal que vertical, prevenir scroll
-            if (diffX > diffY && diffX > 10) {
-                e.preventDefault();
-            }
-        }, { passive: false });
-
-        this.book.addEventListener('touchend', (e) => {
-            if (!isSwiping) return;
-            
-            endX = e.changedTouches[0].clientX;
-            endY = e.changedTouches[0].clientY;
-            
-            const diffX = startX - endX;
-            const diffY = Math.abs(startY - endY);
-            
-            // Solo cambiar página si el swipe es más horizontal que vertical
-            if (Math.abs(diffX) > 50 && Math.abs(diffX) > diffY) {
-                if (diffX > 0) {
+            // Swipe threshold
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) {
                     this.nextPage();
                 } else {
                     this.previousPage();
                 }
             }
-            
-            isSwiping = false;
         }, { passive: true });
 
         // Listen for language changes
@@ -385,6 +357,17 @@ class ProjectBook {
         // Update button styles
         this.prevBtn.classList.toggle('disabled', this.currentPage === 0);
         this.nextBtn.classList.toggle('disabled', this.currentPage === this.pages.length - 1);
+
+        // Update page counter
+        const currentPageSpan = document.querySelector('.current-page');
+        const totalPagesSpan = document.querySelector('.total-pages');
+        
+        if (currentPageSpan) {
+            currentPageSpan.textContent = this.currentPage + 1;
+        }
+        if (totalPagesSpan) {
+            totalPagesSpan.textContent = this.pages.length;
+        }
     }
 
     updateIndicators() {
@@ -395,13 +378,11 @@ class ProjectBook {
     }
 
     animateBook() {
-        // Animate book opening based on current page
-        const rotation = this.currentPage * -15; // -15 degrees per page
-        this.book.style.transform = `rotateY(${rotation}deg)`;
-
-        // Add subtle scale effect
-        const scale = 1 - (this.currentPage * 0.02);
-        this.book.style.transform += ` scale(${scale})`;
+        // Simple fade animation - No complex 3D effects
+        const bookPages = document.querySelector('.book-pages');
+        if (bookPages) {
+            bookPages.style.transition = 'transform 0.3s ease';
+        }
     }
 
     // Public method to refresh book content (useful after adding/removing projects)

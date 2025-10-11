@@ -5,18 +5,18 @@
       "id": 1,
       "type": "DEVELOPMENT",
       "title": {
-        "es": "Proyecto Dev 1",
-        "en": "Dev Project 1"
+        "es": "Sistema SAAS",
+        "en": "SAAS SYSTEM"
       },
       "category": {
         "es": "Aplicación Web",
         "en": "Web Application"
       },
       "description": {
-        "es": "Descripción del proyecto de desarrollo 1 - COMPLETA AQUÍ TU INFORMACIÓN",
-        "en": "Development project 1 description - ADD YOUR INFO HERE"
+        "es": "Sistema completo de gestión desarrollado con tecnologías modernas y escalables",
+        "en": "Complete management system built with modern and scalable technologies"
       },
-      "image": "https://via.placeholder.com/600x400/1a1a1a/ff6b35?text=Proyecto+Dev+1",
+      "image": "static/images/projects/DEVELOPMENT/project0_image1.png",
       "technologies": ["Django", "React", "PostgreSQL", "Docker"],
       "links": {
         "demo": "#",
@@ -25,21 +25,21 @@
     },
     {
       "id": 2,
-      "type": "DEVELOPMENT",
+      "type": "UX",
       "title": {
-        "es": "Proyecto Dev 2",
-        "en": "Dev Project 2"
+        "es": "Diseño de login",
+        "en": "Login Design"
       },
       "category": {
-        "es": "Aplicación Móvil",
-        "en": "Mobile App"
+        "es": "Diseño UX/UI",
+        "en": "UX/UI Design"
       },
       "description": {
-        "es": "Descripción del proyecto de desarrollo 2 - COMPLETA AQUÍ TU INFORMACIÓN",
-        "en": "Development project 2 description - ADD YOUR INFO HERE"
+        "es": "Experiencia de usuario moderna y accesible para aplicación móvil",
+        "en": "Modern and accessible user experience for mobile application"
       },
-      "image": "https://via.placeholder.com/600x400/1a1a1a/ff6b35?text=Proyecto+Dev+2",
-      "technologies": ["React Native", "Node.js", "MongoDB"],
+      "image": "static/images/projects/UX/project1_image1.png",
+      "technologies": ["Figma", "Adobe XD", "User Research", "Prototyping"],
       "links": {
         "demo": "#",
         "code": "#"
@@ -47,21 +47,21 @@
     },
     {
       "id": 3,
-      "type": "DEVELOPMENT",
+      "type": "UX",
       "title": {
-        "es": "Proyecto Dev 3",
-        "en": "Dev Project 3"
+        "es": "Diseño de interfaz plataforma workpy",
+        "en": "Workpy Platform Interface Design"
       },
       "category": {
-        "es": "API Backend",
-        "en": "Backend API"
+        "es": "Diseño de Producto",
+        "en": "Product Design"
       },
       "description": {
-        "es": "Descripción del proyecto de desarrollo 3 - COMPLETA AQUÍ TU INFORMACIÓN",
-        "en": "Development project 3 description - ADD YOUR INFO HERE"
+        "es": "Diseño completo de red social para conseguir trabajo enfocada en conversión y usabilidad",
+        "en": "Complete social network design focused on conversion and usability"
       },
-      "image": "https://via.placeholder.com/600x400/1a1a1a/ff6b35?text=Proyecto+Dev+3",
-      "technologies": ["Python", "FastAPI", "PostgreSQL", "Redis"],
+      "image": "static/images/projects/UX/project1_image2.png",
+      "technologies": ["Sketch", "InVision", "User Testing", "Wireframing"],
       "links": {
         "demo": "#",
         "code": "#"
@@ -69,21 +69,21 @@
     },
     {
       "id": 4,
-      "type": "DEVELOPMENT",
+      "type": "UX",
       "title": {
-        "es": "Proyecto Dev 4",
-        "en": "Dev Project 4"
+        "es": "Dashboard Analítico",
+        "en": "Analytics Dashboard"
       },
       "category": {
-        "es": "E-commerce",
-        "en": "E-commerce"
+        "es": "Diseño de Interfaz",
+        "en": "Interface Design"
       },
       "description": {
-        "es": "Descripción del proyecto de desarrollo 4 - COMPLETA AQUÍ TU INFORMACIÓN",
-        "en": "Development project 4 description - ADD YOUR INFO HERE"
+        "es": "Panel de control con visualización de datos clara y funcional para plataforma de clínica médica",
+        "en": "Control panel with clear and functional data visualization for medical clinic platform"
       },
-      "image": "https://via.placeholder.com/600x400/1a1a1a/ff6b35?text=Proyecto+Dev+4",
-      "technologies": ["Next.js", "Stripe", "TailwindCSS"],
+      "image": "static/images/projects/UX/project2_image2.jpg",
+      "technologies": ["Figma", "Design System", "Data Viz", "Mobile First"],
       "links": {
         "demo": "#",
         "code": "#"
@@ -93,19 +93,19 @@
       "id": 5,
       "type": "UX",
       "title": {
-        "es": "Proyecto UX 1",
-        "en": "UX Project 1"
+        "es": "Sistema de Reservas",
+        "en": "Booking System"
       },
       "category": {
-        "es": "Diseño UX/UI",
-        "en": "UX/UI Design"
+        "es": "Experiencia Digital",
+        "en": "Digital Experience"
       },
       "description": {
-        "es": "Descripción del proyecto UX 1 - COMPLETA AQUÍ TU INFORMACIÓN",
-        "en": "UX project 1 description - ADD YOUR INFO HERE"
+        "es": "Plataforma intuitiva para reservas con flujo optimizado",
+        "en": "Intuitive booking platform with optimized flow"
       },
-      "image": "https://via.placeholder.com/600x400/1a1a1a/00d4aa?text=Proyecto+UX+1",
-      "technologies": ["Figma", "Adobe XD", "User Research", "Prototyping"],
+      "image": "static/images/projects/UX/project2_image3.jpg",
+      "technologies": ["Adobe XD", "User Flow", "Prototyping", "Accessibility"],
       "links": {
         "demo": "#",
         "code": "#"
@@ -115,19 +115,19 @@
       "id": 6,
       "type": "UX",
       "title": {
-        "es": "Proyecto UX 2",
-        "en": "UX Project 2"
+        "es": "Rediseño Landing Page App Financiera",
+        "en": "Financial App Landing Page Redesign"
       },
       "category": {
-        "es": "Diseño de Producto",
-        "en": "Product Design"
+        "es": "Diseño Web",
+        "en": "Web Design"
       },
       "description": {
-        "es": "Descripción del proyecto UX 2 - COMPLETA AQUÍ TU INFORMACIÓN",
-        "en": "UX project 2 description - ADD YOUR INFO HERE"
+        "es": "Rediseño completo de página de aterrizaje para aplicación financiera moderna",
+        "en": "Complete landing page redesign for modern financial application"
       },
-      "image": "https://via.placeholder.com/600x400/1a1a1a/00d4aa?text=Proyecto+UX+2",
-      "technologies": ["Sketch", "InVision", "User Testing", "Wireframing"],
+      "image": "static/images/projects/UX/project3_image1.jpg",
+      "technologies": ["Figma", "Motion Design", "iOS Guidelines", "Material Design"],
       "links": {
         "demo": "#",
         "code": "#"
@@ -137,19 +137,19 @@
       "id": 7,
       "type": "UX",
       "title": {
-        "es": "Proyecto UX 3",
-        "en": "UX Project 3"
+        "es": "Portal Educativo",
+        "en": "Educational Portal"
       },
       "category": {
-        "es": "Diseño de Interfaz",
-        "en": "Interface Design"
+        "es": "Diseño de Plataforma",
+        "en": "Platform Design"
       },
       "description": {
-        "es": "Descripción del proyecto UX 3 - COMPLETA AQUÍ TU INFORMACIÓN",
-        "en": "UX project 3 description - ADD YOUR INFO HERE"
+        "es": "Plataforma educativa con enfoque en accesibilidad y engagement del usuario",
+        "en": "Educational platform focused on accessibility and user engagement"
       },
-      "image": "https://via.placeholder.com/600x400/1a1a1a/00d4aa?text=Proyecto+UX+3",
-      "technologies": ["Figma", "Design System", "Accessibility", "Mobile First"],
+      "image": "static/images/projects/UX/project3_image2.jpg",
+      "technologies": ["Sketch", "Usability Testing", "Information Architecture", "Responsive"],
       "links": {
         "demo": "#",
         "code": "#"
@@ -159,19 +159,19 @@
       "id": 8,
       "type": "UX",
       "title": {
-        "es": "Proyecto UX 4",
-        "en": "UX Project 4"
+        "es": "App de Finanzas",
+        "en": "Finance App"
       },
       "category": {
-        "es": "Branding & UX",
-        "en": "Branding & UX"
+        "es": "FinTech Design",
+        "en": "FinTech Design"
       },
       "description": {
-        "es": "Descripción del proyecto UX 4 - COMPLETA AQUÍ TU INFORMACIÓN",
-        "en": "UX project 4 description - ADD YOUR INFO HERE"
+        "es": "Aplicación financiera con interfaz segura y transparente",
+        "en": "Financial application with secure and transparent interface"
       },
-      "image": "https://via.placeholder.com/600x400/1a1a1a/00d4aa?text=Proyecto+UX+4",
-      "technologies": ["Adobe Creative Suite", "Branding", "UX Strategy", "Visual Design"],
+      "image": "static/images/projects/UX/project3_image3.jpg",
+      "technologies": ["Figma", "Security UX", "Financial Design", "Trust Building"],
       "links": {
         "demo": "#",
         "code": "#"
