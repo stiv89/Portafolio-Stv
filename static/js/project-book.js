@@ -198,7 +198,7 @@ class ProjectBook {
             <div class="page-content">
                 <div class="project-showcase">
                     <div class="project-image">
-                        <img src="${project.image}" alt="${title}" onerror="this.src='static/images/placeholder.jpg'" loading="lazy">
+                        <img src="${project.image}" alt="${title}" onerror="this.onerror=null; this.src='https://via.placeholder.com/600x400/1a1a1a/666666?text=Imagen+no+disponible'" loading="lazy">
                         <div class="project-overlay">
                             <div class="project-category">${category}</div>
                         </div>

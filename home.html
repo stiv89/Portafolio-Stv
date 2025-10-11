@@ -4886,10 +4886,14 @@
             
             if (currentTheme === 'light') {
                 enableLightMode();
-                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                if (themeToggle) {
+                    themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                }
             } else {
                 enableDarkMode();
-                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                if (themeToggle) {
+                    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                }
             }
         }
 

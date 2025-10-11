@@ -16,7 +16,7 @@
         "es": "Descripción del proyecto de desarrollo 1 - COMPLETA AQUÍ TU INFORMACIÓN",
         "en": "Development project 1 description - ADD YOUR INFO HERE"
       },
-      "image": "static/images/projects/DEVELOPMENT/project-dev-1.jpg",
+      "image": "https://via.placeholder.com/600x400/1a1a1a/ff6b35?text=Proyecto+Dev+1",
       "technologies": ["Django", "React", "PostgreSQL", "Docker"],
       "links": {
         "demo": "#",
@@ -38,7 +38,7 @@
         "es": "Descripción del proyecto de desarrollo 2 - COMPLETA AQUÍ TU INFORMACIÓN",
         "en": "Development project 2 description - ADD YOUR INFO HERE"
       },
-      "image": "static/images/projects/DEVELOPMENT/project-dev-2.jpg",
+      "image": "https://via.placeholder.com/600x400/1a1a1a/ff6b35?text=Proyecto+Dev+2",
       "technologies": ["React Native", "Node.js", "MongoDB"],
       "links": {
         "demo": "#",
@@ -60,7 +60,7 @@
         "es": "Descripción del proyecto de desarrollo 3 - COMPLETA AQUÍ TU INFORMACIÓN",
         "en": "Development project 3 description - ADD YOUR INFO HERE"
       },
-      "image": "static/images/projects/DEVELOPMENT/project-dev-3.jpg",
+      "image": "https://via.placeholder.com/600x400/1a1a1a/ff6b35?text=Proyecto+Dev+3",
       "technologies": ["Python", "FastAPI", "PostgreSQL", "Redis"],
       "links": {
         "demo": "#",
@@ -82,7 +82,7 @@
         "es": "Descripción del proyecto de desarrollo 4 - COMPLETA AQUÍ TU INFORMACIÓN",
         "en": "Development project 4 description - ADD YOUR INFO HERE"
       },
-      "image": "static/images/projects/DEVELOPMENT/project-dev-4.jpg",
+      "image": "https://via.placeholder.com/600x400/1a1a1a/ff6b35?text=Proyecto+Dev+4",
       "technologies": ["Next.js", "Stripe", "TailwindCSS"],
       "links": {
         "demo": "#",
@@ -104,7 +104,7 @@
         "es": "Descripción del proyecto UX 1 - COMPLETA AQUÍ TU INFORMACIÓN",
         "en": "UX project 1 description - ADD YOUR INFO HERE"
       },
-      "image": "static/images/projects/UX/project-ux-1.jpg",
+      "image": "https://via.placeholder.com/600x400/1a1a1a/00d4aa?text=Proyecto+UX+1",
       "technologies": ["Figma", "Adobe XD", "User Research", "Prototyping"],
       "links": {
         "demo": "#",
@@ -126,7 +126,7 @@
         "es": "Descripción del proyecto UX 2 - COMPLETA AQUÍ TU INFORMACIÓN",
         "en": "UX project 2 description - ADD YOUR INFO HERE"
       },
-      "image": "static/images/projects/UX/project-ux-2.jpg",
+      "image": "https://via.placeholder.com/600x400/1a1a1a/00d4aa?text=Proyecto+UX+2",
       "technologies": ["Sketch", "InVision", "User Testing", "Wireframing"],
       "links": {
         "demo": "#",
@@ -148,7 +148,7 @@
         "es": "Descripción del proyecto UX 3 - COMPLETA AQUÍ TU INFORMACIÓN",
         "en": "UX project 3 description - ADD YOUR INFO HERE"
       },
-      "image": "static/images/projects/UX/project-ux-3.jpg",
+      "image": "https://via.placeholder.com/600x400/1a1a1a/00d4aa?text=Proyecto+UX+3",
       "technologies": ["Figma", "Design System", "Accessibility", "Mobile First"],
       "links": {
         "demo": "#",
@@ -170,7 +170,7 @@
         "es": "Descripción del proyecto UX 4 - COMPLETA AQUÍ TU INFORMACIÓN",
         "en": "UX project 4 description - ADD YOUR INFO HERE"
       },
-      "image": "static/images/projects/UX/project-ux-4.jpg",
+      "image": "https://via.placeholder.com/600x400/1a1a1a/00d4aa?text=Proyecto+UX+4",
       "technologies": ["Adobe Creative Suite", "Branding", "UX Strategy", "Visual Design"],
       "links": {
         "demo": "#",
