@@ -128,13 +128,7 @@
     </div>
 
     <!-- Loading Progress Bar -->
-    <div class="fixed bottom-8 left-1/2 transform -translate-x-1/2">
-      <div class="bg-gray-800 rounded-full p-2 border border-gray-700">
-        <div class="w-64 h-1 bg-gray-700 rounded-full overflow-hidden">
-          <div id="progressBar" class="h-full gradient-bg transition-all duration-100 ease-out w-0"></div>
-        </div>
-      </div>
-    </div>
+    <!-- Removed loader as requested -->
 
     <script>
       // Global state
@@ -145,7 +139,11 @@
       document.addEventListener('DOMContentLoaded', function() {
         initializeTheme();
         initializeLanguage();
-        startLoadingAnimation();
+        // Redirect immediately without loader
+        localStorage.setItem('redirected_from_landing', 'true');
+        localStorage.setItem('portfolio-lang', currentLang);
+        localStorage.setItem('portfolio-theme', currentTheme);
+        window.location.href = 'home.html';
       });
 
       // Theme Management
@@ -213,26 +211,7 @@
         document.title = titles[currentLang];
       }
 
-      // Loading Animation
-      function startLoadingAnimation() {
-        const progressBar = document.getElementById('progressBar');
-        let progress = 0;
-        
-        const interval = setInterval(() => {
-          progress += Math.random() * 3;
-          if (progress >= 100) {
-            progress = 100;
-            clearInterval(interval);
-            setTimeout(() => {
-              localStorage.setItem('redirected_from_landing', 'true');
-              localStorage.setItem('portfolio-lang', currentLang);
-              localStorage.setItem('portfolio-theme', currentTheme);
-              window.location.href = 'home.html';
-            }, 500);
-          }
-          progressBar.style.width = progress + '%';
-        }, 50);
-      }
+      // Loading Animation - Removed as requested
     </script>
   </body>
 </html>
