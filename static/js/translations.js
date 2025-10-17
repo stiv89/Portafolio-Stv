@@ -3,8 +3,40 @@
  * Maneja la traducción de todo el contenido de la página
  */
 
+// Función para detectar el idioma del navegador/país
+function detectUserLanguage() {
+    // 1. Primero verificar si ya hay un idioma guardado
+    const savedLang = localStorage.getItem('portfolio-lang');
+    if (savedLang) {
+        return savedLang;
+    }
+    
+    // 2. Detectar idioma del navegador
+    const browserLang = navigator.language || navigator.userLanguage;
+    console.log('Browser language detected:', browserLang);
+    
+    // 3. Determinar si es español o inglés
+    // Si el idioma del navegador es español o está en un país de habla hispana
+    if (browserLang.startsWith('es')) {
+        return 'es';
+    }
+    
+    // Países de habla hispana (por código de idioma-región)
+    const spanishRegions = ['es-AR', 'es-BO', 'es-CL', 'es-CO', 'es-CR', 'es-CU', 
+                           'es-DO', 'es-EC', 'es-SV', 'es-GT', 'es-HN', 'es-MX', 
+                           'es-NI', 'es-PA', 'es-PY', 'es-PE', 'es-PR', 'es-ES', 
+                           'es-UY', 'es-VE'];
+    
+    if (spanishRegions.includes(browserLang)) {
+        return 'es';
+    }
+    
+    // 4. Por defecto, usar inglés
+    return 'en';
+}
+
 // Estado global del idioma
-let currentLang = localStorage.getItem('portfolio-lang') || 'es';
+let currentLang = detectUserLanguage();
 
 // Inicializar el sistema de traducción
 function initializeLanguage() {
@@ -15,6 +47,12 @@ function initializeLanguage() {
     const languageSelector = document.getElementById('languageSelector');
     if (languageSelector) {
         languageSelector.value = currentLang;
+    }
+    
+    // Mostrar mensaje de bienvenida con el idioma detectado (solo la primera vez)
+    if (!localStorage.getItem('portfolio-lang')) {
+        console.log(`🌍 Idioma detectado automáticamente: ${currentLang === 'es' ? 'Español' : 'English'}`);
+        localStorage.setItem('portfolio-lang', currentLang);
     }
 }
 
@@ -170,3 +208,51 @@ window.updateLanguage = updateLanguage;
 window.setupLanguageSelector = setupLanguageSelector;
 window.updateLanguageButtonDisplay = updateLanguageButtonDisplay;
 window.getCurrentLang = () => currentLang;
+window.detectUserLanguage = detectUserLanguage;
+
+// Función adicional para detectar país por IP (opcional - requiere API)
+async function detectCountryByIP() {
+    try {
+        // Usar API gratuita para detectar país
+        const response = await fetch('https://ipapi.co/json/');
+        const data = await response.json();
+        
+        console.log('Country detected:', data.country_name, '(', data.country_code, ')');
+        
+        // Países de habla hispana por código ISO
+        const spanishCountries = ['ES', 'MX', 'AR', 'CO', 'PE', 'VE', 'CL', 'EC', 
+                                  'GT', 'CU', 'BO', 'DO', 'HN', 'PY', 'SV', 'NI', 
+                                  'CR', 'PA', 'UY', 'PR'];
+        
+        if (spanishCountries.includes(data.country_code)) {
+            return 'es';
+        }
+        
+        return 'en';
+    } catch (error) {
+        console.log('Could not detect country by IP, using browser language');
+        return null;
+    }
+}
+
+// Función mejorada para detectar idioma (combina navegador + IP)
+async function detectLanguageAdvanced() {
+    // 1. Si ya hay idioma guardado, usarlo
+    const savedLang = localStorage.getItem('portfolio-lang');
+    if (savedLang) {
+        return savedLang;
+    }
+    
+    // 2. Intentar detectar por IP (más preciso)
+    const ipLang = await detectCountryByIP();
+    if (ipLang) {
+        console.log('🌍 Language detected by location:', ipLang);
+        return ipLang;
+    }
+    
+    // 3. Fallback a detección por navegador
+    return detectUserLanguage();
+}
+
+window.detectCountryByIP = detectCountryByIP;
+window.detectLanguageAdvanced = detectLanguageAdvanced;

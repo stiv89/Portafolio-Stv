@@ -4343,7 +4343,54 @@
                 </div>
             </div>
         </div>
+        
+        <!-- Language detection notification -->
+        <div id="langNotification" style="
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, rgba(166, 255, 77, 0.95), rgba(0, 212, 170, 0.95));
+            color: #0a0a0a;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 8px 24px rgba(166, 255, 77, 0.3);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s ease;
+        ">
+            <i class="fas fa-globe"></i>
+            <span id="langNotificationText"></span>
+            <i class="fas fa-check-circle" style="color: #0a0a0a;"></i>
+        </div>
     </nav>
+
+    <style>
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+    </style>
 
     <!-- Hero Section -->
     <section class="hero" id="home">
@@ -5008,7 +5055,42 @@
             
             // Update language button display
             updateLanguageButtonDisplay();
+            
+            // Show language detection notification (only first time)
+            const isFirstVisit = !localStorage.getItem('portfolio-lang-notified');
+            if (isFirstVisit) {
+                showLanguageNotification();
+                localStorage.setItem('portfolio-lang-notified', 'true');
+            }
         });
+        
+        // Function to show language detection notification
+        function showLanguageNotification() {
+            const notification = document.getElementById('langNotification');
+            const notificationText = document.getElementById('langNotificationText');
+            const currentLang = window.getCurrentLang();
+            
+            if (notification && notificationText) {
+                // Set notification text based on detected language
+                if (currentLang === 'es') {
+                    notificationText.textContent = '🇪🇸 Idioma español detectado automáticamente';
+                } else {
+                    notificationText.textContent = '🇺🇸 English language detected automatically';
+                }
+                
+                // Show notification
+                notification.style.display = 'flex';
+                
+                // Hide after 4 seconds with animation
+                setTimeout(() => {
+                    notification.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => {
+                        notification.style.display = 'none';
+                        notification.style.animation = 'slideIn 0.3s ease';
+                    }, 300);
+                }, 4000);
+            }
+        }
 
         // Theme management - Updated for glass header
         function initializeTheme() {
