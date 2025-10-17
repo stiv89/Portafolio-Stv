@@ -298,6 +298,8 @@
             transition: all 0.3s ease;
             cursor: pointer;
             position: relative;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .control-btn::before {
@@ -314,6 +316,10 @@
             background: rgba(255, 255, 255, 0.15);
             border-color: rgba(255, 255, 255, 0.3);
         }
+        
+        .control-btn:active {
+            transform: scale(0.98);
+        }
 
         .control-btn select {
             position: absolute;
@@ -329,6 +335,7 @@
         .control-btn i {
             font-size: 12px;
             pointer-events: none;
+            cursor: pointer;
         }
         
         /* Mostrar el valor seleccionado del select */
@@ -1925,38 +1932,48 @@
                 top: max(10px, env(safe-area-inset-top, 10px));
                 left: 50%;
                 transform: translateX(-50%);
-                width: auto;
+                width: calc(100% - 20px);
                 max-width: 95vw;
+                height: auto;
+                min-height: 56px;
             }
 
             .nav-content {
-                padding: 8px 12px;
-                gap: 12px;
+                padding: 10px 12px;
+                gap: 8px;
                 flex-wrap: nowrap;
-                width: fit-content;
-                max-width: 100%;
+                width: 100%;
+                justify-content: space-between;
+                align-items: center;
+                display: flex;
+                flex-direction: row;
             }
 
             .logo {
-                font-size: 18px;
+                font-size: 16px;
                 flex-shrink: 0;
+                white-space: nowrap;
+                order: 1;
             }
 
             .logo span:first-child {
                 display: none;
             }
 
-            /* Nav links con scroll horizontal */
+            /* Nav links con scroll horizontal mejorado */
             .nav-links {
-                flex: 0 1 auto;
+                flex: 1 1 auto;
                 gap: 4px;
-                padding: 4px;
+                padding: 0;
                 overflow-x: auto;
                 overflow-y: hidden;
                 scrollbar-width: none;
                 -webkit-overflow-scrolling: touch;
                 scroll-behavior: smooth;
-                max-width: 100%;
+                display: flex;
+                justify-content: flex-start;
+                order: 2;
+                margin: 0 8px;
             }
 
             .nav-links::-webkit-scrollbar {
@@ -1969,14 +1986,15 @@
 
             .nav-links a {
                 font-size: 11px;
-                padding: 8px 12px;
-                gap: 6px;
+                padding: 8px 10px;
+                gap: 4px;
                 white-space: nowrap;
                 font-weight: 600;
+                min-width: fit-content;
             }
 
             .nav-links a i {
-                font-size: 14px;
+                font-size: 12px;
             }
 
             /* Active state con glow sutil */
@@ -1993,12 +2011,14 @@
                 gap: 0;
                 margin-left: 0;
                 flex-shrink: 0;
+                order: 3;
             }
 
             .control-btn {
                 padding: 8px 10px;
                 font-size: 11px;
                 gap: 4px;
+                min-width: fit-content;
             }
 
             .control-btn::before {

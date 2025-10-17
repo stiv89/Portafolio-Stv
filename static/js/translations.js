@@ -111,17 +111,46 @@ function setupLanguageSelector() {
     
     // Hacer que todo el botón sea seleccionable (incluyendo el icono)
     if (languageBtn && languageSelector) {
+        // Manejar clicks en todo el botón
         languageBtn.addEventListener('click', function(e) {
-            // Solo hacer foco si no se hizo clic directamente en el select
+            e.preventDefault();
+            e.stopPropagation();
+            
+            // Si el click fue directamente en el select, dejarlo funcionar normalmente
+            if (e.target === languageSelector) {
+                return;
+            }
+            
+            // Para mobile y desktop - simular click en el select
+            const clickEvent = new MouseEvent('mousedown', {
+                view: window,
+                bubbles: true,
+                cancelable: true
+            });
+            languageSelector.dispatchEvent(clickEvent);
+            
+            // Alternativamente, hacer focus para activar el teclado en mobile
+            languageSelector.focus();
+        });
+        
+        // Manejar touch events para mobile
+        languageBtn.addEventListener('touchstart', function(e) {
             if (e.target !== languageSelector) {
+                e.preventDefault();
                 languageSelector.focus();
-                // Abrir el dropdown del select
                 languageSelector.click();
             }
-        });
+        }, { passive: false });
         
         // Agregar cursor pointer
         languageBtn.style.cursor = 'pointer';
+        
+        // Hacer que el icono también tenga cursor pointer
+        const icon = languageBtn.querySelector('i');
+        if (icon) {
+            icon.style.cursor = 'pointer';
+            icon.style.pointerEvents = 'none'; // Permitir que los clicks pasen al padre
+        }
     }
 }
 
