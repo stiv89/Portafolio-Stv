@@ -4296,10 +4296,10 @@
 
             <!-- Navigation Tabs -->
             <ul class="nav-links">
-                <li><a href="#home" class="active"><i class="fas fa-home"></i>Inicio</a></li>
-                <li><a href="#projects"><i class="fas fa-layer-group"></i>Mis Proyectos</a></li>
-                <li><a href="#experience"><i class="fas fa-briefcase"></i>Experiencias</a></li>
-                <li><a href="#contact"><i class="fas fa-envelope"></i>Contacto</a></li>
+                <li><a href="#home" class="active" data-es="Inicio" data-en="Home"><i class="fas fa-home"></i><span>Inicio</span></a></li>
+                <li><a href="#projects" data-es="Mis Proyectos" data-en="My Projects"><i class="fas fa-layer-group"></i><span>Mis Proyectos</span></a></li>
+                <li><a href="#experience" data-es="Experiencias" data-en="Experience"><i class="fas fa-briefcase"></i><span>Experiencias</span></a></li>
+                <li><a href="#contact" data-es="Contacto" data-en="Contact"><i class="fas fa-envelope"></i><span>Contacto</span></a></li>
             </ul>
 
             <!-- Controls -->
@@ -4360,7 +4360,7 @@
                 <span>BRANDING</span>
                 <span>FLYERS</span>
             </div>
-            <p class="hero-description">
+            <p class="hero-description" data-es="Diseño <span class='highlight-text'>experiencias que venden</span>: estrategia de contenido y branding, investigación UX, UI systems y desarrollo full‑stack (Python/Django, JS/React/Native)." data-en="I design <span class='highlight-text'>experiences that sell</span>: content strategy and branding, UX research, UI systems and full‑stack development (Python/Django, JS/React/Native).">
                 Diseño <span class="highlight-text">experiencias que venden</span>: estrategia de contenido y branding, investigación UX, UI systems y desarrollo full‑stack (Python/Django, JS/React/Native).
             </p>
             <div class="hero-social">
@@ -4376,10 +4376,10 @@
             </div>
             <div class="hero-actions">
                 <a href="static/docs/cv-esteban.pdf" class="btn-primary" target="_blank">
-                    <span>Descargar CV</span>
+                    <span data-es="Descargar CV" data-en="Download CV">Descargar CV</span>
                     <span class="btn-arrow">➜</span>
                 </a>
-                <a href="#projects" class="btn-secondary">
+                <a href="#projects" class="btn-secondary" data-es="Ver proyectos" data-en="View Projects">
                     Ver proyectos
                 </a>
             </div>
@@ -4434,7 +4434,7 @@
     <!-- Clients Carousel Section -->
     <section class="clients-section" id="clients">
         <div class="clients-container">
-            <p class="clients-label">Confían en mí</p>
+            <p class="clients-label" data-es="Confían en mí" data-en="They Trust Me">Confían en mí</p>
             <div class="clients-carousel">
                 <div class="clients-track">
                     <div class="client-logo"><img src="static/images/clientes/dex_nails.jpg" alt="Dex Nails"></div>
@@ -4550,8 +4550,8 @@
                         <div class="timeline-line"></div>
                     </div>
                     <div class="timeline-content" style="padding: 20px; gap: 10px;">
-                        <div class="timeline-badge current" style="padding: 4px 12px; font-size: 11px;">Actual</div>
-                        <div class="timeline-date" style="font-size: 13px; margin-bottom: 8px;">OCT 2024 - Presente</div>
+                        <div class="timeline-badge current" data-es="Actual" data-en="Current" style="padding: 4px 12px; font-size: 11px;">Actual</div>
+                        <div class="timeline-date" data-es="OCT 2024 - Presente" data-en="OCT 2024 - Present" style="font-size: 13px; margin-bottom: 8px;">OCT 2024 - Presente</div>
                         <h3 class="timeline-title" style="font-size: 20px; margin-bottom: 4px;">Full stack developer</h3>
                         <h4 class="timeline-company" style="font-size: 15px; margin-bottom: 10px;">Digita Paraguay</h4>
                         <div class="timeline-description" style="gap: 8px; margin-bottom: 12px;">
@@ -4621,29 +4621,29 @@
     <!-- Contact Section -->
     <section class="contact" id="contact">
         <div class="section-header">
-            <h2 class="section-title">LET'S WORK TOGETHER</h2>
-            <p>Ready to bring your ideas to life</p>
+            <h2 class="section-title" data-es="TRABAJEMOS JUNTOS" data-en="LET'S WORK TOGETHER">TRABAJEMOS JUNTOS</h2>
+            <p data-es="Listo para dar vida a tus ideas" data-en="Ready to bring your ideas to life">Listo para dar vida a tus ideas</p>
         </div>
         <div class="contact-content">
             <div class="contact-form-section">
-                <h3 style="color: var(--accent-1);">Send me a message</h3>
+                <h3 style="color: var(--accent-1);" data-es="Envíame un mensaje" data-en="Send me a message">Envíame un mensaje</h3>
                 <form class="contact-form" action="#" method="POST">
                     <div class="form-row">
                         <div class="form-group">
-                            <input type="text" class="form-input" placeholder="Your Name" name="name" required>
+                            <input type="text" class="form-input" data-placeholder-es="Tu Nombre" data-placeholder-en="Your Name" placeholder="Tu Nombre" name="name" required>
                         </div>
                         <div class="form-group">
-                            <input type="email" class="form-input" placeholder="Your Email" name="email" required>
+                            <input type="email" class="form-input" data-placeholder-es="Tu Email" data-placeholder-en="Your Email" placeholder="Tu Email" name="email" required>
                         </div>
                     </div>
                     <div class="form-group">
-                        <input type="text" class="form-input" placeholder="Project Subject" name="subject" required>
+                        <input type="text" class="form-input" data-placeholder-es="Asunto del Proyecto" data-placeholder-en="Project Subject" placeholder="Asunto del Proyecto" name="subject" required>
                     </div>
                     <div class="form-group">
-                        <textarea class="form-input form-textarea" placeholder="Tell me about your project..." name="message" rows="3" required></textarea>
+                        <textarea class="form-input form-textarea" data-placeholder-es="Cuéntame sobre tu proyecto..." data-placeholder-en="Tell me about your project..." placeholder="Cuéntame sobre tu proyecto..." name="message" rows="3" required></textarea>
                     </div>
-                    <button type="submit" class="btn-primary form-submit">
-                        Send Message
+                    <button type="submit" class="btn-primary form-submit" data-es="Enviar Mensaje" data-en="Send Message">
+                        <span>Enviar Mensaje</span>
                         <i class="fas fa-paper-plane"></i>
                     </button>
                 </form>
@@ -4690,9 +4690,9 @@
                 <div class="availability">
                     <div class="status-indicator">
                         <div class="status-dot"></div>
-                        <span>Available for freelance projects</span>
+                        <span data-es="Disponible para proyectos freelance" data-en="Available for freelance projects">Disponible para proyectos freelance</span>
                     </div>
-                    <p>Currently accepting new opportunities for Q1 2025</p>
+                    <p data-es="Actualmente aceptando nuevas oportunidades para Q1 2025" data-en="Currently accepting new opportunities for Q1 2025">Actualmente aceptando nuevas oportunidades para Q1 2025</p>
                 </div>
             </div>
         </div>
@@ -4703,8 +4703,8 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-content">
-            <div class="footer-text">
-                © 2024 Esteban Jara. All rights reserved.
+            <div class="footer-text" data-es="© 2024 Esteban Jara. Todos los derechos reservados." data-en="© 2024 Esteban Jara. All rights reserved.">
+                © 2024 Esteban Jara. Todos los derechos reservados.
             </div>
             <div class="footer-social">
                 <a href="https://www.linkedin.com/in/estebanjaran/" target="_blank"><i class="fab fa-linkedin"></i></a>
@@ -4938,14 +4938,13 @@
             });
         }
 
-        // Global state management for theme and language
-        let currentLang = localStorage.getItem('portfolio-lang') || 'es';
+        // Global state management for theme
         let currentTheme = localStorage.getItem('portfolio-theme') || 'dark';
 
         // Initialize theme and language on page load
         document.addEventListener('DOMContentLoaded', function() {
             initializeTheme();
-            initializeLanguage();
+            initializeLanguage(); // From translations.js
             setupControlsListeners();
         });
 
@@ -5002,52 +5001,7 @@
             localStorage.setItem('portfolio-theme', currentTheme);
         }
 
-        // Language management
-        function initializeLanguage() {
-            const languageSelector = document.getElementById('languageSelector');
-            languageSelector.value = currentLang;
-            updateLanguage();
-        }
-
-        function changeLanguage(lang) {
-            currentLang = lang;
-            localStorage.setItem('portfolio-lang', lang);
-            updateLanguage();
-            
-            // Dispatch custom event for project book to update
-            window.dispatchEvent(new CustomEvent('languageChange', { detail: { lang: lang } }));
-        }
-
-        function updateLanguage() {
-            // Add data-translate attributes to elements that need translation
-            const translations = {
-                es: {
-                    'nav.home': 'Inicio',
-                    'nav.projects': 'Mis Proyectos',
-                    'nav.experience': 'Experiencias',
-                    'nav.contact': 'Contacto'
-                },
-                en: {
-                    'nav.home': 'Home',
-                    'nav.projects': 'My Projects',
-                    'nav.experience': 'Experience',
-                    'nav.contact': 'Contact'
-                }
-            };
-
-            // Update navigation links - preserve icons
-            const navLinks = document.querySelectorAll('.nav-links a');
-            navLinks.forEach((link, index) => {
-                const keys = ['nav.home', 'nav.projects', 'nav.experience', 'nav.contact'];
-                if (keys[index] && translations[currentLang][keys[index]]) {
-                    // Find the text node after the icon
-                    const icon = link.querySelector('i');
-                    if (icon && icon.nextSibling) {
-                        icon.nextSibling.textContent = translations[currentLang][keys[index]];
-                    }
-                }
-            });
-        }
+        // Language management functions are now in translations.js
 
         function setupControlsListeners() {
             // Theme toggle
@@ -5056,13 +5010,8 @@
                 themeToggle.addEventListener('click', toggleTheme);
             }
 
-            // Language selector
-            const languageSelector = document.getElementById('languageSelector');
-            if (languageSelector) {
-                languageSelector.addEventListener('change', function() {
-                    changeLanguage(this.value);
-                });
-            }
+            // Language selector - now handled by translations.js
+            setupLanguageSelector();
 
             // Settings button
             const settingsBtn = document.getElementById('settingsBtn');
@@ -5110,6 +5059,9 @@
             });
         });
     </script>
+    
+    <!-- Translation System -->
+    <script src="static/js/translations.js"></script>
     
     <!-- Project Book - Dynamic Loading from JSON -->
     <script src="static/js/project-book.js"></script>
