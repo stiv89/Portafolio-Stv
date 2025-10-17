@@ -86,7 +86,13 @@ function updateLanguage() {
         languageSelector.value = currentLang;
     }
 
-    // 4. Actualizar el atributo lang del HTML
+    // 4. Actualizar el display del botón de idioma
+    const languageBtn = document.getElementById('languageBtn');
+    if (languageBtn) {
+        languageBtn.setAttribute('data-lang', currentLang.toUpperCase());
+    }
+
+    // 5. Actualizar el atributo lang del HTML
     document.documentElement.lang = currentLang;
     
     console.log('Language updated successfully to:', currentLang);
@@ -102,9 +108,19 @@ function setupLanguageSelector() {
     }
 }
 
+// Actualizar el display del botón de idioma
+function updateLanguageButtonDisplay() {
+    const languageBtn = document.getElementById('languageBtn');
+    const currentLangValue = localStorage.getItem('portfolio-lang') || 'es';
+    if (languageBtn) {
+        languageBtn.setAttribute('data-lang', currentLangValue.toUpperCase());
+    }
+}
+
 // Exportar funciones globales
 window.initializeLanguage = initializeLanguage;
 window.changeLanguage = changeLanguage;
 window.updateLanguage = updateLanguage;
 window.setupLanguageSelector = setupLanguageSelector;
+window.updateLanguageButtonDisplay = updateLanguageButtonDisplay;
 window.getCurrentLang = () => currentLang;
