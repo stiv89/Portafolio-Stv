@@ -101,10 +101,27 @@ function updateLanguage() {
 // Setup event listeners para el selector de idioma
 function setupLanguageSelector() {
     const languageSelector = document.getElementById('languageSelector');
+    const languageBtn = document.getElementById('languageBtn');
+    
     if (languageSelector) {
         languageSelector.addEventListener('change', function(e) {
             changeLanguage(this.value);
         });
+    }
+    
+    // Hacer que todo el botón sea seleccionable (incluyendo el icono)
+    if (languageBtn && languageSelector) {
+        languageBtn.addEventListener('click', function(e) {
+            // Solo hacer foco si no se hizo clic directamente en el select
+            if (e.target !== languageSelector) {
+                languageSelector.focus();
+                // Abrir el dropdown del select
+                languageSelector.click();
+            }
+        });
+        
+        // Agregar cursor pointer
+        languageBtn.style.cursor = 'pointer';
     }
 }
 
