@@ -1,5 +1,5 @@
 {
-  "categories": ["DEVELOPMENT", "UX"],
+  "categories": ["DEVELOPMENT", "UX", "MARKETING"],
   "projects": [
     {
       "id": 1,
@@ -156,22 +156,66 @@
       }
     },
     {
-      "id": 8,
-      "type": "UX",
+      "id": 9,
+      "type": "MARKETING",
       "title": {
-        "es": "App de Finanzas",
-        "en": "Finance App"
+        "es": "Gestión de Redes Sociales",
+        "en": "Social Media Management"
       },
       "category": {
-        "es": "FinTech Design",
-        "en": "FinTech Design"
+        "es": "Marketing Digital",
+        "en": "Digital Marketing"
       },
       "description": {
-        "es": "Aplicación financiera con interfaz segura y transparente",
-        "en": "Financial application with secure and transparent interface"
+        "es": "Estrategia completa de gestión de redes sociales para marcas locales, incluyendo creación de contenido, community management y análisis de métricas",
+        "en": "Complete social media management strategy for local brands, including content creation, community management and metrics analysis"
       },
-      "image": "static/images/projects/UX/project3_image3.jpg",
-      "technologies": ["Figma", "Security UX", "Financial Design", "Trust Building"],
+      "image": "static/images/marketing and design/digitared.png",
+      "technologies": ["Instagram", "Facebook", "Twitter", "Canva", "Hootsuite", "Analytics"],
+      "links": {
+        "demo": "#",
+        "code": "#"
+      }
+    },
+    {
+      "id": 10,
+      "type": "MARKETING",
+      "title": {
+        "es": "Diseño de Flyers y Material Publicitario",
+        "en": "Flyers and Advertising Material Design"
+      },
+      "category": {
+        "es": "Diseño Gráfico",
+        "en": "Graphic Design"
+      },
+      "description": {
+        "es": "Diseños creativos de flyers, posters y material publicitario para campañas de marketing offline y eventos",
+        "en": "Creative designs of flyers, posters and advertising material for offline marketing campaigns and events"
+      },
+      "image": "static/images/marketing and design/flyers.jpeg",
+      "technologies": ["Adobe Illustrator", "Photoshop", "InDesign", "Branding", "Print Design"],
+      "links": {
+        "demo": "#",
+        "code": "#"
+      }
+    },
+    {
+      "id": 11,
+      "type": "MARKETING",
+      "title": {
+        "es": "Campaña de Branding para Startup",
+        "en": "Branding Campaign for Startup"
+      },
+      "category": {
+        "es": "Identidad de Marca",
+        "en": "Brand Identity"
+      },
+      "description": {
+        "es": "Desarrollo completo de identidad visual para startup tecnológica, incluyendo logo, paleta de colores y aplicaciones en redes sociales",
+        "en": "Complete visual identity development for tech startup, including logo, color palette and social media applications"
+      },
+      "image": "static/images/marketing and design/dexnailsred.png",
+      "technologies": ["Logo Design", "Brand Guidelines", "Social Media Kit", "Adobe Creative Suite"],
       "links": {
         "demo": "#",
         "code": "#"

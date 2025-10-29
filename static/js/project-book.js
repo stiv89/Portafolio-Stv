@@ -91,20 +91,40 @@ class ProjectBook {
         // Create filter container
         const filterContainer = document.createElement('div');
         filterContainer.className = 'project-filters';
-        filterContainer.innerHTML = `
+
+        // Start with ALL button
+        let buttonsHTML = `
             <button class="filter-btn active" data-filter="ALL">
                 <i class="fas fa-th"></i>
                 <span data-es="Todos" data-en="All">Todos</span>
             </button>
-            <button class="filter-btn" data-filter="DEVELOPMENT">
-                <i class="fas fa-code"></i>
-                <span data-es="Desarrollo" data-en="Development">Desarrollo</span>
-            </button>
-            <button class="filter-btn" data-filter="UX">
-                <i class="fas fa-paint-brush"></i>
-                <span data-es="UX/UI" data-en="UX/UI">UX/UI</span>
-            </button>
         `;
+
+        // Add buttons for each category
+        const categoryIcons = {
+            'DEVELOPMENT': 'fa-code',
+            'UX': 'fa-paint-brush',
+            'MARKETING': 'fa-bullhorn'
+        };
+
+        const categoryLabels = {
+            'DEVELOPMENT': { es: 'Desarrollo', en: 'Development' },
+            'UX': { es: 'UX/UI', en: 'UX/UI' },
+            'MARKETING': { es: 'Marketing', en: 'Marketing' }
+        };
+
+        this.projectsData.categories.forEach(category => {
+            const icon = categoryIcons[category] || 'fa-folder';
+            const labels = categoryLabels[category] || { es: category, en: category };
+            buttonsHTML += `
+                <button class="filter-btn" data-filter="${category}">
+                    <i class="fas ${icon}"></i>
+                    <span data-es="${labels.es}" data-en="${labels.en}">${labels.es}</span>
+                </button>
+            `;
+        });
+
+        filterContainer.innerHTML = buttonsHTML;
 
         // Insert after subtitle
         sectionHeader.appendChild(filterContainer);
