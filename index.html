@@ -3013,6 +3013,12 @@
             color: var(--accent-3);
         }
 
+        .timeline-badge.volunteer {
+            background: rgba(255, 107, 53, 0.15);
+            border-color: rgba(255, 107, 53, 0.3);
+            color: var(--accent-1);
+        }
+
         @keyframes pulse-glow {
             0%, 100% {
                 box-shadow: 0 0 10px rgba(164, 255, 77, 0.3);
@@ -4338,6 +4344,8 @@
                 <li><a href="#home" class="active" data-es="Inicio" data-en="Home"><i class="fas fa-home"></i><span>Inicio</span></a></li>
                 <li><a href="#projects" data-es="Mis Proyectos" data-en="My Projects"><i class="fas fa-layer-group"></i><span>Mis Proyectos</span></a></li>
                 <li><a href="#experience" data-es="Experiencias" data-en="Experience"><i class="fas fa-briefcase"></i><span>Experiencias</span></a></li>
+                <li><a href="#volunteer" data-es="Voluntariados" data-en="Volunteer Work"><i class="fas fa-hand-holding-heart"></i><span>Voluntariados</span></a></li>
+                <li><a href="#certifications" data-es="Certificaciones" data-en="Certifications"><i class="fas fa-certificate"></i><span>CERTIFICACIONES</span></a></li>
                 <li><a href="#contact" data-es="Contacto" data-en="Contact"><i class="fas fa-envelope"></i><span>Contacto</span></a></li>
             </ul>
 
@@ -4398,6 +4406,46 @@
                 transform: translateX(400px);
                 opacity: 0;
             }
+        }
+    </style>
+
+    <style>
+        /* View All Projects Button */
+        .view-all-projects {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .view-all-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            color: white;
+            padding: 16px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+            border: 2px solid transparent;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .view-all-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 107, 53, 0.4);
+            background: linear-gradient(135deg, var(--accent-2), var(--accent-1));
+        }
+
+        .view-all-btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .view-all-btn:hover i {
+            transform: translateX(5px);
         }
     </style>
 
@@ -4465,7 +4513,7 @@
                     <span data-es="Descargar CV" data-en="Download CV">Descargar CV</span>
                     <span class="btn-arrow">➜</span>
                 </a>
-                <a href="#projects" class="btn-secondary" data-es="Ver proyectos" data-en="View Projects">
+                <a href="projects.html" class="btn-secondary" data-es="Ver proyectos" data-en="View Projects">
                     Ver proyectos
                 </a>
             </div>
@@ -4620,6 +4668,14 @@
                 <i class="fas fa-chevron-right"></i>
             </div>
         </div>
+
+        <!-- Botón para ver todos los proyectos -->
+        <div class="view-all-projects">
+            <a href="projects.html" class="view-all-btn" data-es="Ver todos los proyectos" data-en="View all projects">
+                <span>Ver todos los proyectos</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
     </section>
 
     <!-- Timeline Section -->
@@ -4730,6 +4786,132 @@
                             <i class="fas fa-external-link-alt"></i>
                             <span data-es="Visitar Instagram" data-en="Visit Instagram">Visitar Instagram</span>
                         </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Volunteer Section -->
+    <section class="timeline-section" id="volunteer" style="padding: 60px 5%;">
+        <div class="timeline-container">
+            <div class="section-header" style="margin-bottom: 40px;">
+                <h2 class="section-title" data-es="Trabajo Voluntario" data-en="Volunteer Work" style="font-size: 32px; margin-bottom: 8px;">Trabajo Voluntario</h2>
+                <p class="section-subtitle" data-es="Mi contribución a la comunidad y causas sociales" data-en="My contribution to the community and social causes" style="font-size: 14px;">Mi contribución a la comunidad y causas sociales</p>
+            </div>
+            <div class="timeline">
+
+
+
+
+
+                
+                <!-- Nuevo voluntariado: Comilona Teleton - Junio 2024 -->
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="100" style="margin-bottom: 30px;">
+                    <div class="timeline-marker">
+                        <div class="timeline-dot" style="width: 12px; height: 12px;"></div>
+                        <div class="timeline-line"></div>
+                    </div>
+                    <div class="timeline-content" style="padding: 20px; gap: 10px;">
+                        <div class="timeline-badge volunteer" data-es="Voluntariado" data-en="Volunteer" style="padding: 4px 12px; font-size: 11px;">Voluntariado</div>
+                        <div class="timeline-date" data-es="Junio 2024" data-en="Jun 2024" style="font-size: 13px; margin-bottom: 8px;">Junio 2024</div>
+                        <h3 class="timeline-title" style="font-size: 20px; margin-bottom: 4px;">Comilona Teleton</h3>
+                        <h4 class="timeline-company" style="font-size: 15px; margin-bottom: 10px;">La Comilona - Teleton</h4>
+                        <div class="timeline-description" style="gap: 8px; margin-bottom: 12px; display:flex; flex-direction:column;">
+                            <img src="static/images/heropic2.png" alt="Comilona Teleton Junio 2024" style="width:100%; max-width:480px; border-radius:8px; margin-bottom:10px;"/>
+                            <p data-es="Participé en la Comilona Teleton, un evento de recaudación de fondos para la rehabilitación de niños y adolescentes en Paraguay" data-en="Participated in the Comilona Teleton, a fundraising event for the rehabilitation of children and adolescents in Paraguay" style="font-size: 13px; line-height: 1.5;">Participé en la Comilona Teleton, un evento de recaudación de fondos para la rehabilitación de niños y adolescentes en Paraguay</p>
+                        </div>
+                        <div class="timeline-technologies" style="gap: 6px; margin-bottom: 10px;">
+                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">Eventos</span>
+                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">Recaudación</span>
+                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">Comunicación</span>
+                        </div>
+                        <a href="https://www.instagram.com/lacomilonapy/" class="timeline-link" target="_blank" rel="noopener noreferrer" style="padding: 8px 16px; font-size: 12px;">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span data-es="Ver en Instagram" data-en="View on Instagram">Ver en Instagram</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Nuevo voluntariado: Feria de Movilidad - MOBE Politécnica -->
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="timeline-marker">
+                        <div class="timeline-dot" style="width: 12px; height: 12px;"></div>
+                        <div class="timeline-line"></div>
+                    </div>
+                    <div class="timeline-content" style="padding: 20px; gap: 10px;">
+                        <div class="timeline-badge volunteer" data-es="Voluntariado" data-en="Volunteer" style="padding: 4px 12px; font-size: 11px;">Voluntariado</div>
+                        <div class="timeline-date" data-es="2023" data-en="2023" style="font-size: 13px; margin-bottom: 8px;">2023</div>
+                        <h3 class="timeline-title" style="font-size: 20px; margin-bottom: 4px;">Feria de Movilidad - FACULTAD POLITÉCNICA</h3>
+                        <h4 class="timeline-company" style="font-size: 15px; margin-bottom: 10px;">MOBE - Politécnica</h4>
+                        <div class="timeline-description" style="gap: 8px; margin-bottom: 12px; display:flex; flex-direction:column;">
+                            <img src="static/images/heropic3.jpg" alt="Feria de Movilidad MOBE Politécnica" style="width:100%; max-width:480px; border-radius:8px; margin-bottom:10px;"/>
+                            <p data-es="Colaboré en la organización de la feria de movilidad en la Facultad Politécnica, promoviendo opciones de transporte sustentable y la educación vial entre estudiantes" data-en="Collaborated in organizing the mobility fair at the Polytechnic Faculty, promoting sustainable transport options and road safety education among students" style="font-size: 13px; line-height: 1.5;">Colaboré en la organización de la feria de movilidad en la Facultad Politécnica, promoviendo opciones de transporte sustentable y la educación vial entre estudiantes.</p>
+                        </div>
+                        <div class="timeline-technologies" style="gap: 6px; margin-bottom: 10px;">
+                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">Movilidad</span>
+                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">Sostenibilidad</span>
+                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">Educación</span>
+                        </div>
+                        <a href="https://www.instagram.com/mobepoli/" class="timeline-link" target="_blank" rel="noopener noreferrer" style="padding: 8px 16px; font-size: 12px;">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span data-es="Ver en Instagram" data-en="View on Instagram">Ver en Instagram</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section class="timeline-section" id="certifications" style="padding: 60px 5%;">
+        <div class="timeline-container">
+            <div class="section-header" style="margin-bottom: 40px;">
+                <h2 class="section-title" data-es="Certificaciones" data-en="Certifications" style="font-size: 32px; margin-bottom: 8px;">CERTIFICACIONES</h2>
+                <p class="section-subtitle" data-es="Mis certificaciones y cursos completados" data-en="My certifications and completed courses" style="font-size: 14px;">Mis certificaciones y cursos completados</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="100" style="margin-bottom: 30px;">
+                    <div class="timeline-marker">
+                        <div class="timeline-dot" style="width: 12px; height: 12px;"></div>
+                        <div class="timeline-line"></div>
+                    </div>
+                    <div class="timeline-content" style="padding: 20px; gap: 10px;">
+                        <div class="timeline-badge" style="background: linear-gradient(45deg, var(--accent-1), var(--accent-2)); padding: 4px 12px; font-size: 11px;">Certificación</div>
+                        <div class="timeline-date" style="font-size: 13px; margin-bottom: 8px;">2024</div>
+                        <h3 class="timeline-title" style="font-size: 20px; margin-bottom: 4px;">Google UX Design</h3>
+                        <h4 class="timeline-company" style="font-size: 15px; margin-bottom: 10px;">Google Career Certificates</h4>
+                        <div class="timeline-description" style="gap: 8px; margin-bottom: 12px;">
+                            <p data-es="Certificación profesional en diseño de experiencia de usuario de Google, cubriendo principios de UX, investigación de usuarios, wireframing, prototipado y diseño de interfaces." data-en="Professional certification in user experience design from Google, covering UX principles, user research, wireframing, prototyping, and interface design." style="font-size: 13px; line-height: 1.5;">Certificación profesional en diseño de experiencia de usuario de Google, cubriendo principios de UX, investigación de usuarios, wireframing, prototipado y diseño de interfaces.</p>
+                        </div>
+                        <div class="timeline-technologies" style="gap: 6px; margin-bottom: 10px;">
+                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">UX Design</span>
+                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">User Research</span>
+                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">Prototyping</span>
+                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">Figma</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="timeline-marker">
+                        <div class="timeline-dot" style="width: 12px; height: 12px;"></div>
+                    </div>
+                    <div class="timeline-content" style="padding: 20px; gap: 10px;">
+                        <div class="timeline-badge" style="background: linear-gradient(45deg, var(--accent-3), var(--accent-4)); padding: 4px 12px; font-size: 11px;">Certificación</div>
+                        <div class="timeline-date" style="font-size: 13px; margin-bottom: 8px;">2022</div>
+                        <h3 class="timeline-title" style="font-size: 20px; margin-bottom: 4px;">The Complete 2024 Web Development Bootcamp</h3>
+                        <h4 class="timeline-company" style="font-size: 15px; margin-bottom: 10px;">Udemy - Dr. Angela Yu</h4>
+                        <div class="timeline-description" style="gap: 8px; margin-bottom: 12px;">
+                            <p data-es="Bootcamp completo de desarrollo web que cubre HTML, CSS, JavaScript, Node.js, React, MongoDB y más. Incluye proyectos prácticos y deployment." data-en="Complete web development bootcamp covering HTML, CSS, JavaScript, Node.js, React, MongoDB and more. Includes practical projects and deployment." style="font-size: 13px; line-height: 1.5;">Bootcamp completo de desarrollo web que cubre HTML, CSS, JavaScript, Node.js, React, MongoDB y más. Incluye proyectos prácticos y deployment.</p>
+                        </div>
+                        <div class="timeline-technologies" style="gap: 6px; margin-bottom: 10px;">
+                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">HTML</span>
+                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">CSS</span>
+                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">JavaScript</span>
+                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">React</span>
+                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">Node.js</span>
+                        </div>
                     </div>
                 </div>
             </div>
