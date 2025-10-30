@@ -1,0 +1,83 @@
+{
+  "nombre": "Esteban Jara",
+  "contacto": {
+    "email": "ejara176@gmail.com",
+    "telefono": "(595) 971 528 690"
+  },
+  "educacion": [
+    {
+      "institucion": "Universidad Nacional de Asunción",
+      "titulo": "Computer Engineering",
+      "periodo": "2021-2026",
+      "ubicacion": "Paraguay",
+      "cursosRelevantes": "Data Structures and Algorithms 3, Frontend, Probability and Statistics, Numerical methods, Databases"
+    },
+    {
+      "institucion": "ANGLO (Paraguayan British Cultural Association)",
+      "titulo": "Upper Intermediate English",
+      "periodo": "2019-2020"
+    },
+    {
+      "institucion": "CCPA (Paraguayan American Cultural Center)",
+      "titulo": "Intermediate level",
+      "periodo": "2018"
+    }
+  ],
+  "habilidades": {
+    "lenguajes": ["Python", "JavaScript", "React/Native", "React", "Django", "Flask"],
+    "herramientas": ["Django", "Figma", "Git/GitHub", "Notion", "Trello", "MySQL", "Postman", "jQuery", "AWS (EC2, ECS, S3, RDS)", "GCP", "Zapier"],
+    "diseno": ["UX/UI", "Design systems", "User Research & Testing"],
+    "adicionales": ["REST APIs", "Unit Testing", "Integration Testing", "Zope", "Five9"]
+  },
+  "experienciaLaboral": [
+    {
+      "puesto": "Full Stack Developer & UX Designer",
+      "empresa": "Digita Paraguay",
+      "periodo": "OCT 2024 - Present",
+      "responsabilidades": [
+        "Designed and developed customized websites using Django framework, improving usability and brand identity for clients",
+        "Managed full development cycle: requirements gathering, UX/UI design, frontend & backend implementation",
+        "Performed front-end development using jQuery, HTML, and CSS",
+        "Participated in application lifecycle including testing, deployment, and maintenance",
+        "Collaborated with teams to integrate applications and optimize systems on Linux"
+      ]
+    },
+    {
+      "puesto": "Product Designer",
+      "empresa": "Tasty Paraguay",
+      "periodo": "2025",
+      "responsabilidades": [
+        "Worked at Tasty Paraguay as a Product Designer and Developer, contributing to the design and development of their own mobile app."
+      ]
+    },
+    {
+      "puesto": "Frontend Developer",
+      "empresa": "CABAL PARAGUAY LTDA",
+      "periodo": "JAN - MAY 2025",
+      "responsabilidades": [
+        "Developed and maintained responsive web applications using React, JavaScript and TypeScript (TSX).",
+        "Integrated applications with REST APIs",
+        "Proficient in front-end non-SPA development with JavaScript and CSS"
+      ]
+    },
+    {
+      "puesto": "Intern",
+      "empresa": "Hyatt Regency Lake Tahoe",
+      "periodo": "2023-2024",
+      "descripcionAdicional": "Work and Travel Program",
+      "responsabilidades": [
+        "Assisted the IT team with troubleshooting hardware and software issues, supporting network operations"
+      ]
+    }
+  ],
+  "certificaciones": [
+    {
+      "nombre": "Google UX Design",
+      "ano": "2024"
+    },
+    {
+      "nombre": "The Complete 2024 Web Development Bootcamp",
+      "ano": "2022"
+    }
+  ]
+}
