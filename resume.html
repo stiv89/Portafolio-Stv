@@ -1,134 +1,214 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Resume - Esteban Jara</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
-
     <style>
-        body {
-            font-family: 'Times New Roman', serif; /* Típico de formato Harvard */
-            line-height: 1.5;
-            color: #000;
-            background-color: #f4f4f4; /* Un fondo gris claro para la página */
-            padding: 20px;
+        * {
             margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        #cv-container {
-            max-width: 800px; /* Ancho típico de un CV */
-            margin: 0 auto; /* Centrar en la página */
-            padding: 30px 40px; /* Rellenos internos */
-            background: #fff; /* Fondo blanco para simular una hoja impresa */
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        body {
+            font-family: 'Times New Roman', 'Georgia', serif;
+            line-height: 1.5;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
         }
 
-        h1 {
-            font-size: 24px;
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        header {
             text-align: center;
-            margin-bottom: 5px;
-            text-transform: uppercase;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 15px;
         }
 
-        #contacto, #social-links {
-            text-align: center;
-            font-size: 14px;
-        }
-        
-        #contacto span {
-            margin: 0 5px;
-        }
-
-        #social-links {
-            margin-top: 5px;
-        }
-
-        #social-links a {
+        .name {
+            font-size: 28px;
+            font-weight: bold;
             color: #000;
-            text-decoration: none;
-            margin: 0 10px;
+            margin-bottom: 8px;
         }
-        #social-links a:hover {
-            text-decoration: underline;
+
+        .contact-info {
+            font-size: 12px;
+            color: #555;
+            margin-bottom: 5px;
         }
 
         section {
-            margin-bottom: 15px; /* Espacio entre secciones */
+            margin-bottom: 18px;
         }
 
-        h2 {
-            font-size: 16px;
-            margin-top: 20px;
-            margin-bottom: 5px;
-            border-bottom: 1px solid #000; /* Línea separadora */
-            padding-bottom: 2px;
-            text-transform: uppercase;
+        .section-title {
+            font-size: 13px;
             font-weight: bold;
+            text-transform: uppercase;
+            color: #000;
+            border-bottom: 1px solid #000;
+            padding-bottom: 4px;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
         }
 
-        .item-row {
+        .entry {
+            margin-bottom: 12px;
+        }
+
+        .entry-header {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
             margin-bottom: 2px;
-            font-size: 14px;
         }
 
-        .item-row div:first-child {
+        .entry-title {
             font-weight: bold;
+            font-size: 13px;
+            color: #000;
         }
 
-        .item-row .period {
-            white-space: nowrap; /* Evita que la fecha se divida */
+        .entry-date {
+            font-size: 12px;
+            color: #555;
+            white-space: nowrap;
         }
 
-        ul {
-            list-style-type: disc; /* Puntos de lista */
-            margin-top: 5px;
-            margin-bottom: 0;
-            padding-left: 20px;
-            font-size: 14px;
-        }
-        ul li {
+        .entry-company {
+            font-size: 12px;
+            color: #333;
             margin-bottom: 2px;
         }
-        
-        .experience-item, .education-item, .certification-item {
-            margin-bottom: 10px;
+
+        .entry-description {
+            font-size: 12px;
+            color: #333;
+            font-style: italic;
+            margin-bottom: 5px;
+            line-height: 1.35;
+            text-align: justify;
         }
 
-        .title-company {
-            font-weight: bold;
+        .profile-text {
+            font-size: 12px;
+            color: #333;
+            line-height: 1.4;
+            text-align: justify;
         }
-        .description {
-            font-style: italic;
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            font-size: 12px;
+        }
+
+        .skill-category {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-label {
+            font-weight: bold;
+            width: 100%;
+            color: #000;
+            margin-bottom: 4px;
+        }
+
+        .skill-item {
+            background-color: #f0f0f0;
+            padding: 4px 10px;
+            border-radius: 3px;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            font-size: 12px;
+        }
+
+        .language-item {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .language-name {
+            font-weight: 500;
+        }
+
+        .language-level {
+            color: #666;
+        }
+
+        .coursework {
+            font-size: 11px;
+            color: #555;
+            margin-top: 3px;
+        }
+
+        .coursework-label {
+            font-weight: 500;
+        }
+
+        .commitment {
+            font-size: 11px;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .bullet-list {
+            margin-left: 15px;
+            margin-top: 5px;
+            font-size: 12px;
+            color: #333;
+        }
+
+        .bullet-list li {
+            margin-bottom: 3px;
+            line-height: 1.3;
         }
 
         button {
             display: block;
-            width: 200px;
-            margin: 20px auto;
-            padding: 10px;
-            background-color: #0056b3;
-            color: #fff;
+            margin: 25px auto;
+            padding: 10px 20px;
+            background-color: #0066cc;
+            color: white;
             border: none;
-            border-radius: 5px;
+            border-radius: 4px;
             cursor: pointer;
-            font-size: 16px;
-            -webkit-print-color-adjust: exact;
+            font-size: 14px;
+            font-weight: bold;
         }
 
         button:hover {
-            background-color: #004494;
+            background-color: #0052a3;
         }
 
         @media print {
-            body, #cv-container {
-                margin: 0;
-                box-shadow: none;
-                padding: 0;
+            body {
                 background-color: #fff;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                max-width: 100%;
             }
             button {
                 display: none;
@@ -138,144 +218,158 @@
 </head>
 <body>
 
-    <div id="cv-container">
+    <div class="container">
         <header>
-            <h1><span id="nombre"></span></h1>
-            <div id="contacto"></div>
-            <div id="social-links">
-                <a href="https://www.linkedin.com/in/estebanjaran/" target="_blank">LinkedIn</a> •
-                <a href="https://github.com/stiv89" target="_blank">GitHub</a> •
-                <a href="https://estebanjara.com" target="_blank">Portfolio</a>
-            </div>
+            <div class="name">Esteban Jara</div>
+            <div class="contact-info">Paraguay, (595) 971 528 690, <a href="https://estebanjara.com">estebanjara.com</a>, ejara176@gmail.com</div>
         </header>
 
         <section>
-            <h2>Educación</h2>
-            <div id="educacion"></div>
+            <div class="section-title">Employment History</div>
+            
+            <div class="entry">
+                <div class="entry-header">
+                    <span class="entry-title">Full Stack Developer & UX Designer</span>
+                    <span class="entry-date">OCT 2024 - Present</span>
+                </div>
+                <div class="entry-company">Digita Paraguay</div>
+                <ul class="bullet-list">
+                    <li>Designed and developed customized websites using Django framework, improving usability and brand identity for clients</li>
+                    <li>Managed full development cycle: requirements gathering, UX/UI design, frontend & backend implementation</li>
+                    <li>Performed front-end development using jQuery, HTML, and CSS</li>
+                    <li>Participated in application lifecycle including testing, deployment, and maintenance</li>
+                    <li>Collaborated with teams to integrate applications and optimize systems on Linux</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-header">
+                    <span class="entry-title">Product Designer</span>
+                    <span class="entry-date">2025</span>
+                </div>
+                <div class="entry-company">Tasty Paraguay</div>
+                <ul class="bullet-list">
+                    <li>Worked at Tasty Paraguay as a Product Designer and Developer, contributing to the design and development of their own mobile app.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-header">
+                    <span class="entry-title">Frontend Developer</span>
+                    <span class="entry-date">JAN - MAY 2025</span>
+                </div>
+                <div class="entry-company">CABAL PARAGUAY LTDA</div>
+                <ul class="bullet-list">
+                    <li>Developed and maintained responsive web applications using React, JavaScript and TypeScript (TSX).</li>
+                    <li>Integrated applications with REST APIs</li>
+                    <li>Proficient in front-end non-SPA development with JavaScript and CSS</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-header">
+                    <span class="entry-title">Intern</span>
+                    <span class="entry-date">2023-2024</span>
+                </div>
+                <div class="entry-company">Hyatt Regency Lake Tahoe</div>
+                <div class="entry-description">Work and Travel Program</div>
+                <ul class="bullet-list">
+                    <li>Assisted the IT team with troubleshooting hardware and software issues, supporting network operations</li>
+                </ul>
+            </div>
         </section>
 
         <section>
-            <h2>Habilidades Técnicas</h2>
-            <div id="habilidades"></div>
+            <div class="section-title">Education</div>
+            
+            <div class="entry">
+                <div class="entry-header">
+                    <span class="entry-title">Computer Engineering</span>
+                    <span class="entry-date">2021-2026</span>
+                </div>
+                <div class="entry-company">Universidad Nacional de Asunción, Paraguay</div>
+                <div class="coursework"><span class="coursework-label">Relevant Coursework:</span> Data Structures and Algorithms 3, Frontend, Probability and Statistics, Numerical methods, Databases</div>
+            </div>
+
+            <div class="entry">
+                <div class="entry-header">
+                    <span class="entry-title">Upper Intermediate English</span>
+                    <span class="entry-date">2019-2020</span>
+                </div>
+                <div class="entry-company">ANGLO (Paraguayan British Cultural Association)</div>
+            </div>
+
+            <div class="entry">
+                <div class="entry-header">
+                    <span class="entry-title">Intermediate level</span>
+                    <span class="entry-date">2018</span>
+                </div>
+                <div class="entry-company">CCPA (Paraguayan American Cultural Center)</div>
+            </div>
         </section>
 
         <section>
-            <h2>Experiencia Laboral</h2>
-            <div id="experiencia"></div>
+            <div class="section-title">Skills</div>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <div class="skill-label">Programming Languages</div>
+                    <div class="skill-item">Python</div>
+                    <div class="skill-item">JavaScript</div>
+                    <div class="skill-item">React/Native</div>
+                    <div class="skill-item">React</div>
+                    <div class="skill-item">Django</div>
+                    <div class="skill-item">Flask</div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-label">Tools & Frameworks</div>
+                    <div class="skill-item">Django</div>
+                    <div class="skill-item">Figma</div>
+                    <div class="skill-item">Git/GitHub</div>
+                    <div class="skill-item">Notion</div>
+                    <div class="skill-item">Trello</div>
+                    <div class="skill-item">MySQL</div>
+                    <div class="skill-item">Postman</div>
+                    <div class="skill-item">jQuery</div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-label">Design</div>
+                    <div class="skill-item">UX/UI</div>
+                    <div class="skill-item">Design systems</div>
+                    <div class="skill-item">User Research & Testing</div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-label">Additional Skills</div>
+                    <div class="skill-item">REST APIs</div>
+                    <div class="skill-item">Unit Testing</div>
+                    <div class="skill-item">Integration Testing</div>
+                </div>
+            </div>
         </section>
 
         <section>
-            <h2>Certificaciones</h2>
-            <div id="certificaciones"></div>
+            <div class="section-title">Certifications</div>
+            <ul class="bullet-list">
+                <li>Google UX Design (2024)</li>
+                <li>The Complete 2024 Web Development Bootcamp (2022)</li>
+            </ul>
         </section>
     </div>
 
     <button id="export-pdf">Exportar a PDF</button>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            fetch('resume-data.json')
-            .then(response => response.json())
-            .then(data => {
-                // --- Llenar el HTML con los datos del JSON ---
-
-                // Datos Personales
-                document.getElementById('nombre').textContent = data.nombre;
-                document.getElementById('contacto').innerHTML = `
-                    <span>${data.contacto.email} • ${data.contacto.telefono}</span>
-                `;
-
-                // Educación
-                const educacionContainer = document.getElementById('educacion');
-                data.educacion.forEach(item => {
-                    const eduItem = document.createElement('div');
-                    eduItem.className = 'education-item';
-                    eduItem.innerHTML = `
-                        <div class="item-row">
-                            <div>${item.institucion}</div>
-                            <div class="period">${item.periodo}</div>
-                        </div>
-                        <div class="item-row">
-                            <div>${item.titulo}</div>
-                            <div class="period">${item.ubicacion || ''}</div>
-                        </div>
-                        ${item.cursosRelevantes ? `<div class="item-row"><div>Relevant Coursework: ${item.cursosRelevantes}</div></div>` : ''}
-                    `;
-                    educacionContainer.appendChild(eduItem);
-                });
-
-                // Habilidades
-                const habilidadesContainer = document.getElementById('habilidades');
-                const allSkills = [
-                    ...data.habilidades.lenguajes,
-                    ...data.habilidades.herramientas,
-                    ...data.habilidades.diseno,
-                    ...(data.habilidades.adicionales || [])
-                ];
-                const splitIntoColumns = (arr, numCols) => {
-                    const result = Array.from({ length: numCols }, () => []);
-                    arr.forEach((item, i) => { result[i % numCols].push(item); });
-                    return result;
-                };
-                const skillColumns = splitIntoColumns(allSkills, 3);
-                let skillsHTML = '<div style="display: flex; justify-content: space-around;">';
-                skillColumns.forEach(col => {
-                    skillsHTML += '<ul style="flex: 1; margin: 0 5px;">';
-                    col.forEach(skill => { skillsHTML += `<li>${skill}</li>`; });
-                    skillsHTML += '</ul>';
-                });
-                skillsHTML += '</div>';
-                habilidadesContainer.innerHTML = skillsHTML;
-
-                // Experiencia Laboral
-                const experienciaContainer = document.getElementById('experiencia');
-                data.experienciaLaboral.forEach(job => {
-                    const jobItem = document.createElement('div');
-                    jobItem.className = 'experience-item';
-                    let responsabilidadesHTML = '<ul>' + job.responsabilidades.map(resp => `<li>${resp}</li>`).join('') + '</ul>';
-                    jobItem.innerHTML = `
-                        <div class="item-row">
-                            <div class="title-company">${job.puesto}</div>
-                            <div class="period">${job.periodo}</div>
-                        </div>
-                        <div class="item-row">
-                            <div class="company">${job.empresa}</div>
-                        </div>
-                        ${job.descripcionAdicional ? `<p class="description">${job.descripcionAdicional}</p>` : ''}
-                        ${responsabilidadesHTML}
-                    `;
-                    experienciaContainer.appendChild(jobItem);
-                });
-
-                // Certificaciones
-                const certificacionesContainer = document.getElementById('certificaciones');
-                data.certificaciones.forEach(cert => {
-                    const certItem = document.createElement('div');
-                    certItem.className = 'certification-item';
-                    certItem.innerHTML = `
-                        <div class="item-row">
-                            <div>${cert.nombre}</div>
-                            <div class="period">${cert.ano}</div>
-                        </div>
-                    `;
-                    certificacionesContainer.appendChild(certItem);
-                });
-
-                // --- Funcionalidad del botón de exportar ---
-                document.getElementById('export-pdf').addEventListener('click', () => {
-                    const element = document.getElementById('cv-container');
-                    const opt = {
-                        margin:       0.5,
-                        filename:     `Resume_${data.nombre.replace(' ', '_')}.pdf`,
-                        image:        { type: 'jpeg', quality: 0.98 },
-                        html2canvas:  { scale: 2 },
-                        jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
-                    };
-                    html2pdf().set(opt).from(element).save();
-                });
-            })
-            .catch(error => console.error('Error loading resume data:', error));
+        document.getElementById('export-pdf').addEventListener('click', () => {
+            const element = document.querySelector('.container');
+            const opt = {
+                margin: 0.5,
+                filename: 'Resume_Esteban_Jara.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(element).save();
         });
     </script>
+
 </body>
 </html>
