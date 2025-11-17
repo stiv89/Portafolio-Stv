@@ -190,7 +190,7 @@ class PortfolioManager {
     const emailBody = `Name: ${name}%0D%0AEmail: ${email}%0D%0ASubject: ${subject}%0D%0A%0D%0AMessage:%0D%0A${message}`;
     
     // Create mailto link
-    const mailtoLink = `mailto:estebanjara@digita.com.py?subject=Portfolio Contact - ${subject}&body=${emailBody}`;
+    const mailtoLink = `mailto:ejara176@gmail.com?subject=Portfolio Contact - ${subject}&body=${emailBody}`;
     
     // Open email client
     window.location.href = mailtoLink;
