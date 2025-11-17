@@ -4326,6 +4326,72 @@
                 padding: 12px;
             }
         }
+
+        /* Certification Link Button Styles */
+        .cert-link {
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 6px !important;
+            padding: 8px 16px !important;
+            border-radius: 20px !important;
+            color: inherit !important;
+            text-decoration: none !important;
+            font-size: 12px !important;
+            font-weight: 500 !important;
+            transition: all 0.3s ease !important;
+            border: 1px solid transparent !important;
+            cursor: pointer !important;
+            position: relative !important;
+            z-index: 1 !important;
+        }
+
+        .cert-link:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        .cert-link i {
+            font-size: 10px !important;
+            transition: transform 0.3s ease !important;
+        }
+
+        .cert-link:hover i {
+            transform: translateX(2px) !important;
+        }
+
+        /* Specific accent colors for each certification */
+        .timeline-content .cert-link:nth-child(1) {
+            background: rgba(255, 107, 53, 0.1) !important;
+            border-color: rgba(255, 107, 53, 0.3) !important;
+            color: var(--accent-1) !important;
+        }
+
+        .timeline-content .cert-link:nth-child(1):hover {
+            background: rgba(255, 107, 53, 0.2) !important;
+            border-color: var(--accent-1) !important;
+        }
+
+        .timeline-content .cert-link:nth-child(2) {
+            background: rgba(0, 212, 170, 0.1) !important;
+            border-color: rgba(0, 212, 170, 0.3) !important;
+            color: var(--accent-3) !important;
+        }
+
+        .timeline-content .cert-link:nth-child(2):hover {
+            background: rgba(0, 212, 170, 0.2) !important;
+            border-color: var(--accent-3) !important;
+        }
+
+        .timeline-content .cert-link:nth-child(3) {
+            background: rgba(185, 66, 245, 0.1) !important;
+            border-color: rgba(185, 66, 245, 0.3) !important;
+            color: var(--accent-4) !important;
+        }
+
+        .timeline-content .cert-link:nth-child(3):hover {
+            background: rgba(185, 66, 245, 0.2) !important;
+            border-color: var(--accent-4) !important;
+        }
     </style>
 </head>
 <body>
@@ -4882,7 +4948,13 @@
                         <h3 class="timeline-title" style="font-size: 20px; margin-bottom: 4px;">Google UX Design</h3>
                         <h4 class="timeline-company" style="font-size: 15px; margin-bottom: 10px;">Google Career Certificates</h4>
                         <div class="timeline-description" style="gap: 8px; margin-bottom: 12px;">
-                            <p data-es="Certificación profesional en diseño de experiencia de usuario de Google, cubriendo principios de UX, investigación de usuarios, wireframing, prototipado y diseño de interfaces." data-en="Professional certification in user experience design from Google, covering UX principles, user research, wireframing, prototyping, and interface design." style="font-size: 13px; line-height: 1.5;">Certificación profesional en diseño de experiencia de usuario de Google, cubriendo principios de UX, investigación de usuarios, wireframing, prototipado y diseño de interfaces. <a href="https://www.coursera.org/account/accomplishments/specialization/CXNR5SHXIY51" target="_blank" style="color: var(--accent-1); text-decoration: underline;">Ver certificado</a></p>
+                            <p data-es="Certificación profesional en diseño de experiencia de usuario de Google, cubriendo principios de UX, investigación de usuarios, wireframing, prototipado y diseño de interfaces." data-en="Professional certification in user experience design from Google, covering UX principles, user research, wireframing, prototyping, and interface design." style="font-size: 13px; line-height: 1.5;">Certificación profesional en diseño de experiencia de usuario de Google, cubriendo principios de UX, investigación de usuarios, wireframing, prototipado y diseño de interfaces.</p>
+                        </div>
+                        <div class="timeline-links" style="margin-bottom: 10px;">
+                            <a href="https://www.coursera.org/account/accomplishments/specialization/CXNR5SHXIY51" target="_blank" class="cert-link" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: rgba(255, 107, 53, 0.1); border: 1px solid rgba(255, 107, 53, 0.3); border-radius: 20px; color: var(--accent-1); text-decoration: none; font-size: 12px; font-weight: 500; transition: all 0.3s ease;">
+                                <i class="fas fa-external-link-alt" style="font-size: 10px;"></i>
+                                Mostrar credencial
+                            </a>
                         </div>
                         <div class="timeline-technologies" style="gap: 6px; margin-bottom: 10px;">
                             <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">UX Design</span>
@@ -4903,7 +4975,13 @@
                         <h3 class="timeline-title" style="font-size: 20px; margin-bottom: 4px;">The Complete 2025 Web Development Bootcamp</h3>
                         <h4 class="timeline-company" style="font-size: 15px; margin-bottom: 10px;">Udemy - Dr. Angela Yu</h4>
                         <div class="timeline-description" style="gap: 8px; margin-bottom: 12px;">
-                            <p data-es="Bootcamp completo de desarrollo web que cubre HTML, CSS, JavaScript, Node.js, React, MongoDB y más. Incluye proyectos prácticos y deployment." data-en="Complete web development bootcamp covering HTML, CSS, JavaScript, Node.js, React, MongoDB and more. Includes practical projects and deployment." style="font-size: 13px; line-height: 1.5;">Bootcamp completo de desarrollo web que cubre HTML, CSS, JavaScript, Node.js, React, MongoDB y más. Incluye proyectos prácticos y deployment. <a href="https://www.udemy.com/certificate/UC-e5d5a854-d3f0-4dba-8544-fb19a3845a02/" target="_blank" style="color: var(--accent-1); text-decoration: underline;">Ver certificado</a></p>
+                            <p data-es="Bootcamp completo de desarrollo web que cubre HTML, CSS, JavaScript, Node.js, React, MongoDB y más. Incluye proyectos prácticos y deployment." data-en="Complete web development bootcamp covering HTML, CSS, JavaScript, Node.js, React, MongoDB and more. Includes practical projects and deployment." style="font-size: 13px; line-height: 1.5;">Bootcamp completo de desarrollo web que cubre HTML, CSS, JavaScript, Node.js, React, MongoDB y más. Incluye proyectos prácticos y deployment.</p>
+                        </div>
+                        <div class="timeline-links" style="margin-bottom: 10px;">
+                            <a href="https://www.udemy.com/certificate/UC-e5d5a854-d3f0-4dba-8544-fb19a3845a02/" target="_blank" class="cert-link" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: rgba(0, 212, 170, 0.1); border: 1px solid rgba(0, 212, 170, 0.3); border-radius: 20px; color: var(--accent-3); text-decoration: none; font-size: 12px; font-weight: 500; transition: all 0.3s ease;">
+                                <i class="fas fa-external-link-alt" style="font-size: 10px;"></i>
+                                Mostrar credencial
+                            </a>
                         </div>
                         <div class="timeline-technologies" style="gap: 6px; margin-bottom: 10px;">
                             <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">HTML</span>
@@ -4925,7 +5003,13 @@
                         <h3 class="timeline-title" style="font-size: 20px; margin-bottom: 4px;">EF SET English Certificate</h3>
                         <h4 class="timeline-company" style="font-size: 15px; margin-bottom: 10px;">EF Education First</h4>
                         <div class="timeline-description" style="gap: 8px; margin-bottom: 12px;">
-                            <p data-es="Certificado de inglés EF SET con puntuación de 68/100, nivel C1 Advanced. Demuestra competencia avanzada en comprensión y expresión oral y escrita." data-en="EF SET English Certificate with a score of 68/100, C1 Advanced level. Demonstrates advanced proficiency in listening and reading comprehension, as well as oral and written expression." style="font-size: 13px; line-height: 1.5;">Certificado de inglés EF SET con puntuación de 68/100, nivel C1 Advanced. <a href="https://cert.efset.org/en/DeYhMf" target="_blank" style="color: var(--accent-1); text-decoration: underline;">Ver certificado</a></p>
+                            <p data-es="Certificado de inglés EF SET con puntuación de 68/100, nivel C1 Advanced. Demuestra competencia avanzada en comprensión y expresión oral y escrita." data-en="EF SET English Certificate with a score of 68/100, C1 Advanced level. Demonstrates advanced proficiency in listening and reading comprehension, as well as oral and written expression." style="font-size: 13px; line-height: 1.5;">Certificado de inglés EF SET con puntuación de 68/100, nivel C1 Advanced. Demuestra competencia avanzada en comprensión y expresión oral y escrita.</p>
+                        </div>
+                        <div class="timeline-links" style="margin-bottom: 10px;">
+                            <a href="https://cert.efset.org/en/DeYhMf" target="_blank" class="cert-link" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: rgba(185, 66, 245, 0.1); border: 1px solid rgba(185, 66, 245, 0.3); border-radius: 20px; color: var(--accent-4); text-decoration: none; font-size: 12px; font-weight: 500; transition: all 0.3s ease;">
+                                <i class="fas fa-external-link-alt" style="font-size: 10px;"></i>
+                                Mostrar credencial
+                            </a>
                         </div>
                         <div class="timeline-technologies" style="gap: 6px; margin-bottom: 10px;">
                             <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">English</span>
