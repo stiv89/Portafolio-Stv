@@ -690,8 +690,8 @@
             }
 
             initializeThemeAndLanguage() {
-                // Theme management
-                let currentTheme = localStorage.getItem('portfolio-theme') || 'dark';
+                // En projects.html siempre tema claro (no usar localStorage para tema aquí)
+                let currentTheme = 'light';
                 const themeToggle = document.getElementById('themeToggle');
 
                 function initializeTheme() {
