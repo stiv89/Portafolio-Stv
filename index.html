@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es" data-theme="light">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,7 +26,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&family=Permanent+Marker&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Syne+Mono&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -36,6 +36,8 @@
     
     <!-- Global Styles -->
     <link rel="stylesheet" href="static/css/global.css">
+    <link rel="stylesheet" href="static/css/projects.css">
+    <link rel="stylesheet" href="static/css/chatbot.css">
     <style>
         :root {
             --primary-bg: #0a0a0a;
@@ -352,6 +354,86 @@
             content: attr(data-lang);
             margin-left: 4px;
             pointer-events: none;
+        }
+
+        /* Selector de idioma personalizado (estilo grunge) */
+        .lang-selector { position: relative; }
+        .lang-selector-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 8px 14px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-family: 'Syne Mono', monospace;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s, color 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .lang-selector-trigger:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            color: var(--text-primary);
+        }
+        .lang-selector-trigger .lang-selector-chevron {
+            font-size: 9px;
+            opacity: 0.7;
+            transition: transform 0.2s ease;
+        }
+        .lang-selector.is-open .lang-selector-trigger .lang-selector-chevron { transform: rotate(180deg); }
+        .lang-selector-dropdown {
+            position: absolute;
+            top: calc(100% + 6px);
+            right: 0;
+            min-width: 140px;
+            padding: 6px;
+            background: var(--primary-bg, #f8f6f1);
+            border: 1px solid var(--border-strong, rgba(20,18,16,0.2));
+            border-radius: 10px;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.15);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-4px);
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+            z-index: 100;
+            pointer-events: none;
+        }
+        .lang-selector.is-open .lang-selector-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .lang-selector-option {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--ink-2, var(--text-secondary));
+            font-family: 'Syne Mono', monospace;
+            font-size: 12px;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .lang-selector-option:hover {
+            background: rgba(20, 18, 16, 0.06);
+            color: var(--ink, var(--text-primary));
+        }
+        .lang-selector-option.is-selected {
+            background: rgba(20, 18, 16, 0.08);
+            color: var(--ink, var(--text-primary));
+            font-weight: 600;
         }
 
         /* Hero Section - Grunge Style */
@@ -1051,13 +1133,13 @@
 
         .book-container {
             max-width: 1000px;
-            margin: 40px auto 0;
+            margin: 20px auto 0;
         }
 
         .book {
             position: relative;
             width: 100%;
-            min-height: 550px;
+            min-height: 360px;
             transition: all 0.3s ease;
         }
 
@@ -1119,13 +1201,13 @@
         .book-pages {
             position: relative;
             width: 100%;
-            min-height: 550px;
+            min-height: 360px;
         }
 
         .page {
             position: absolute;
             width: 100%;
-            min-height: 550px;
+            min-height: 360px;
             background: var(--primary-bg);
             border-radius: 15px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
@@ -1158,16 +1240,16 @@
         .project-showcase {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 30px;
+            gap: 18px;
             width: 100%;
             max-width: 850px;
         }
 
         .project-image {
             position: relative;
-            border-radius: 12px;
+            border-radius: 10px;
             overflow: hidden;
-            height: 350px;
+            height: 220px;
             background: var(--secondary-bg);
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
@@ -1189,12 +1271,12 @@
             left: 0;
             right: 0;
             background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
-            padding: 20px;
+            padding: 10px 14px;
             color: white;
         }
 
         .project-category {
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -1205,28 +1287,28 @@
         .project-info {
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 8px;
         }
 
         .project-title {
-            font-size: 24px;
+            font-size: 18px;
             font-weight: 700;
             color: var(--text-primary);
             margin: 0;
-            line-height: 1.3;
+            line-height: 1.25;
         }
 
         .project-description {
-            font-size: 14px;
+            font-size: 13px;
             color: var(--text-secondary);
-            line-height: 1.5;
+            line-height: 1.45;
             margin: 0;
         }
 
         .project-tech {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 6px;
         }
 
         .tech-tag {
@@ -1248,17 +1330,17 @@
 
         .project-links {
             display: flex;
-            gap: 15px;
+            gap: 10px;
         }
 
         .project-link {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 10px 20px;
-            border-radius: 25px;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
             text-decoration: none;
-            font-size: 14px;
             font-weight: 500;
             transition: all 0.3s ease;
         }
@@ -1330,8 +1412,8 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 30px;
-            margin-top: 50px;
+            gap: 20px;
+            margin-top: 16px;
             padding: 0 20px;
         }
 
@@ -1532,16 +1614,16 @@
         /* Mobile Responsive */
         @media (max-width: 768px) {
             .projects {
-                padding: 50px 4%;
+                padding: 32px 4%;
             }
 
-            .section-header {
-                margin-bottom: 40px !important;
+            .projects .section-header {
+                margin-bottom: 20px !important;
             }
 
             .project-filters {
-                gap: 10px;
-                margin-top: 20px;
+                gap: 8px;
+                margin-top: 12px;
             }
 
             .filter-btn {
@@ -1576,55 +1658,55 @@
 
             .book {
                 height: auto;
-                min-height: 550px;
+                min-height: 320px;
             }
 
             .page-content {
-                padding: 20px;
+                padding: 14px;
             }
 
             .project-showcase {
                 grid-template-columns: 1fr;
-                gap: 20px;
+                gap: 14px;
                 max-width: 100%;
             }
 
             .project-image {
-                height: 280px;
+                height: 180px;
                 border-radius: 10px;
             }
 
             .project-info {
-                gap: 12px;
+                gap: 8px;
             }
 
             .project-title {
-                font-size: 20px;
+                font-size: 17px;
             }
 
             .project-description {
-                font-size: 13px;
-                line-height: 1.5;
+                font-size: 12px;
+                line-height: 1.45;
             }
 
             .project-tech {
-                gap: 6px;
+                gap: 5px;
             }
 
             .tech-tag {
-                padding: 5px 10px;
-                font-size: 11px;
+                padding: 4px 8px;
+                font-size: 10px;
             }
 
             .project-links {
-                gap: 10px;
+                gap: 8px;
                 flex-wrap: wrap;
             }
 
             .project-link {
-                padding: 8px 16px;
-                font-size: 13px;
-                gap: 6px;
+                padding: 6px 12px;
+                font-size: 11px;
+                gap: 5px;
             }
 
             .cover-content {
@@ -1678,7 +1760,7 @@
             }
 
             .book-navigation {
-                margin-top: 25px;
+                margin-top: 14px;
                 padding: 0 5px;
                 gap: 20px;
             }
@@ -1755,39 +1837,39 @@
         /* Small Mobile */
         @media (max-width: 480px) {
             .projects {
-                padding: 40px 3%;
+                padding: 24px 3%;
             }
 
             .section-title {
-                font-size: 24px !important;
+                font-size: 22px !important;
             }
 
             .section-subtitle {
-                font-size: 13px !important;
+                font-size: 12px !important;
             }
 
             .book {
-                min-height: 600px;
+                min-height: 300px;
             }
 
             .page-content {
-                padding: 15px;
+                padding: 12px;
             }
 
             .project-showcase {
-                gap: 15px;
+                gap: 12px;
             }
 
             .project-image {
-                height: 250px;
+                height: 160px;
             }
 
             .project-title {
-                font-size: 18px;
+                font-size: 16px;
             }
 
             .project-description {
-                font-size: 12px;
+                font-size: 11px;
             }
 
             .tech-tag {
@@ -1868,23 +1950,23 @@
         /* Extra Small Mobile (320px) */
         @media (max-width: 375px) {
             .projects {
-                padding: 35px 2%;
+                padding: 20px 2%;
             }
 
             .book {
-                min-height: 650px;
+                min-height: 280px;
             }
 
             .page-content {
-                padding: 12px;
+                padding: 10px;
             }
 
             .project-image {
-                height: 220px;
+                height: 140px;
             }
 
             .project-title {
-                font-size: 17px;
+                font-size: 15px;
             }
 
             .project-description {
@@ -2038,9 +2120,6 @@
                 font-size: 12px;
             }
 
-            .control-btn select {
-                max-width: 50px;
-            }
 
             .hero {
                 min-height: 100vh;
@@ -2412,8 +2491,12 @@
 
             .control-btn select {
                 position: absolute;
-                opacity: 0;
-                pointer-events: none;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                min-height: 44px;
+                opacity: 0.0001;
+                /* pointer-events: auto (por defecto) para que el tap abra el selector en móvil */
             }
         }
 
@@ -2680,7 +2763,7 @@
 
         /* Contact Form */
         .contact {
-            padding: 100px 5%;
+            padding: 48px 5%;
             background: var(--secondary-bg);
             text-align: center;
             scroll-margin-top: 80px;
@@ -2794,11 +2877,10 @@
             text-decoration: underline;
         }
 
-        /* Timeline Section - Hero Style */
+        /* Timeline Section - Hero Style (compacto) */
         .timeline-section {
-            min-height: 100vh;
             margin-top: 0;
-            padding: 64px 5% 80px;
+            padding: 40px 5% 48px;
             background: radial-gradient(circle at 30% 20%, #141414 0%, #0a0a0a 100%);
             position: relative;
             overflow: hidden;
@@ -2838,7 +2920,7 @@
 
         .timeline-container .section-header {
             padding-top: 0;
-            margin-bottom: 40px;
+            margin-bottom: 24px;
             position: relative;
         }
 
@@ -2856,18 +2938,18 @@
             pointer-events: none;
         }
 
-        .section-subtitle {
+        .timeline-container .section-subtitle {
             text-align: center;
             color: var(--text-secondary);
-            font-size: 18px;
-            margin-top: 10px;
+            font-size: 14px;
+            margin-top: 4px;
             font-weight: 300;
-            margin-bottom: 60px;
+            margin-bottom: 0;
         }
 
         .timeline {
             position: relative;
-            padding: 60px 0;
+            padding: 24px 0;
         }
 
         .timeline::before {
@@ -2891,7 +2973,7 @@
 
         .timeline-item {
             display: flex;
-            margin-bottom: 80px;
+            margin-bottom: 24px;
             position: relative;
             opacity: 0;
             transform: translateY(30px);
@@ -2948,8 +3030,8 @@
             background: rgba(255, 255, 255, 0.03);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 20px;
-            padding: 30px;
+            border-radius: 16px;
+            padding: 16px;
             position: relative;
             transition: all 0.4s ease;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
@@ -3118,7 +3200,7 @@
         @media (max-width: 768px) {
             .timeline-section {
                 margin-top: 0;
-                padding: 80px 15px 60px;
+                padding: 32px 15px 40px;
             }
 
             .timeline-container .section-header {
@@ -3168,7 +3250,7 @@
         @media (max-width: 480px) {
             .timeline-section {
                 margin-top: 0;
-                padding: 60px 10px;
+                padding: 28px 10px 32px;
             }
 
             .timeline-container .section-header {
@@ -3338,9 +3420,9 @@
             transform: translateY(-2px);
         }
 
-        /* Contact Section Improvements */
+        /* Contact Section Improvements (compacto) */
         .contact {
-            padding: 100px 5%;
+            padding: 48px 5%;
             background: var(--secondary-bg);
         }
 
@@ -3349,42 +3431,42 @@
             margin: 0 auto;
             display: grid;
             grid-template-columns: 1.5fr 1fr;
-            gap: 60px;
+            gap: 32px;
             align-items: start;
         }
 
         .contact-form-section {
             background: var(--primary-bg);
-            padding: 40px;
-            border-radius: 20px;
+            padding: 28px;
+            border-radius: 16px;
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .contact-form-section h3 {
-            font-size: 20px;
-            margin-bottom: 20px;
+            font-size: 18px;
+            margin-bottom: 14px;
             font-weight: 600;
         }
 
         .contact .section-header {
             text-align: center;
-            margin-bottom: 50px;
+            margin-bottom: 28px;
         }
 
         .contact .section-header h2 {
-            font-size: 36px;
-            margin-bottom: 10px;
+            font-size: 28px;
+            margin-bottom: 4px;
         }
 
         .contact .section-header p {
             color: var(--text-secondary);
-            font-size: 16px;
+            font-size: 14px;
         }
 
         .contact-form {
             display: flex;
             flex-direction: column;
-            gap: 25px;
+            gap: 16px;
         }
 
         .form-submit i {
@@ -3395,7 +3477,7 @@
         .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px;
+            gap: 14px;
         }
 
         .form-group {
@@ -3404,12 +3486,12 @@
 
         .form-input {
             width: 100%;
-            padding: 15px 20px;
+            padding: 12px 16px;
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 10px;
             color: var(--text-primary);
-            font-size: 16px;
+            font-size: 14px;
             font-family: 'Space Grotesk', sans-serif;
             transition: all 0.3s ease;
             resize: none;
@@ -3428,7 +3510,7 @@
         }
 
         .form-textarea {
-            min-height: 120px;
+            min-height: 100px;
         }
 
         .form-submit {
@@ -3436,28 +3518,28 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            margin-top: 10px;
+            margin-top: 6px;
         }
 
         .contact-info-section {
             display: flex;
             flex-direction: column;
-            gap: 30px;
+            gap: 20px;
         }
 
         .contact-info {
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 14px;
         }
 
         .contact-item {
             display: flex;
             align-items: center;
-            gap: 20px;
-            padding: 20px;
+            gap: 14px;
+            padding: 14px;
             background: var(--primary-bg);
-            border-radius: 15px;
+            border-radius: 12px;
             border: 1px solid rgba(255, 255, 255, 0.1);
             transition: all 0.3s ease;
         }
@@ -3468,22 +3550,22 @@
         }
 
         .contact-icon {
-            width: 50px;
-            height: 50px;
+            width: 42px;
+            height: 42px;
             background: linear-gradient(45deg, var(--accent-1), var(--accent-2));
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 20px;
+            font-size: 18px;
             color: white;
-            min-width: 50px;
+            min-width: 42px;
         }
 
         .contact-details h4 {
-            font-size: 18px;
+            font-size: 16px;
             font-weight: 600;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
             color: var(--text-primary);
         }
 
@@ -3499,8 +3581,8 @@
 
         .availability {
             background: var(--primary-bg);
-            padding: 30px;
-            border-radius: 15px;
+            padding: 20px;
+            border-radius: 12px;
             border: 1px solid rgba(255, 255, 255, 0.1);
             text-align: center;
         }
@@ -3509,8 +3591,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            margin-bottom: 15px;
+            gap: 8px;
+            margin-bottom: 10px;
         }
 
         .status-dot {
@@ -3528,7 +3610,7 @@
 
         .availability p {
             color: var(--text-secondary);
-            font-size: 14px;
+            font-size: 13px;
             margin: 0;
         }
 
@@ -3540,44 +3622,44 @@
         /* Responsive Contact Section */
         @media (max-width: 1024px) {
             .contact-content {
-                gap: 40px;
+                gap: 28px;
             }
         }
 
         @media (max-width: 768px) {
             .contact {
-                padding: 60px 5%;
+                padding: 36px 5%;
             }
 
             .contact .section-header h2 {
-                font-size: 28px;
+                font-size: 24px;
             }
 
             .contact .section-header p {
-                font-size: 14px;
+                font-size: 13px;
             }
 
             .contact-content {
                 grid-template-columns: 1fr;
-                gap: 30px;
+                gap: 22px;
             }
 
             .contact-form-section {
-                padding: 25px;
+                padding: 20px;
             }
 
             .contact-form-section h3 {
-                font-size: 18px;
+                font-size: 17px;
             }
 
             .form-row {
                 grid-template-columns: 1fr;
-                gap: 15px;
+                gap: 12px;
             }
 
             .form-input {
-                padding: 13px 16px;
-                font-size: 15px;
+                padding: 11px 14px;
+                font-size: 14px;
             }
 
             .contact-item {
@@ -3607,34 +3689,34 @@
 
         @media (max-width: 480px) {
             .contact {
-                padding: 40px 4%;
+                padding: 28px 4%;
             }
 
             .contact .section-header {
-                margin-bottom: 30px;
+                margin-bottom: 20px;
             }
 
             .contact .section-header h2 {
-                font-size: 22px;
-                margin-bottom: 8px;
+                font-size: 20px;
+                margin-bottom: 4px;
             }
 
             .contact .section-header p {
-                font-size: 13px;
+                font-size: 12px;
             }
 
             .contact-form-section {
-                padding: 20px;
-                border-radius: 15px;
+                padding: 18px;
+                border-radius: 12px;
             }
 
             .contact-form-section h3 {
                 font-size: 16px;
-                margin-bottom: 15px;
+                margin-bottom: 12px;
             }
 
             .contact-form {
-                gap: 15px;
+                gap: 12px;
             }
 
             .form-row {
@@ -3734,11 +3816,11 @@
 
         @media (max-width: 380px) {
             .contact {
-                padding: 30px 3%;
+                padding: 24px 3%;
             }
 
             .contact .section-header h2 {
-                font-size: 20px;
+                font-size: 18px;
             }
 
             .contact .section-header p {
@@ -4404,6 +4486,674 @@
             border-color: #A6FF4D !important;
         }
     </style>
+
+    <!-- Grunge White Minimal — Override theme -->
+    <style>
+/* ═══════════════════════════════════════════════════════════
+   GRUNGE WHITE MINIMAL — Override CSS
+   Reemplaza el sistema de colores y tipografía (tema claro)
+═══════════════════════════════════════════════════════════ */
+:root {
+  --primary-bg:   #f8f6f1;
+  --secondary-bg: #f0ece3;
+  --surface:      #ffffff;
+  --ink:          #141210;
+  --ink-2:        #3a3530;
+  --ink-3:        #7a736a;
+  --ink-4:        #b5ada3;
+  --accent-1:     #141210;
+  --accent-2:     #141210;
+  --accent-3:     #2a5c45;
+  --accent-4:     #1a1a1a;
+  --text-primary:   #141210;
+  --text-secondary: #5a5248;
+  --text-muted:     #a09890;
+  --border:       rgba(20,18,16,0.1);
+  --border-strong:rgba(20,18,16,0.2);
+  --grain-opacity: 0.06;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  background: var(--primary-bg) !important;
+}
+body {
+  background: var(--primary-bg) !important;
+  color: var(--ink);
+  font-family: 'Syne', sans-serif;
+  overflow-x: hidden;
+  cursor: default;
+}
+/* Todo el fondo de la página en tema claro */
+section,
+.hero,
+.projects,
+.clients-section,
+.timeline-section,
+.mobile-apps-section,
+.startup-section,
+.contact,
+.technologies-metrics,
+.contact-form-section {
+  background-color: var(--primary-bg) !important;
+}
+.contact { background-color: var(--secondary-bg) !important; }
+.projects { background-color: var(--surface) !important; }
+.clients-section { background-color: var(--secondary-bg) !important; }
+.contact-form-section { background-color: var(--surface) !important; }
+.timeline-section::before,
+.timeline-section::after {
+  display: none !important;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.7;
+  mix-blend-mode: multiply;
+}
+body::after { display: none; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--secondary-bg); }
+::-webkit-scrollbar-thumb { background: var(--ink-2); border-radius: 0; }
+.nav-container { top: 14px; }
+.nav-content {
+  background: rgba(248,246,241,0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(20,18,16,0.12);
+  box-shadow: 0 2px 0 rgba(255,255,255,0.8) inset, 0 4px 20px rgba(20,18,16,0.08), 0 1px 3px rgba(20,18,16,0.1);
+  border-radius: 14px;
+  padding: 8px 14px;
+  gap: 20px;
+}
+.nav-content::before {
+  background: linear-gradient(180deg, rgba(255,255,255,0.5), transparent);
+  border-radius: 14px;
+}
+.logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  color: var(--ink);
+  letter-spacing: 1px;
+}
+.nav-links {
+  background: rgba(20,18,16,0.04);
+  border-radius: 10px;
+  padding: 4px;
+}
+.nav-links a {
+  font-family: 'Syne Mono', monospace;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ink-3);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+.nav-links a:hover {
+  color: var(--ink);
+  background: rgba(20,18,16,0.07);
+  box-shadow: none;
+}
+.nav-links a.active {
+  background: var(--ink);
+  color: var(--primary-bg);
+  border: none;
+  box-shadow: none;
+  border-radius: 8px;
+}
+.control-btn {
+  background: rgba(20,18,16,0.05);
+  border: 1px solid var(--border);
+  color: var(--ink-3);
+  font-family: 'Syne Mono', monospace;
+  font-size: 11px;
+  border-radius: 8px;
+}
+.control-btn:hover {
+  background: rgba(20,18,16,0.09);
+  border-color: var(--border-strong);
+}
+.control-btn::before { display: none; }
+.lang-selector-trigger {
+  background: rgba(20,18,16,0.05);
+  border-color: var(--border);
+  color: var(--ink-3);
+}
+.lang-selector-trigger:hover {
+  background: rgba(20,18,16,0.09);
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+.hero {
+  background: var(--primary-bg);
+  min-height: 90vh;
+}
+.hero::before {
+  background:
+    radial-gradient(ellipse 70% 50% at 80% 50%, rgba(20,18,16,0.03) 0%, transparent 70%),
+    linear-gradient(180deg, var(--primary-bg) 0%, var(--secondary-bg) 100%);
+}
+.hero::after {
+  background-image:
+    linear-gradient(rgba(20,18,16,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20,18,16,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 1;
+}
+.hero-tags span {
+  border: 1px solid rgba(20,18,16,0.2);
+  background: rgba(20,18,16,0.04);
+  color: var(--ink-2);
+  font-family: 'Syne Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  backdrop-filter: none;
+}
+.hero-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(56px, 9vw, 110px);
+  color: var(--ink);
+  line-height: 0.92;
+  letter-spacing: -3px;
+}
+.hero-title .gradient-text {
+  background: none;
+  -webkit-text-fill-color: var(--ink);
+  font-style: italic;
+}
+.hero-badge, .hero-title-badge {
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  background: transparent;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: 'Syne Mono', monospace;
+  font-size: 0.45em;
+  font-style: normal;
+}
+.hero-description {
+  color: var(--ink-2);
+  font-family: 'Syne', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.social-btn {
+  border: 1.5px solid var(--border-strong);
+  background: transparent;
+  color: var(--ink);
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+  border-radius: 8px;
+}
+.social-btn:hover {
+  background: var(--ink);
+  color: var(--primary-bg);
+  border-color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink-2);
+}
+.social-btn.linkedin, .social-btn.github, .social-btn.instagram {
+  background: transparent;
+  color: var(--ink);
+}
+.btn-primary {
+  background: var(--ink);
+  color: var(--primary-bg);
+  box-shadow: 4px 4px 0 var(--ink-2);
+  border-radius: 8px;
+  font-family: 'Syne Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 1.5px solid var(--ink);
+}
+.btn-primary:hover {
+  box-shadow: 4px 4px 0 var(--ink-2), 0 0 0 rgba(0,0,0,0);
+  background: var(--ink-2);
+}
+.btn-secondary {
+  border: 1.5px solid var(--border-strong);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 8px;
+  font-family: 'Syne Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  backdrop-filter: none;
+}
+.btn-secondary:hover {
+  border-color: var(--ink);
+  background: rgba(20,18,16,0.04);
+}
+.hero-marquee {
+  background: rgba(20,18,16,0.04);
+  border: 1px solid var(--border);
+  color: var(--ink-3);
+}
+.highlight-text::after {
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='10' viewBox='0 0 100 10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,5 Q25,1 50,5 T100,5' stroke='%23141210' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  opacity: 0.6;
+}
+.clients-section {
+  background: var(--secondary-bg);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.clients-label {
+  color: var(--ink-3);
+  font-family: 'Syne Mono', monospace;
+  letter-spacing: 3px;
+  font-size: 10px;
+}
+.client-logo {
+  background: rgba(20,18,16,0.03);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.client-logo:hover {
+  background: rgba(20,18,16,0.07);
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+.client-logo img {
+  filter: grayscale(100%) contrast(1.1);
+  opacity: 0.6;
+}
+.client-logo:hover img {
+  filter: grayscale(100%) contrast(1.3);
+  opacity: 0.9;
+}
+.projects { background: var(--surface); }
+.section-title {
+  font-family: 'Instrument Serif', serif;
+  color: var(--ink);
+  letter-spacing: -1px;
+  font-size: 40px;
+  font-style: italic;
+}
+.section-subtitle {
+  color: var(--ink-3);
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+}
+.filter-btn {
+  background: transparent;
+  border: 1.5px solid var(--border-strong);
+  color: var(--ink-3);
+  border-radius: 6px;
+  font-family: 'Syne Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 10px 18px;
+}
+.filter-btn:hover {
+  background: rgba(20,18,16,0.05);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.filter-btn.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--primary-bg);
+  box-shadow: 3px 3px 0 var(--ink-2);
+}
+.page {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(20,18,16,0.06);
+}
+.project-category {
+  color: var(--ink-3);
+  font-family: 'Syne Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+.project-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 26px;
+  color: var(--ink);
+  font-style: italic;
+}
+.project-description {
+  color: var(--ink-3);
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+}
+.tech-tag {
+  background: rgba(20,18,16,0.05);
+  border: 1px solid rgba(20,18,16,0.15);
+  color: var(--ink-2);
+  border-radius: 4px;
+  font-family: 'Syne Mono', monospace;
+  font-size: 11px;
+}
+.tech-tag:hover {
+  background: var(--ink);
+  color: var(--primary-bg);
+  transform: none;
+}
+.project-link.demo {
+  background: var(--ink);
+  color: var(--primary-bg);
+  border-radius: 6px;
+  font-family: 'Syne Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.project-link.code {
+  background: transparent;
+  border: 1.5px solid var(--border-strong);
+  color: var(--ink);
+  border-radius: 6px;
+  font-family: 'Syne Mono', monospace;
+  font-size: 12px;
+}
+.nav-btn {
+  background: transparent;
+  border: 1.5px solid var(--border-strong);
+  color: var(--ink);
+  border-radius: 6px;
+  box-shadow: 2px 2px 0 rgba(20,18,16,0.15);
+}
+.nav-btn:hover:not(:disabled) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--primary-bg);
+  transform: none;
+  box-shadow: none;
+}
+.indicator {
+  background: rgba(20,18,16,0.15);
+  border-radius: 2px;
+  width: 20px;
+  height: 4px;
+}
+.indicator.active {
+  background: var(--ink);
+  transform: none;
+  border: none;
+  box-shadow: none;
+  width: 32px;
+}
+.page-counter { font-family: 'Syne Mono', monospace; font-size: 13px; color: var(--ink-3); }
+.page-counter .current-page { color: var(--ink); }
+.page-counter .separator { color: var(--ink-4); }
+.view-all-btn {
+  background: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  font-family: 'Syne Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 var(--ink-2);
+  color: var(--primary-bg);
+  padding: 14px 28px;
+}
+.view-all-btn:hover {
+  box-shadow: 5px 5px 0 var(--ink-2);
+  transform: translate(-1px, -1px);
+  background: var(--ink);
+}
+.timeline-section {
+  background: var(--primary-bg);
+  padding: 40px 5% 48px;
+}
+.timeline-section::before, .timeline-section::after { display: none; }
+.timeline::before {
+  background: linear-gradient(180deg, transparent 0%, var(--ink) 10%, var(--ink-3) 50%, var(--ink) 90%, transparent 100%);
+  width: 1.5px;
+  box-shadow: none;
+  opacity: 0.3;
+}
+.timeline-dot {
+  background: var(--ink);
+  border: 3px solid var(--primary-bg);
+  box-shadow: 0 0 0 2px var(--ink);
+  width: 14px;
+  height: 14px;
+}
+.timeline-item:hover .timeline-dot {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 3px var(--ink);
+}
+.timeline-content {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 2px 2px 0 rgba(20,18,16,0.08);
+  border-radius: 8px;
+}
+.timeline-content::before {
+  background: var(--surface);
+  border-color: var(--border);
+}
+.timeline-content:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: 4px 4px 0 rgba(20,18,16,0.1);
+}
+.timeline-badge {
+  background: rgba(20,18,16,0.06);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-2);
+  font-family: 'Syne Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  border-radius: 4px;
+}
+.timeline-badge.current {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--primary-bg);
+  animation: none;
+  box-shadow: 2px 2px 0 var(--ink-2);
+}
+.timeline-badge.program {
+  background: rgba(42,92,69,0.08);
+  border-color: rgba(42,92,69,0.3);
+  color: var(--accent-3);
+}
+.timeline-badge.volunteer {
+  background: rgba(20,18,16,0.06);
+  border-color: var(--border-strong);
+  color: var(--ink-2);
+}
+.timeline-date {
+  background: rgba(20,18,16,0.04);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-family: 'Syne Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.timeline-title {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  color: var(--ink);
+  font-size: 22px;
+  letter-spacing: -0.5px;
+}
+.timeline-company {
+  color: var(--ink-2);
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+.timeline-description p {
+  color: var(--ink-3);
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.tech-pill {
+  background: rgba(20,18,16,0.05);
+  border: 1px solid rgba(20,18,16,0.15);
+  color: var(--ink-2);
+  border-radius: 4px;
+  font-family: 'Syne Mono', monospace;
+  font-size: 11px;
+}
+.tech-pill:hover {
+  background: var(--ink);
+  color: var(--primary-bg);
+  border-color: var(--ink);
+  transform: none;
+  box-shadow: none;
+}
+.timeline-link {
+  background: var(--ink);
+  color: var(--primary-bg);
+  border-radius: 6px;
+  font-family: 'Syne Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 8px 16px;
+}
+.timeline-link:hover {
+  background: var(--ink-2);
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: none;
+}
+.cert-link {
+  font-family: 'Syne Mono', monospace !important;
+  font-size: 11px !important;
+  border-radius: 4px !important;
+  letter-spacing: 1px !important;
+}
+.contact { background: var(--secondary-bg); padding: 48px 5%; }
+.contact .section-title { font-size: 28px; }
+.contact-form-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 3px 3px 0 rgba(20,18,16,0.06);
+  border-radius: 8px;
+}
+.contact-form-section h3 {
+  color: var(--ink) !important;
+  font-family: 'Instrument Serif', serif;
+  font-size: 22px;
+  font-style: italic;
+}
+.form-input {
+  background: rgba(20,18,16,0.03);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--ink);
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+}
+.form-input:focus {
+  border-color: var(--ink);
+  box-shadow: 2px 2px 0 rgba(20,18,16,0.1);
+  background: var(--surface);
+  outline: none;
+}
+.form-input::placeholder { color: var(--ink-4); }
+.contact-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.contact-item:hover {
+  border-color: var(--border-strong);
+  transform: translateX(4px);
+  box-shadow: 2px 2px 0 rgba(20,18,16,0.08);
+}
+.contact-icon {
+  background: var(--ink);
+  border-radius: 6px;
+  color: var(--primary-bg);
+}
+.contact-details h4 { color: var(--ink); font-family: 'Syne', sans-serif; }
+.contact-details a { color: var(--ink-3); font-family: 'Syne Mono', monospace; font-size: 13px; }
+.contact-details a:hover { color: var(--ink); }
+.availability {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.status-dot { background: var(--accent-3); }
+.status-indicator span { color: var(--accent-3); font-family: 'Syne', sans-serif; }
+.availability p { color: var(--ink-3); font-family: 'Syne', sans-serif; font-size: 13px; }
+.footer {
+  background: var(--ink);
+  border-top: none;
+}
+.footer-text {
+  color: rgba(248,246,241,0.4);
+  font-family: 'Syne Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+.footer-social a { color: rgba(248,246,241,0.4); font-size: 16px; }
+.footer-social a:hover { color: var(--primary-bg); }
+h2.section-title {
+  font-family: 'Instrument Serif', serif !important;
+  font-style: italic;
+  letter-spacing: -1px;
+  color: var(--ink);
+}
+p.section-subtitle {
+  font-family: 'Syne', sans-serif;
+  color: var(--ink-3);
+  font-size: 14px;
+}
+.grain-overlay { opacity: 0.15; mix-blend-mode: multiply; }
+.metric-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 2px 2px 0 rgba(20,18,16,0.06);
+  border-radius: 6px;
+}
+.metric-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-3px);
+  box-shadow: 4px 4px 0 rgba(20,18,16,0.1);
+}
+.metric-number {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  background: none;
+  -webkit-text-fill-color: var(--ink);
+  color: var(--ink);
+}
+.metric-label {
+  font-family: 'Syne Mono', monospace;
+  color: var(--ink-3);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+.technologies-metrics { background: var(--surface); }
+.tech-category h4 { color: var(--ink); font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; }
+.tech-title { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--ink); }
+.tech-title::after { background: var(--ink); }
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+.photo-main:hover {
+  box-shadow: 0 8px 30px rgba(20,18,16,0.15) !important;
+}
+.photo-glow {
+  background: radial-gradient(circle at center, rgba(20,18,16,0.05), transparent 70%);
+}
+.scribble-arrow path { stroke: var(--ink) !important; }
+body {
+  cursor: url("data:image/svg+xml,%3Csvg width='16' height='16' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23141210' opacity='0.7'/%3E%3C/svg%3E"), auto;
+}
+a, button, .project-card, .tech-tag {
+  cursor: url("data:image/svg+xml,%3Csvg width='18' height='18' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='9' cy='9' r='7' fill='none' stroke='%23141210' stroke-width='2'/%3E%3Ccircle cx='9' cy='9' r='2' fill='%23141210'/%3E%3C/svg%3E"), pointer !important;
+}
+    </style>
 </head>
 <body>
 
@@ -4428,12 +5178,16 @@
 
             <!-- Controls -->
             <div class="nav-controls">
-                <div class="control-btn" id="languageBtn">
-                    <i class="fas fa-globe"></i>
-                    <select id="languageSelector">
-                        <option value="es">ES</option>
-                        <option value="en">EN</option>
-                    </select>
+                <div class="lang-selector" id="langSelector">
+                    <button type="button" class="lang-selector-trigger" id="langSelectorTrigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma">
+                        <i class="fas fa-globe" aria-hidden="true"></i>
+                        <span class="lang-selector-value" id="langSelectorValue">ES</span>
+                        <i class="fas fa-chevron-down lang-selector-chevron" aria-hidden="true"></i>
+                    </button>
+                    <div class="lang-selector-dropdown" id="langSelectorDropdown" role="listbox" aria-hidden="true">
+                        <button type="button" class="lang-selector-option" data-lang="es" role="option">ES · Español</button>
+                        <button type="button" class="lang-selector-option" data-lang="en" role="option">EN · English</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -4490,7 +5244,7 @@
         /* View All Projects Button */
         .view-all-projects {
             text-align: center;
-            margin-top: 40px;
+            margin-top: 20px;
         }
 
         .view-all-btn {
@@ -4669,10 +5423,10 @@
     </section>
 
     <!-- Projects Section - Interactive Book -->
-    <section class="projects" id="projects" style="padding: 80px 5%; position: relative;">
-        <div class="section-header" style="margin-bottom: 60px; text-align: center;">
-            <h2 class="section-title" data-es="Mis Proyectos" data-en="My Projects" style="font-size: 36px; margin-bottom: 8px;">Mis Proyectos</h2>
-            <p class="section-subtitle" data-es="Explora mi trabajo y experiencia" data-en="Explore my work and experience" style="font-size: 16px; color: var(--text-secondary);">Explora mi trabajo y experiencia</p>
+    <section class="projects" id="projects" style="padding: 40px 5%; position: relative;">
+        <div class="section-header" style="margin-bottom: 28px; text-align: center;">
+            <h2 class="section-title" data-es="Mis Proyectos" data-en="My Projects" style="font-size: 28px; margin-bottom: 4px;">Mis Proyectos</h2>
+            <p class="section-subtitle" data-es="Explora mi trabajo y experiencia" data-en="Explore my work and experience" style="font-size: 14px; color: var(--text-secondary);">Explora mi trabajo y experiencia</p>
         </div>
 
         <div class="book-container">
@@ -4756,86 +5510,86 @@
     </section>
 
     <!-- Timeline Section -->
-    <section class="timeline-section" id="experience" style="padding: 60px 5%;">
+    <section class="timeline-section" id="experience" style="padding: 40px 5%;">
         <div class="timeline-container">
-            <div class="section-header" style="margin-bottom: 40px;">
-                <h2 class="section-title" data-es="Experiencia Profesional" data-en="Professional Experience" style="font-size: 32px; margin-bottom: 8px;">Experiencia Profesional</h2>
-                <p class="section-subtitle" data-es="Mi trayectoria en el desarrollo de software" data-en="My journey in software development" style="font-size: 14px;">Mi trayectoria en el desarrollo de software</p>
+            <div class="section-header" style="margin-bottom: 24px;">
+                <h2 class="section-title" data-es="Experiencia Profesional" data-en="Professional Experience" style="font-size: 26px; margin-bottom: 4px;">Experiencia Profesional</h2>
+                <p class="section-subtitle" data-es="Mi trayectoria en el desarrollo de software" data-en="My journey in software development" style="font-size: 13px;">Mi trayectoria en el desarrollo de software</p>
             </div>
             <div class="timeline">
-                <div class="timeline-item" data-aos="fade-up" data-aos-delay="100" style="margin-bottom: 30px;">
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="100" style="margin-bottom: 18px;">
                     <div class="timeline-marker">
                         <div class="timeline-dot" style="width: 12px; height: 12px;"></div>
                         <div class="timeline-line"></div>
                     </div>
-                    <div class="timeline-content" style="padding: 20px; gap: 10px;">
-                        <div class="timeline-badge current" data-es="Actual" data-en="Current" style="padding: 4px 12px; font-size: 11px;">Actual</div>
-                        <div class="timeline-date" data-es="OCT 2024 - Presente" data-en="OCT 2024 - Present" style="font-size: 13px; margin-bottom: 8px;">OCT 2024 - Presente</div>
-                        <h3 class="timeline-title" style="font-size: 20px; margin-bottom: 4px;">Full stack developer</h3>
-                        <h4 class="timeline-company" style="font-size: 15px; margin-bottom: 10px;">Digita Paraguay</h4>
-                        <div class="timeline-description" style="gap: 8px; margin-bottom: 12px;">
-                            <p data-es="Diseñé y desarrollé sitios web personalizados, mejorando la usabilidad y la identidad de marca para los clientes" data-en="Designed and developed customized websites, improving usability and brand identity for clients" style="font-size: 13px; line-height: 1.5;">Diseñé y desarrollé sitios web personalizados, mejorando la usabilidad y la identidad de marca para los clientes</p>
-                            <p data-es="Gestioné el ciclo completo de desarrollo: recopilación de requisitos, diseño UX/UI, implementación frontend y backend" data-en="Managed the full development cycle: requirements gathering, UX/UI design, frontend & backend implementation" style="font-size: 13px; line-height: 1.5;">Gestioné el ciclo completo de desarrollo: recopilación de requisitos, diseño UX/UI, implementación frontend y backend</p>
+                    <div class="timeline-content" style="padding: 14px; gap: 6px;">
+                        <div class="timeline-badge current" data-es="Actual" data-en="Current" style="padding: 3px 10px; font-size: 10px;">Actual</div>
+                        <div class="timeline-date" data-es="Marzo 2026 - Presente" data-en="March 2026 - Present" style="font-size: 12px; margin-bottom: 4px;">Marzo 2026 - Presente</div>
+                        <h3 class="timeline-title" style="font-size: 18px; margin-bottom: 2px;">Product Lead</h3>
+                        <h4 class="timeline-company" style="font-size: 14px; margin-bottom: 6px;">Digita</h4>
+                        <div class="timeline-description" style="gap: 6px; margin-bottom: 8px;">
+                            <p data-es="Diseño de flujos de usuario y experiencias digitales para plataformas SaaS." data-en="Design of user flows and digital experiences for SaaS platforms." style="font-size: 12px; line-height: 1.45;">Diseño de flujos de usuario y experiencias digitales para plataformas SaaS.</p>
+                            <p data-es="Definición de estructuras de producto y mejora de interfaces web." data-en="Definition of product structures and improvement of web interfaces." style="font-size: 12px; line-height: 1.45;">Definición de estructuras de producto y mejora de interfaces web.</p>
+                            <p data-es="Coordinación con desarrollo para mejorar la usabilidad y consistencia del sistema." data-en="Coordination with development to improve system usability and consistency." style="font-size: 12px; line-height: 1.45;">Coordinación con desarrollo para mejorar la usabilidad y consistencia del sistema.</p>
                         </div>
-                        <div class="timeline-technologies" style="gap: 6px; margin-bottom: 10px;">
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">Python</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">Django</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">JavaScript</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">React</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">PostgreSQL</span>
+                        <div class="timeline-technologies" style="gap: 5px; margin-bottom: 6px;">
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">Product</span>
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">UX</span>
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">SaaS</span>
                         </div>
-                        <a href="https://www.digita.com.py/" class="timeline-link" target="_blank" rel="noopener noreferrer" style="padding: 8px 16px; font-size: 12px;">
+                        <a href="https://www.digita.com.py/" class="timeline-link" target="_blank" rel="noopener noreferrer" style="padding: 6px 12px; font-size: 11px;">
                             <i class="fas fa-external-link-alt"></i>
                             <span data-es="Visitar Sitio Web" data-en="Visit Website">Visitar Sitio Web</span>
                         </a>
                     </div>
                 </div>
 
-                <div class="timeline-item" data-aos="fade-up" data-aos-delay="200" style="margin-bottom: 30px;">
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="200" style="margin-bottom: 18px;">
                     <div class="timeline-marker">
                         <div class="timeline-dot" style="width: 12px; height: 12px;"></div>
                         <div class="timeline-line"></div>
                     </div>
-                    <div class="timeline-content" style="padding: 20px; gap: 10px;">
-                        <div class="timeline-date" data-es="ENE - MAY 2025" data-en="JAN - MAY 2025" style="font-size: 13px; margin-bottom: 8px;">ENE - MAY 2025</div>
-                        <h3 class="timeline-title" style="font-size: 20px; margin-bottom: 4px;">Frontend Developer</h3>
-                        <h4 class="timeline-company" style="font-size: 15px; margin-bottom: 10px;">CABAL PARAGUAY LTDA</h4>
-                        <div class="timeline-description" style="gap: 8px; margin-bottom: 12px;">
-                            <p data-es="Desarrollé y mantuve aplicaciones web responsivas utilizando React, JavaScript y TypeScript (TSX)" data-en="Developed and maintained responsive web applications using React, JavaScript and TypeScript (TSX)" style="font-size: 13px; line-height: 1.5;">Desarrollé y mantuve aplicaciones web responsivas utilizando React, JavaScript y TypeScript (TSX)</p>
+                    <div class="timeline-content" style="padding: 14px; gap: 6px;">
+                        <div class="timeline-date" data-es="Oct 2024 - Feb 2025" data-en="Oct 2024 - Feb 2025" style="font-size: 12px; margin-bottom: 4px;">Oct 2024 - Feb 2025</div>
+                        <h3 class="timeline-title" style="font-size: 18px; margin-bottom: 2px;">Desarrollador Full-Stack</h3>
+                        <h4 class="timeline-company" style="font-size: 14px; margin-bottom: 6px;">Digita</h4>
+                        <div class="timeline-description" style="gap: 6px; margin-bottom: 8px;">
+                            <p data-es="Desarrollo y mantenimiento de funcionalidades frontend y backend para aplicaciones web." data-en="Development and maintenance of frontend and backend features for web applications." style="font-size: 12px; line-height: 1.45;">Desarrollo y mantenimiento de funcionalidades frontend y backend para aplicaciones web.</p>
+                            <p data-es="Implementación de interfaces de usuario utilizando React, priorizando claridad de interacción y usabilidad." data-en="Implementation of user interfaces using React, prioritizing interaction clarity and usability." style="font-size: 12px; line-height: 1.45;">Implementación de interfaces de usuario utilizando React, priorizando claridad de interacción y usabilidad.</p>
+                            <p data-es="Optimización de flujos de usuario y rendimiento de la plataforma." data-en="Optimization of user flows and platform performance." style="font-size: 12px; line-height: 1.45;">Optimización de flujos de usuario y rendimiento de la plataforma.</p>
                         </div>
-                        <div class="timeline-technologies" style="gap: 6px; margin-bottom: 10px;">
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">React</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">TypeScript</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">JavaScript</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">HTML5</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">CSS3</span>
+                        <div class="timeline-technologies" style="gap: 5px; margin-bottom: 6px;">
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">React</span>
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">JavaScript</span>
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">Full-Stack</span>
                         </div>
-                        <a href="https://www.cabal.coop.py/" class="timeline-link" target="_blank" rel="noopener noreferrer" style="padding: 8px 16px; font-size: 12px;">
+                        <a href="https://www.digita.com.py/" class="timeline-link" target="_blank" rel="noopener noreferrer" style="padding: 6px 12px; font-size: 11px;">
                             <i class="fas fa-external-link-alt"></i>
                             <span data-es="Visitar Sitio Web" data-en="Visit Website">Visitar Sitio Web</span>
                         </a>
                     </div>
                 </div>
 
-                <div class="timeline-item" data-aos="fade-up" data-aos-delay="250" style="margin-bottom: 30px;">
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="250" style="margin-bottom: 18px;">
                     <div class="timeline-marker">
                         <div class="timeline-dot" style="width: 12px; height: 12px;"></div>
                         <div class="timeline-line"></div>
                     </div>
-                    <div class="timeline-content" style="padding: 20px; gap: 10px;">
-                        <div class="timeline-date" style="font-size: 13px; margin-bottom: 8px;">2025</div>
-                        <h3 class="timeline-title" data-es="Diseñador de Producto" data-en="Product Designer" style="font-size: 20px; margin-bottom: 4px;">Diseñador de Producto</h3>
-                        <h4 class="timeline-company" style="font-size: 15px; margin-bottom: 10px;">Tasty Paraguay</h4>
-                        <div class="timeline-description" style="gap: 8px; margin-bottom: 12px;">
-                            <p data-es="Trabajé en Tasty Paraguay como Diseñador de Producto y Desarrollador, contribuyendo al diseño y desarrollo de su propia aplicación móvil" data-en="Worked at Tasty Paraguay as a Product Designer and Developer, contributing to the design and development of their own mobile app" style="font-size: 13px; line-height: 1.5;">Trabajé en Tasty Paraguay como Diseñador de Producto y Desarrollador, contribuyendo al diseño y desarrollo de su propia aplicación móvil</p>
+                    <div class="timeline-content" style="padding: 14px; gap: 6px;">
+                        <div class="timeline-date" data-es="Ene - May 2025" data-en="Jan - May 2025" style="font-size: 12px; margin-bottom: 4px;">Ene - May 2025</div>
+                        <h3 class="timeline-title" style="font-size: 18px; margin-bottom: 2px;">Frontend Developer</h3>
+                        <h4 class="timeline-company" style="font-size: 14px; margin-bottom: 6px;">CABAL PARAGUAY LTDA</h4>
+                        <div class="timeline-description" style="gap: 6px; margin-bottom: 8px;">
+                            <p data-es="Mantenimiento y monitoreo de sistemas internos utilizados en procesos operativos y financieros." data-en="Maintenance and monitoring of internal systems used in operational and financial processes." style="font-size: 12px; line-height: 1.45;">Mantenimiento y monitoreo de sistemas internos utilizados en procesos operativos y financieros.</p>
+                            <p data-es="Procesamiento y validación de datos dentro de aplicaciones web y herramientas internas." data-en="Processing and validation of data within web applications and internal tools." style="font-size: 12px; line-height: 1.45;">Procesamiento y validación de datos dentro de aplicaciones web y herramientas internas.</p>
+                            <p data-es="Identificación y resolución de inconsistencias en registros y reportes del sistema." data-en="Identification and resolution of inconsistencies in system records and reports." style="font-size: 12px; line-height: 1.45;">Identificación y resolución de inconsistencias en registros y reportes del sistema.</p>
                         </div>
-                        <div class="timeline-technologies" style="gap: 6px; margin-bottom: 10px;">
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">React Native</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">UX/UI Design</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">Figma</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">JavaScript</span>
+                        <div class="timeline-technologies" style="gap: 5px; margin-bottom: 6px;">
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">React</span>
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">TypeScript</span>
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">JavaScript</span>
                         </div>
-                        <a href="https://tasty.com.py/" class="timeline-link" target="_blank" rel="noopener noreferrer" style="padding: 8px 16px; font-size: 12px;">
+                        <a href="https://www.cabal.coop.py/" class="timeline-link" target="_blank" rel="noopener noreferrer" style="padding: 6px 12px; font-size: 11px;">
                             <i class="fas fa-external-link-alt"></i>
                             <span data-es="Visitar Sitio Web" data-en="Visit Website">Visitar Sitio Web</span>
                         </a>
@@ -4846,23 +5600,18 @@
                     <div class="timeline-marker">
                         <div class="timeline-dot" style="width: 12px; height: 12px;"></div>
                     </div>
-                    <div class="timeline-content" style="padding: 20px; gap: 10px;">
-                        <div class="timeline-date" style="font-size: 13px; margin-bottom: 8px;">2021 - 2022</div>
-                        <h3 class="timeline-title" style="font-size: 20px; margin-bottom: 4px;">Social Media Manager</h3>
-                        <h4 class="timeline-company" style="font-size: 15px; margin-bottom: 10px;">Dex Nails</h4>
-                        <div class="timeline-description" style="gap: 8px; margin-bottom: 12px;">
-                            <p data-es="Gestioné las redes sociales de Dex Nails, creando contenido y estrategias para aumentar el engagement y la presencia de marca" data-en="Managed Dex Nails social media accounts, creating content and strategies to increase engagement and brand presence" style="font-size: 13px; line-height: 1.5;">Gestioné las redes sociales de Dex Nails, creando contenido y estrategias para aumentar el engagement y la presencia de marca</p>
+                    <div class="timeline-content" style="padding: 14px; gap: 6px;">
+                        <div class="timeline-badge program" style="padding: 3px 10px; font-size: 10px;">Work & Travel</div>
+                        <div class="timeline-date" style="font-size: 12px; margin-bottom: 4px;">2023 - 2024</div>
+                        <h3 class="timeline-title" style="font-size: 18px; margin-bottom: 2px;">Intern</h3>
+                        <h4 class="timeline-company" style="font-size: 14px; margin-bottom: 6px;">Hyatt Regency Lake Tahoe - Reno, NV</h4>
+                        <div class="timeline-description" style="gap: 6px; margin-bottom: 8px;">
+                            <p data-es="Trabajé en las áreas de Food & Beverage e IT durante el programa Work and Travel, rotando y realizando tareas básicas de soporte." data-en="I worked in the Food & Beverage and IT areas during the Work and Travel program, rotating and performing basic support tasks." style="font-size: 12px; line-height: 1.45;">Trabajé en las áreas de Food & Beverage e IT durante el programa Work and Travel, rotando y realizando tareas básicas de soporte.</p>
                         </div>
-                        <div class="timeline-technologies" style="gap: 6px; margin-bottom: 10px;">
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">Instagram</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">Social Media</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">Content Creation</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">Digital Marketing</span>
+                        <div class="timeline-technologies" style="gap: 6px;">
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">IT Support</span>
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">Food & Beverage</span>
                         </div>
-                        <a href="https://www.instagram.com/dexnailspy/" class="timeline-link" target="_blank" rel="noopener noreferrer" style="padding: 8px 16px; font-size: 12px;">
-                            <i class="fas fa-external-link-alt"></i>
-                            <span data-es="Visitar Instagram" data-en="Visit Instagram">Visitar Instagram</span>
-                        </a>
                     </div>
                 </div>
             </div>
@@ -4870,11 +5619,11 @@
     </section>
 
     <!-- Volunteer Section -->
-    <section class="timeline-section" id="volunteer" style="padding: 60px 5%;">
+    <section class="timeline-section" id="volunteer" style="padding: 40px 5%;">
         <div class="timeline-container">
-            <div class="section-header" style="margin-bottom: 40px;">
-                <h2 class="section-title" data-es="Trabajo Voluntario" data-en="Volunteer Work" style="font-size: 32px; margin-bottom: 8px;">Trabajo Voluntario</h2>
-                <p class="section-subtitle" data-es="Mi contribución a la comunidad y causas sociales" data-en="My contribution to the community and social causes" style="font-size: 14px;">Mi contribución a la comunidad y causas sociales</p>
+            <div class="section-header" style="margin-bottom: 24px;">
+                <h2 class="section-title" data-es="Trabajo Voluntario" data-en="Volunteer Work" style="font-size: 26px; margin-bottom: 4px;">Trabajo Voluntario</h2>
+                <p class="section-subtitle" data-es="Mi contribución a la comunidad y causas sociales" data-en="My contribution to the community and social causes" style="font-size: 13px;">Mi contribución a la comunidad y causas sociales</p>
             </div>
             <div class="timeline">
 
@@ -4884,26 +5633,26 @@
 
                 
                 <!-- Nuevo voluntariado: Comilona Teleton - Junio 2024 -->
-                <div class="timeline-item" data-aos="fade-up" data-aos-delay="100" style="margin-bottom: 30px;">
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="100" style="margin-bottom: 18px;">
                     <div class="timeline-marker">
                         <div class="timeline-dot" style="width: 12px; height: 12px;"></div>
                         <div class="timeline-line"></div>
                     </div>
-                    <div class="timeline-content" style="padding: 20px; gap: 10px;">
-                        <div class="timeline-badge volunteer" data-es="Voluntariado" data-en="Volunteer" style="padding: 4px 12px; font-size: 11px;">Voluntariado</div>
-                        <div class="timeline-date" data-es="Junio 2024" data-en="Jun 2024" style="font-size: 13px; margin-bottom: 8px;">Junio 2024</div>
-                        <h3 class="timeline-title" style="font-size: 20px; margin-bottom: 4px;">Comilona Teleton</h3>
-                        <h4 class="timeline-company" style="font-size: 15px; margin-bottom: 10px;">La Comilona - Teleton</h4>
+                    <div class="timeline-content" style="padding: 14px; gap: 6px;">
+                        <div class="timeline-badge volunteer" data-es="Voluntariado" data-en="Volunteer" style="padding: 3px 10px; font-size: 10px;">Voluntariado</div>
+                        <div class="timeline-date" data-es="Junio 2024" data-en="Jun 2024" style="font-size: 12px; margin-bottom: 4px;">Junio 2024</div>
+                        <h3 class="timeline-title" style="font-size: 18px; margin-bottom: 2px;">Comilona Teleton</h3>
+                        <h4 class="timeline-company" style="font-size: 14px; margin-bottom: 6px;">La Comilona - Teleton</h4>
                         <div class="timeline-description" style="gap: 8px; margin-bottom: 12px; display:flex; flex-direction:column;">
                             <img src="static/images/heropic2.png" alt="Comilona Teleton Junio 2024" style="width:100%; max-width:480px; border-radius:8px; margin-bottom:10px;"/>
-                            <p data-es="Participé en la Comilona Teleton, un evento de recaudación de fondos para la rehabilitación de niños y adolescentes en Paraguay" data-en="Participated in the Comilona Teleton, a fundraising event for the rehabilitation of children and adolescents in Paraguay" style="font-size: 13px; line-height: 1.5;">Participé en la Comilona Teleton, un evento de recaudación de fondos para la rehabilitación de niños y adolescentes en Paraguay</p>
+                            <p data-es="Participé en la Comilona Teleton, un evento de recaudación de fondos para la rehabilitación de niños y adolescentes en Paraguay" data-en="Participated in the Comilona Teleton, a fundraising event for the rehabilitation of children and adolescents in Paraguay" style="font-size: 12px; line-height: 1.45;">Participé en la Comilona Teleton, un evento de recaudación de fondos para la rehabilitación de niños y adolescentes en Paraguay</p>
                         </div>
-                        <div class="timeline-technologies" style="gap: 6px; margin-bottom: 10px;">
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">Eventos</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">Recaudación</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">Comunicación</span>
+                        <div class="timeline-technologies" style="gap: 5px; margin-bottom: 6px;">
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">Eventos</span>
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">Recaudación</span>
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">Comunicación</span>
                         </div>
-                        <a href="https://www.instagram.com/lacomilonapy/" class="timeline-link" target="_blank" rel="noopener noreferrer" style="padding: 8px 16px; font-size: 12px;">
+                        <a href="https://www.instagram.com/lacomilonapy/" class="timeline-link" target="_blank" rel="noopener noreferrer" style="padding: 6px 12px; font-size: 11px;">
                             <i class="fas fa-external-link-alt"></i>
                             <span data-es="Ver en Instagram" data-en="View on Instagram">Ver en Instagram</span>
                         </a>
@@ -4916,21 +5665,21 @@
                         <div class="timeline-dot" style="width: 12px; height: 12px;"></div>
                         <div class="timeline-line"></div>
                     </div>
-                    <div class="timeline-content" style="padding: 20px; gap: 10px;">
-                        <div class="timeline-badge volunteer" data-es="Voluntariado" data-en="Volunteer" style="padding: 4px 12px; font-size: 11px;">Voluntariado</div>
-                        <div class="timeline-date" data-es="2023" data-en="2023" style="font-size: 13px; margin-bottom: 8px;">2023</div>
-                        <h3 class="timeline-title" style="font-size: 20px; margin-bottom: 4px;">Feria de Movilidad - FACULTAD POLITÉCNICA</h3>
-                        <h4 class="timeline-company" style="font-size: 15px; margin-bottom: 10px;">MOBE - Politécnica</h4>
+                    <div class="timeline-content" style="padding: 14px; gap: 6px;">
+                        <div class="timeline-badge volunteer" data-es="Voluntariado" data-en="Volunteer" style="padding: 3px 10px; font-size: 10px;">Voluntariado</div>
+                        <div class="timeline-date" data-es="2023" data-en="2023" style="font-size: 12px; margin-bottom: 4px;">2023</div>
+                        <h3 class="timeline-title" style="font-size: 18px; margin-bottom: 2px;">Feria de Movilidad - FACULTAD POLITÉCNICA</h3>
+                        <h4 class="timeline-company" style="font-size: 14px; margin-bottom: 6px;">MOBE - Politécnica</h4>
                         <div class="timeline-description" style="gap: 8px; margin-bottom: 12px; display:flex; flex-direction:column;">
                             <img src="static/images/heropic3.jpg" alt="Feria de Movilidad MOBE Politécnica" style="width:100%; max-width:480px; border-radius:8px; margin-bottom:10px;"/>
-                            <p data-es="Colaboré en la organización de la feria de movilidad en la Facultad Politécnica, promoviendo opciones de transporte sustentable y la educación vial entre estudiantes" data-en="Collaborated in organizing the mobility fair at the Polytechnic Faculty, promoting sustainable transport options and road safety education among students" style="font-size: 13px; line-height: 1.5;">Colaboré en la organización de la feria de movilidad en la Facultad Politécnica, promoviendo opciones de transporte sustentable y la educación vial entre estudiantes.</p>
+                            <p data-es="Colaboré en la organización de la feria de movilidad en la Facultad Politécnica, promoviendo opciones de transporte sustentable y la educación vial entre estudiantes" data-en="Collaborated in organizing the mobility fair at the Polytechnic Faculty, promoting sustainable transport options and road safety education among students" style="font-size: 12px; line-height: 1.45;">Colaboré en la organización de la feria de movilidad en la Facultad Politécnica, promoviendo opciones de transporte sustentable y la educación vial entre estudiantes.</p>
                         </div>
-                        <div class="timeline-technologies" style="gap: 6px; margin-bottom: 10px;">
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">Movilidad</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">Sostenibilidad</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">Educación</span>
+                        <div class="timeline-technologies" style="gap: 5px; margin-bottom: 6px;">
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">Movilidad</span>
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">Sostenibilidad</span>
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">Educación</span>
                         </div>
-                        <a href="https://www.instagram.com/mobepoli/" class="timeline-link" target="_blank" rel="noopener noreferrer" style="padding: 8px 16px; font-size: 12px;">
+                        <a href="https://www.instagram.com/mobepoli/" class="timeline-link" target="_blank" rel="noopener noreferrer" style="padding: 6px 12px; font-size: 11px;">
                             <i class="fas fa-external-link-alt"></i>
                             <span data-es="Ver en Instagram" data-en="View on Instagram">Ver en Instagram</span>
                         </a>
@@ -4941,37 +5690,37 @@
     </section>
 
     <!-- Certifications Section -->
-    <section class="timeline-section" id="certifications" style="padding: 60px 5%;">
+    <section class="timeline-section" id="certifications" style="padding: 40px 5%;">
         <div class="timeline-container">
-            <div class="section-header" style="margin-bottom: 40px;">
-                <h2 class="section-title" data-es="Certificaciones" data-en="Certifications" style="font-size: 32px; margin-bottom: 8px;">CERTIFICACIONES</h2>
-                <p class="section-subtitle" data-es="Mis certificaciones y cursos completados" data-en="My certifications and completed courses" style="font-size: 14px;">Mis certificaciones y cursos completados</p>
+            <div class="section-header" style="margin-bottom: 24px;">
+                <h2 class="section-title" data-es="Certificaciones" data-en="Certifications" style="font-size: 26px; margin-bottom: 4px;">CERTIFICACIONES</h2>
+                <p class="section-subtitle" data-es="Mis certificaciones y cursos completados" data-en="My certifications and completed courses" style="font-size: 13px;">Mis certificaciones y cursos completados</p>
             </div>
             <div class="timeline">
-                <div class="timeline-item" data-aos="fade-up" data-aos-delay="100" style="margin-bottom: 30px;">
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="100" style="margin-bottom: 18px;">
                     <div class="timeline-marker">
                         <div class="timeline-dot" style="width: 12px; height: 12px;"></div>
                         <div class="timeline-line"></div>
                     </div>
-                    <div class="timeline-content" style="padding: 20px; gap: 10px;">
+                    <div class="timeline-content" style="padding: 14px; gap: 6px;">
                         <div class="timeline-badge" style="background: linear-gradient(45deg, var(--accent-1), var(--accent-2)); padding: 4px 12px; font-size: 11px;">Certificación</div>
-                        <div class="timeline-date" style="font-size: 13px; margin-bottom: 8px;">2024</div>
-                        <h3 class="timeline-title" style="font-size: 20px; margin-bottom: 4px;">Google UX Design</h3>
-                        <h4 class="timeline-company" style="font-size: 15px; margin-bottom: 10px;">Google Career Certificates</h4>
-                        <div class="timeline-description" style="gap: 8px; margin-bottom: 12px;">
-                            <p data-es="Certificación profesional en diseño de experiencia de usuario de Google, cubriendo principios de UX, investigación de usuarios, wireframing, prototipado y diseño de interfaces." data-en="Professional certification in user experience design from Google, covering UX principles, user research, wireframing, prototyping, and interface design." style="font-size: 13px; line-height: 1.5;">Certificación profesional en diseño de experiencia de usuario de Google, cubriendo principios de UX, investigación de usuarios, wireframing, prototipado y diseño de interfaces.</p>
+                        <div class="timeline-date" style="font-size: 12px; margin-bottom: 4px;">2024</div>
+                        <h3 class="timeline-title" style="font-size: 18px; margin-bottom: 2px;">Google UX Design</h3>
+                        <h4 class="timeline-company" style="font-size: 14px; margin-bottom: 6px;">Google Career Certificates</h4>
+                        <div class="timeline-description" style="gap: 6px; margin-bottom: 8px;">
+                            <p data-es="Certificación profesional en diseño de experiencia de usuario de Google, cubriendo principios de UX, investigación de usuarios, wireframing, prototipado y diseño de interfaces." data-en="Professional certification in user experience design from Google, covering UX principles, user research, wireframing, prototyping, and interface design." style="font-size: 12px; line-height: 1.45;">Certificación profesional en diseño de experiencia de usuario de Google, cubriendo principios de UX, investigación de usuarios, wireframing, prototipado y diseño de interfaces.</p>
                         </div>
-                        <div class="timeline-links" style="margin-bottom: 10px;">
+                        <div class="timeline-links" style="margin-bottom: 6px;">
                             <a href="https://www.coursera.org/account/accomplishments/specialization/CXNR5SHXIY51" target="_blank" class="cert-link" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: rgba(255, 107, 53, 0.1); border: 1px solid rgba(255, 107, 53, 0.3); border-radius: 20px; color: var(--accent-1); text-decoration: none; font-size: 12px; font-weight: 500; transition: all 0.3s ease;">
                                 <i class="fas fa-external-link-alt" style="font-size: 10px;"></i>
                                 Mostrar credencial
                             </a>
                         </div>
-                        <div class="timeline-technologies" style="gap: 6px; margin-bottom: 10px;">
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">UX Design</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">User Research</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">Prototyping</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">Figma</span>
+                        <div class="timeline-technologies" style="gap: 5px; margin-bottom: 6px;">
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">UX Design</span>
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">User Research</span>
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">Prototyping</span>
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">Figma</span>
                         </div>
                     </div>
                 </div>
@@ -4980,26 +5729,26 @@
                     <div class="timeline-marker">
                         <div class="timeline-dot" style="width: 12px; height: 12px;"></div>
                     </div>
-                    <div class="timeline-content" style="padding: 20px; gap: 10px;">
+                    <div class="timeline-content" style="padding: 14px; gap: 6px;">
                         <div class="timeline-badge" style="background: linear-gradient(45deg, var(--accent-3), var(--accent-4)); padding: 4px 12px; font-size: 11px;">Certificación</div>
-                        <div class="timeline-date" style="font-size: 13px; margin-bottom: 8px;">2025</div>
-                        <h3 class="timeline-title" style="font-size: 20px; margin-bottom: 4px;">The Complete 2025 Web Development Bootcamp</h3>
-                        <h4 class="timeline-company" style="font-size: 15px; margin-bottom: 10px;">Udemy - Dr. Angela Yu</h4>
-                        <div class="timeline-description" style="gap: 8px; margin-bottom: 12px;">
-                            <p data-es="Bootcamp completo de desarrollo web que cubre HTML, CSS, JavaScript, Node.js, React, MongoDB y más. Incluye proyectos prácticos y deployment." data-en="Complete web development bootcamp covering HTML, CSS, JavaScript, Node.js, React, MongoDB and more. Includes practical projects and deployment." style="font-size: 13px; line-height: 1.5;">Bootcamp completo de desarrollo web que cubre HTML, CSS, JavaScript, Node.js, React, MongoDB y más. Incluye proyectos prácticos y deployment.</p>
+                        <div class="timeline-date" style="font-size: 12px; margin-bottom: 4px;">2025</div>
+                        <h3 class="timeline-title" style="font-size: 18px; margin-bottom: 2px;">The Complete 2025 Web Development Bootcamp</h3>
+                        <h4 class="timeline-company" style="font-size: 14px; margin-bottom: 6px;">Udemy - Dr. Angela Yu</h4>
+                        <div class="timeline-description" style="gap: 6px; margin-bottom: 8px;">
+                            <p data-es="Bootcamp completo de desarrollo web que cubre HTML, CSS, JavaScript, Node.js, React, MongoDB y más. Incluye proyectos prácticos y deployment." data-en="Complete web development bootcamp covering HTML, CSS, JavaScript, Node.js, React, MongoDB and more. Includes practical projects and deployment." style="font-size: 12px; line-height: 1.45;">Bootcamp completo de desarrollo web que cubre HTML, CSS, JavaScript, Node.js, React, MongoDB y más. Incluye proyectos prácticos y deployment.</p>
                         </div>
-                        <div class="timeline-links" style="margin-bottom: 10px;">
+                        <div class="timeline-links" style="margin-bottom: 6px;">
                             <a href="https://www.udemy.com/certificate/UC-e5d5a854-d3f0-4dba-8544-fb19a3845a02/" target="_blank" class="cert-link" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: rgba(0, 212, 170, 0.1); border: 1px solid rgba(0, 212, 170, 0.3); border-radius: 20px; color: var(--accent-3); text-decoration: none; font-size: 12px; font-weight: 500; transition: all 0.3s ease;">
                                 <i class="fas fa-external-link-alt" style="font-size: 10px;"></i>
                                 Mostrar credencial
                             </a>
                         </div>
-                        <div class="timeline-technologies" style="gap: 6px; margin-bottom: 10px;">
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">HTML</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">CSS</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">JavaScript</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">React</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">Node.js</span>
+                        <div class="timeline-technologies" style="gap: 5px; margin-bottom: 6px;">
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">HTML</span>
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">CSS</span>
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">JavaScript</span>
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">React</span>
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">Node.js</span>
                         </div>
                     </div>
                 </div>
@@ -5008,24 +5757,24 @@
                     <div class="timeline-marker">
                         <div class="timeline-dot" style="width: 12px; height: 12px;"></div>
                     </div>
-                    <div class="timeline-content" style="padding: 20px; gap: 10px;">
+                    <div class="timeline-content" style="padding: 14px; gap: 6px;">
                         <div class="timeline-badge" style="background: linear-gradient(45deg, var(--accent-2), var(--accent-3)); padding: 4px 12px; font-size: 11px;">Certificación</div>
-                        <div class="timeline-date" style="font-size: 13px; margin-bottom: 8px;">2024</div>
-                        <h3 class="timeline-title" style="font-size: 20px; margin-bottom: 4px;">EF SET English Certificate</h3>
-                        <h4 class="timeline-company" style="font-size: 15px; margin-bottom: 10px;">EF Education First</h4>
-                        <div class="timeline-description" style="gap: 8px; margin-bottom: 12px;">
-                            <p data-es="Certificado de inglés EF SET con puntuación de 68/100, nivel C1 Advanced. Demuestra competencia avanzada en comprensión y expresión oral y escrita." data-en="EF SET English Certificate with a score of 68/100, C1 Advanced level. Demonstrates advanced proficiency in listening and reading comprehension, as well as oral and written expression." style="font-size: 13px; line-height: 1.5;">Certificado de inglés EF SET con puntuación de 68/100, nivel C1 Advanced. Demuestra competencia avanzada en comprensión y expresión oral y escrita.</p>
+                        <div class="timeline-date" style="font-size: 12px; margin-bottom: 4px;">2024</div>
+                        <h3 class="timeline-title" style="font-size: 18px; margin-bottom: 2px;">EF SET English Certificate</h3>
+                        <h4 class="timeline-company" style="font-size: 14px; margin-bottom: 6px;">EF Education First</h4>
+                        <div class="timeline-description" style="gap: 6px; margin-bottom: 8px;">
+                            <p data-es="Certificado de inglés EF SET con puntuación de 68/100, nivel C1 Advanced. Demuestra competencia avanzada en comprensión y expresión oral y escrita." data-en="EF SET English Certificate with a score of 68/100, C1 Advanced level. Demonstrates advanced proficiency in listening and reading comprehension, as well as oral and written expression." style="font-size: 12px; line-height: 1.45;">Certificado de inglés EF SET con puntuación de 68/100, nivel C1 Advanced. Demuestra competencia avanzada en comprensión y expresión oral y escrita.</p>
                         </div>
-                        <div class="timeline-links" style="margin-bottom: 10px;">
+                        <div class="timeline-links" style="margin-bottom: 6px;">
                             <a href="https://cert.efset.org/en/DeYhMf" target="_blank" class="cert-link" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: rgba(185, 66, 245, 0.1); border: 1px solid rgba(185, 66, 245, 0.3); border-radius: 20px; color: var(--accent-4); text-decoration: none; font-size: 12px; font-weight: 500; transition: all 0.3s ease;">
                                 <i class="fas fa-external-link-alt" style="font-size: 10px;"></i>
                                 Mostrar credencial
                             </a>
                         </div>
-                        <div class="timeline-technologies" style="gap: 6px; margin-bottom: 10px;">
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">English</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">C1 Advanced</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">EF SET</span>
+                        <div class="timeline-technologies" style="gap: 5px; margin-bottom: 6px;">
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">English</span>
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">C1 Advanced</span>
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">EF SET</span>
                         </div>
                     </div>
                 </div>
@@ -5034,24 +5783,24 @@
                     <div class="timeline-marker">
                         <div class="timeline-dot" style="width: 12px; height: 12px;"></div>
                     </div>
-                    <div class="timeline-content" style="padding: 20px; gap: 10px;">
+                    <div class="timeline-content" style="padding: 14px; gap: 6px;">
                         <div class="timeline-badge" style="background: linear-gradient(45deg, var(--accent-1), var(--accent-3)); padding: 4px 12px; font-size: 11px;">Certificación</div>
-                        <div class="timeline-date" style="font-size: 13px; margin-bottom: 8px;">2025</div>
-                        <h3 class="timeline-title" style="font-size: 20px; margin-bottom: 4px;">Programming Foundations with JavaScript, HTML and CSS</h3>
-                        <h4 class="timeline-company" style="font-size: 15px; margin-bottom: 10px;">Duke University</h4>
-                        <div class="timeline-description" style="gap: 8px; margin-bottom: 12px;">
-                            <p data-es="Curso de fundamentos de programación web de Duke University en Coursera. Cubre los conceptos básicos de JavaScript, HTML y CSS para el desarrollo de aplicaciones web interactivas." data-en="Programming foundations course from Duke University on Coursera. Covers the basics of JavaScript, HTML and CSS for developing interactive web applications." style="font-size: 13px; line-height: 1.5;">Curso de fundamentos de programación web de Duke University en Coursera. Cubre los conceptos básicos de JavaScript, HTML y CSS para el desarrollo de aplicaciones web interactivas.</p>
+                        <div class="timeline-date" style="font-size: 12px; margin-bottom: 4px;">2025</div>
+                        <h3 class="timeline-title" style="font-size: 18px; margin-bottom: 2px;">Programming Foundations with JavaScript, HTML and CSS</h3>
+                        <h4 class="timeline-company" style="font-size: 14px; margin-bottom: 6px;">Duke University</h4>
+                        <div class="timeline-description" style="gap: 6px; margin-bottom: 8px;">
+                            <p data-es="Curso de fundamentos de programación web de Duke University en Coursera. Cubre los conceptos básicos de JavaScript, HTML y CSS para el desarrollo de aplicaciones web interactivas." data-en="Programming foundations course from Duke University on Coursera. Covers the basics of JavaScript, HTML and CSS for developing interactive web applications." style="font-size: 12px; line-height: 1.45;">Curso de fundamentos de programación web de Duke University en Coursera. Cubre los conceptos básicos de JavaScript, HTML y CSS para el desarrollo de aplicaciones web interactivas.</p>
                         </div>
-                        <div class="timeline-links" style="margin-bottom: 10px;">
+                        <div class="timeline-links" style="margin-bottom: 6px;">
                             <a href="https://coursera.org/share/d88fcf8441cb02612ff804c0aa934d82" target="_blank" class="cert-link" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: rgba(164, 255, 77, 0.1); border: 1px solid rgba(164, 255, 77, 0.3); border-radius: 20px; color: #A6FF4D; text-decoration: none; font-size: 12px; font-weight: 500; transition: all 0.3s ease;">
                                 <i class="fas fa-external-link-alt" style="font-size: 10px;"></i>
                                 Mostrar credencial
                             </a>
                         </div>
-                        <div class="timeline-technologies" style="gap: 6px; margin-bottom: 10px;">
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">JavaScript</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">HTML</span>
-                            <span class="tech-pill" style="padding: 4px 10px; font-size: 11px;">CSS</span>
+                        <div class="timeline-technologies" style="gap: 5px; margin-bottom: 6px;">
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">JavaScript</span>
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">HTML</span>
+                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">CSS</span>
                         </div>
                     </div>
                 </div>
@@ -5380,7 +6129,7 @@
         }
 
         // Global state management for theme
-        let currentTheme = localStorage.getItem('portfolio-theme') || 'dark';
+        let currentTheme = localStorage.getItem('portfolio-theme') || document.documentElement.getAttribute('data-theme') || 'light';
 
         // Initialize theme and language on page load
         document.addEventListener('DOMContentLoaded', function() {
@@ -5445,13 +6194,14 @@
         }
 
         function enableLightMode() {
-            document.documentElement.style.setProperty('--primary-bg', '#ffffff');
-            document.documentElement.style.setProperty('--secondary-bg', '#f8f9fa');
-            document.documentElement.style.setProperty('--text-primary', '#1a1a1a');
-            document.documentElement.style.setProperty('--text-secondary', '#4a5568');
-            document.documentElement.style.setProperty('--text-muted', '#718096');
-            document.body.style.backgroundColor = '#ffffff';
-            document.body.style.color = '#1a1a1a';
+            document.documentElement.style.setProperty('--primary-bg', '#f8f6f1');
+            document.documentElement.style.setProperty('--secondary-bg', '#f0ece3');
+            document.documentElement.style.setProperty('--text-primary', '#141210');
+            document.documentElement.style.setProperty('--text-secondary', '#5a5248');
+            document.documentElement.style.setProperty('--text-muted', '#a09890');
+            document.body.style.backgroundColor = '#f8f6f1';
+            document.body.style.color = '#141210';
+            document.documentElement.setAttribute('data-theme', 'light');
         }
 
         function enableDarkMode() {
@@ -5462,6 +6212,7 @@
             document.documentElement.style.setProperty('--text-muted', '#666666');
             document.body.style.backgroundColor = '#0a0a0a';
             document.body.style.color = '#ffffff';
+            document.documentElement.setAttribute('data-theme', 'dark');
         }
 
         function toggleTheme() {
@@ -5541,8 +6292,12 @@
     
     <!-- Translation System -->
     <script src="static/js/translations.js"></script>
-    
-    <!-- Project Book - Dynamic Loading from JSON -->
+
+    <!-- Supabase: solo URL + anon/publishable key (nunca service_role en frontend) -->
+    <script src="static/js/supabase-config.js"></script>
+    <script src="static/js/project-detail-modal.js"></script>
+    <!-- Project Book: carga desde Supabase si está configurado, sino desde static/data/projects.json -->
     <script src="static/js/project-book.js"></script>
+    <script src="static/js/chatbot.js"></script>
 </body>
 </html>

@@ -43,11 +43,14 @@ function initializeLanguage() {
     // Establecer el idioma inicial
     updateLanguage();
     
-    // Actualizar el selector
+    // Actualizar selector nativo (si existe)
     const languageSelector = document.getElementById('languageSelector');
     if (languageSelector) {
         languageSelector.value = currentLang;
     }
+    
+    // Actualizar selector personalizado (si existe)
+    updateCustomLangDisplay();
     
     // Mostrar mensaje de bienvenida con el idioma detectado (solo la primera vez)
     if (!localStorage.getItem('portfolio-lang')) {
@@ -118,13 +121,14 @@ function updateLanguage() {
         element.setAttribute('placeholder', placeholder);
     });
 
-    // 3. Actualizar el selector de idioma
+    // 3. Actualizar selector nativo (si existe)
     const languageSelector = document.getElementById('languageSelector');
     if (languageSelector) {
         languageSelector.value = currentLang;
     }
 
-    // 4. Actualizar el display del botón de idioma
+    // 4. Actualizar selector personalizado y botón legacy
+    updateCustomLangDisplay();
     const languageBtn = document.getElementById('languageBtn');
     if (languageBtn) {
         languageBtn.setAttribute('data-lang', currentLang.toUpperCase());
@@ -136,59 +140,95 @@ function updateLanguage() {
     console.log('Language updated successfully to:', currentLang);
 }
 
-// Setup event listeners para el selector de idioma
-function setupLanguageSelector() {
-    const languageSelector = document.getElementById('languageSelector');
-    const languageBtn = document.getElementById('languageBtn');
-    
-    if (languageSelector) {
-        languageSelector.addEventListener('change', function(e) {
-            changeLanguage(this.value);
+// Actualizar texto y estado del selector personalizado
+function updateCustomLangDisplay() {
+    const valueEl = document.getElementById('langSelectorValue');
+    const dropdown = document.getElementById('langSelectorDropdown');
+    if (valueEl) {
+        valueEl.textContent = currentLang.toUpperCase();
+    }
+    if (dropdown) {
+        dropdown.querySelectorAll('.lang-selector-option').forEach(opt => {
+            opt.classList.toggle('is-selected', opt.getAttribute('data-lang') === currentLang);
         });
     }
-    
-    // Hacer que todo el botón sea seleccionable (incluyendo el icono)
-    if (languageBtn && languageSelector) {
-        // Manejar clicks en todo el botón
-        languageBtn.addEventListener('click', function(e) {
+}
+
+// Setup event listeners: selector personalizado (delegación) o nativo
+var _langSelectorDelegationDone = false;
+function setupLanguageSelector() {
+    // Delegación (una sola vez): funciona aunque el header se inyecte después (partials)
+    if (!_langSelectorDelegationDone) {
+        _langSelectorDelegationDone = true;
+        document.addEventListener('click', function(e) {
+        const wrapper = document.getElementById('langSelector');
+        const trigger = document.getElementById('langSelectorTrigger');
+        const dropdown = document.getElementById('langSelectorDropdown');
+        if (!wrapper || !trigger || !dropdown) return;
+
+        const onTrigger = e.target === trigger || trigger.contains(e.target);
+        const onOption = e.target.closest('.lang-selector-option');
+        const insideSelector = wrapper.contains(e.target);
+
+        if (onTrigger) {
             e.preventDefault();
             e.stopPropagation();
-            
-            // Si el click fue directamente en el select, dejarlo funcionar normalmente
-            if (e.target === languageSelector) {
-                return;
-            }
-            
-            // Para mobile y desktop - simular click en el select
-            const clickEvent = new MouseEvent('mousedown', {
-                view: window,
-                bubbles: true,
-                cancelable: true
-            });
-            languageSelector.dispatchEvent(clickEvent);
-            
-            // Alternativamente, hacer focus para activar el teclado en mobile
-            languageSelector.focus();
-        });
-        
-        // Manejar touch events para mobile
-        languageBtn.addEventListener('touchstart', function(e) {
-            if (e.target !== languageSelector) {
-                e.preventDefault();
-                languageSelector.focus();
-                languageSelector.click();
-            }
-        }, { passive: false });
-        
-        // Agregar cursor pointer
-        languageBtn.style.cursor = 'pointer';
-        
-        // Hacer que el icono también tenga cursor pointer
-        const icon = languageBtn.querySelector('i');
-        if (icon) {
-            icon.style.cursor = 'pointer';
-            icon.style.pointerEvents = 'none'; // Permitir que los clicks pasen al padre
+            wrapper.classList.toggle('is-open');
+            const open = wrapper.classList.contains('is-open');
+            trigger.setAttribute('aria-expanded', open);
+            dropdown.setAttribute('aria-hidden', !open);
+            return;
         }
+
+        if (onOption) {
+            e.preventDefault();
+            e.stopPropagation();
+            const lang = onOption.getAttribute('data-lang');
+            if (lang) {
+                changeLanguage(lang);
+                wrapper.classList.remove('is-open');
+                trigger.setAttribute('aria-expanded', 'false');
+                dropdown.setAttribute('aria-hidden', 'true');
+            }
+            return;
+        }
+
+        if (wrapper.classList.contains('is-open') && !insideSelector) {
+            wrapper.classList.remove('is-open');
+            trigger.setAttribute('aria-expanded', 'false');
+            dropdown.setAttribute('aria-hidden', 'true');
+        }
+        });
+    }
+
+    var keyDone = '_langSelectorKeyDone';
+    if (!window[keyDone]) {
+        window[keyDone] = true;
+        document.addEventListener('keydown', function(e) {
+            const wrapper = document.getElementById('langSelector');
+            const trigger = document.getElementById('langSelectorTrigger');
+            const dropdown = document.getElementById('langSelectorDropdown');
+            if (e.key === 'Escape' && wrapper && wrapper.classList.contains('is-open')) {
+                wrapper.classList.remove('is-open');
+                if (trigger) trigger.setAttribute('aria-expanded', 'false');
+                if (dropdown) dropdown.setAttribute('aria-hidden', 'true');
+            }
+        });
+    }
+
+    // Actualizar texto si ya existe el selector (o se inyectó por partials)
+    const wrapperEl = document.getElementById('langSelector');
+    if (wrapperEl) {
+        updateCustomLangDisplay();
+        return;
+    }
+
+    // Fallback: selector nativo (solo si no existe el custom)
+    const languageSelector = document.getElementById('languageSelector');
+    if (languageSelector) {
+        languageSelector.addEventListener('change', function() {
+            changeLanguage(this.value);
+        });
     }
 }
 

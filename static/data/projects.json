@@ -137,16 +137,16 @@
       "id": 7,
       "type": "UX",
       "title": {
-        "es": "Portal Educativo",
-        "en": "Educational Portal"
+        "es": "Rediseño Landing Page App Financiera",
+        "en": "Financial App Landing Page Redesign"
       },
       "category": {
         "es": "Diseño de Plataforma",
         "en": "Platform Design"
       },
       "description": {
-        "es": "Plataforma educativa con enfoque en accesibilidad y engagement del usuario",
-        "en": "Educational platform focused on accessibility and user engagement"
+        "es": "Esta pantalla muestra el rediseño de la pagina del centro de ayuda de la landing page de una aplicación financiera, con un enfoque en mejorar la accesibilidad y la experiencia del usuario",
+        "en": "This screen shows the redesign of the help center page of the landing page of a financial application, with a focus on improving accessibility and user experience"
       },
       "image": "static/images/projects/UX/project3_image2.jpg",
       "technologies": ["Sketch", "Usability Testing", "Information Architecture", "Responsive"],

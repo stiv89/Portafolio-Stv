@@ -1,0 +1,10 @@
+-- Opcional: si más adelante usas una app admin con Supabase Auth,
+-- descomenta y ejecuta esto para permitir que usuarios autenticados
+-- inserten/actualicen/borren proyectos (anon sigue solo lectura).
+--
+-- create policy "Allow authenticated insert"
+--   on public.projects for insert to authenticated with check (true);
+-- create policy "Allow authenticated update"
+--   on public.projects for update to authenticated using (true);
+-- create policy "Allow authenticated delete"
+--   on public.projects for delete to authenticated using (true);

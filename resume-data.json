@@ -31,42 +31,42 @@
   },
   "experienciaLaboral": [
     {
-      "puesto": "Full Stack Developer & UX Designer",
-      "empresa": "Digita Paraguay",
-      "periodo": "OCT 2024 - Present",
+      "puesto": "Product Lead",
+      "empresa": "Digita",
+      "periodo": "Marzo 2026 - Presente",
       "responsabilidades": [
-        "Designed and developed customized websites using Django framework, improving usability and brand identity for clients",
-        "Managed full development cycle: requirements gathering, UX/UI design, frontend & backend implementation",
-        "Performed front-end development using jQuery, HTML, and CSS",
-        "Participated in application lifecycle including testing, deployment, and maintenance",
-        "Collaborated with teams to integrate applications and optimize systems on Linux"
+        "Diseño de flujos de usuario y experiencias digitales para plataformas SaaS.",
+        "Definición de estructuras de producto y mejora de interfaces web.",
+        "Coordinación con desarrollo para mejorar la usabilidad y consistencia del sistema."
       ]
     },
     {
-      "puesto": "Product Designer",
-      "empresa": "Tasty Paraguay",
-      "periodo": "2025",
+      "puesto": "Desarrollador Full-Stack",
+      "empresa": "Digita",
+      "periodo": "Octubre 2024 - Febrero 2025",
       "responsabilidades": [
-        "Worked at Tasty Paraguay as a Product Designer and Developer, contributing to the design and development of their own mobile app."
+        "Desarrollo y mantenimiento de funcionalidades frontend y backend para aplicaciones web.",
+        "Implementación de interfaces de usuario utilizando React, priorizando claridad de interacción y usabilidad.",
+        "Optimización de flujos de usuario y rendimiento de la plataforma."
       ]
     },
     {
       "puesto": "Frontend Developer",
       "empresa": "CABAL PARAGUAY LTDA",
-      "periodo": "JAN - MAY 2025",
+      "periodo": "Ene - May 2025",
       "responsabilidades": [
-        "Developed and maintained responsive web applications using React, JavaScript and TypeScript (TSX).",
-        "Integrated applications with REST APIs",
-        "Proficient in front-end non-SPA development with JavaScript and CSS"
+        "Mantenimiento y monitoreo de sistemas internos utilizados en procesos operativos y financieros.",
+        "Procesamiento y validación de datos dentro de aplicaciones web y herramientas internas.",
+        "Identificación y resolución de inconsistencias en registros y reportes del sistema."
       ]
     },
     {
       "puesto": "Intern",
-      "empresa": "Hyatt Regency Lake Tahoe",
-      "periodo": "2023-2024",
+      "empresa": "Hyatt Regency Lake Tahoe - Reno, NV",
+      "periodo": "2023 - 2024",
       "descripcionAdicional": "Work and Travel Program",
       "responsabilidades": [
-        "Assisted the IT team with troubleshooting hardware and software issues, supporting network operations"
+        "Trabajé en las áreas de Food & Beverage e IT durante el programa Work and Travel, rotando y realizando tareas básicas de soporte."
       ]
     }
   ],

@@ -63,15 +63,23 @@ class ProjectBook {
             setTimeout(hideHint, 5000);
 
             // O hide en primera interacción
+            const bookEl = document.querySelector('.book');
             const interactions = ['touchstart', 'click'];
-            interactions.forEach(event => {
-                this.book.addEventListener(event, hideHint, { once: true });
-            });
+            if (bookEl) {
+                interactions.forEach(event => {
+                    bookEl.addEventListener(event, hideHint, { once: true });
+                });
+            }
         }
     }
 
     async loadProjectsData() {
         try {
+            const fromSupabase = await this.fetchProjectsFromSupabase();
+            if (fromSupabase) {
+                this.projectsData = fromSupabase;
+                return;
+            }
             const response = await fetch('static/data/projects.json');
             if (!response.ok) {
                 throw new Error('Failed to load projects data');
@@ -79,8 +87,57 @@ class ProjectBook {
             this.projectsData = await response.json();
         } catch (error) {
             console.error('Error loading projects:', error);
-            // Fallback to empty data
-            this.projectsData = { projects: [], bookCover: {}, backCover: {}, categories: [] };
+            this.projectsData = { projects: [], bookCover: this.getDefaultBookCover(), backCover: this.getDefaultBackCover(), categories: [] };
+        }
+    }
+
+    getDefaultBookCover() {
+        return { title: 'PORTAFOLIO', subtitle: 'ESTEBAN JARA', year: new Date().getFullYear().toString() };
+    }
+
+    getDefaultBackCover() {
+        return {
+            title: { es: '¿Te gusta lo que ves?', en: 'Do you like what you see?' },
+            subtitle: { es: 'Hablemos de tu próximo proyecto', en: "Let's talk about your next project" },
+            ctaText: { es: 'Contactame', en: 'Contact Me' }
+        };
+    }
+
+    async fetchProjectsFromSupabase() {
+        const config = window.SupabaseConfig;
+        if (!config || !config.url || !config.anonKey || config.anonKey === 'TU_ANON_O_PUBLISHABLE_KEY') {
+            return null;
+        }
+        try {
+            const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+            const supabase = createClient(config.url, config.anonKey);
+            const { data: rows, error } = await supabase
+                .from('projects')
+                .select('*')
+                .order('sort_order', { ascending: true });
+            if (error || !rows || rows.length === 0) {
+                return null;
+            }
+            const projects = rows.map((r) => ({
+                id: r.id,
+                type: r.type,
+                title: { es: r.title_es, en: r.title_en },
+                category: { es: r.category_es, en: r.category_en },
+                description: { es: r.description_es, en: r.description_en },
+                image: r.image || '#',
+                technologies: Array.isArray(r.technologies) ? r.technologies : [],
+                links: { demo: r.link_demo || '#', code: r.link_code || '#' }
+            }));
+            const categories = [...new Set(rows.map((r) => r.type))];
+            return {
+                categories: categories.length ? categories : ['DEVELOPMENT', 'UX', 'MARKETING'],
+                projects,
+                bookCover: this.getDefaultBookCover(),
+                backCover: this.getDefaultBackCover()
+            };
+        } catch (e) {
+            console.warn('Supabase projects fallback to JSON:', e);
+            return null;
         }
     }
 
@@ -195,26 +252,33 @@ class ProjectBook {
     createProjectPage(project, index) {
         const page = document.createElement('div');
         page.className = `page page-${index + 1}`;
+        page.dataset.projectIndex = index;
         if (index === 0) page.classList.add('active');
 
         const title = project.title[this.currentLang] || project.title.es;
         const category = project.category[this.currentLang] || project.category.es;
         const description = project.description[this.currentLang] || project.description.es;
-        
-        // Truncar descripción si es muy larga en móviles
         const isMobile = window.innerWidth <= 768;
-        const maxLength = isMobile ? 120 : 150;
+        const maxLength = isMobile ? 80 : 100;
         const truncatedDesc = description.length > maxLength 
-            ? description.substring(0, maxLength) + '...' 
+            ? description.substring(0, maxLength) + '…' 
             : description;
-
-        // Limitar tecnologías mostradas en móviles
-        const maxTechs = isMobile ? 4 : project.technologies.length;
+        const maxTechs = isMobile ? 3 : 4;
         const displayTechs = project.technologies.slice(0, maxTechs);
         const moreTechs = project.technologies.length - maxTechs;
+        const links = project.links || {};
+        const hasDemo = links.demo && links.demo !== '#';
+        const hasCode = links.code && links.code !== '#';
+
+        const demoLinkHtml = hasDemo
+            ? `<a href="${links.demo}" class="project-link demo" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> <span>Demo</span></a>`
+            : '';
+        const codeLinkHtml = hasCode
+            ? `<a href="${links.code}" class="project-link code" target="_blank" rel="noopener"><i class="fab fa-github"></i> <span>${this.currentLang === 'es' ? 'Código' : 'Code'}</span></a>`
+            : '';
 
         page.innerHTML = `
-            <div class="page-content">
+            <div class="page-content project-card-clickable">
                 <div class="project-showcase">
                     <div class="project-image">
                         <img src="${project.image}" alt="${title}" onerror="this.onerror=null; this.src='https://via.placeholder.com/600x400/1a1a1a/666666?text=Imagen+no+disponible'" loading="lazy">
@@ -230,12 +294,9 @@ class ProjectBook {
                             ${moreTechs > 0 ? `<span class="tech-tag">+${moreTechs}</span>` : ''}
                         </div>
                         <div class="project-links">
-                            <a href="${project.links.demo}" class="project-link demo" target="_blank" ${project.links.demo === '#' ? 'onclick="return false;" style="opacity: 0.6; cursor: not-allowed;"' : ''}>
-                                <i class="fas fa-external-link-alt"></i> <span>Demo</span>
-                            </a>
-                            <a href="${project.links.code}" class="project-link code" target="_blank" ${project.links.code === '#' ? 'onclick="return false;" style="opacity: 0.6; cursor: not-allowed;"' : ''}>
-                                <i class="fab fa-github"></i> <span>Código</span>
-                            </a>
+                            ${demoLinkHtml}
+                            ${codeLinkHtml}
+                            <button type="button" class="project-link project-link-more" aria-label="${this.currentLang === 'es' ? 'Ver más' : 'View more'}"><i class="fas fa-arrow-right"></i> <span>${this.currentLang === 'es' ? 'Ver proyecto' : 'View project'}</span></button>
                         </div>
                     </div>
                 </div>
@@ -329,6 +390,21 @@ class ProjectBook {
             this.renderBook();
             this.showPage(this.currentPage);
         });
+
+        // Click en tarjeta o "Ver proyecto" abre modal tipo blog
+        const bookEl = document.querySelector('.book') || document.querySelector('.book-pages');
+        if (bookEl && typeof window.openProjectDetail === 'function') {
+            bookEl.addEventListener('click', (e) => {
+                const link = e.target.closest('a.project-link');
+                if (link && !link.classList.contains('project-link-more')) return;
+                const page = e.target.closest('.page');
+                if (!page || page.dataset.projectIndex === undefined) return;
+                e.preventDefault();
+                const idx = parseInt(page.dataset.projectIndex, 10);
+                const p = this.filteredProjects && this.filteredProjects[idx];
+                if (p) window.openProjectDetail(p, this.currentLang);
+            });
+        }
     }
 
     showPage(pageIndex) {

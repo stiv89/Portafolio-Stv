@@ -1,0 +1,226 @@
+/* Navigation - Glass Mac Style */
+.nav-container {
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    width: auto;
+    max-width: 90vw;
+    pointer-events: none;
+}
+
+.nav-content {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(24px);
+    padding: 10px 16px;
+    box-shadow: 0 2px 0 0 #ffffff10 inset, 0 6px 24px #00000080;
+    position: relative;
+    width: fit-content;
+}
+
+.nav-content::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 28px;
+    background: radial-gradient(80% 120% at 20% -40%, rgba(255, 255, 255, 0.33), transparent 55%),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent);
+    pointer-events: none;
+}
+
+/* Scroll shadow */
+.nav-container::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 20px;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), transparent);
+    border-radius: 50%;
+    filter: blur(8px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.nav-container.scrolled::after {
+    opacity: 1;
+}
+
+.logo {
+    position: relative;
+    z-index: 10;
+    margin-left: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: 900;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.logo span:first-child {
+    position: relative;
+}
+
+.logo span:first-child:hover::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: url("data:image/svg+xml,%3Csvg width='100' height='6' viewBox='0 0 100 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,3 Q20,1 40,4 T60,2 Q80,5 100,3' stroke='%23ffffff' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x;
+    background-size: 40px 3px;
+    opacity: 0.9;
+}
+
+.logo:hover span:last-child {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.nav-links {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 6px;
+    list-style: none;
+}
+
+.nav-links li {
+    position: relative;
+}
+
+.nav-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 16px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-links a:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.1);
+}
+
+.nav-links a:hover::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: url("data:image/svg+xml,%3Csvg width='100' height='6' viewBox='0 0 100 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,3 Q25,0 50,3 T100,3' stroke='%23ffffff' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x;
+    background-size: 30px 3px;
+    opacity: 0.8;
+}
+
+.nav-links a.active {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.33), 0 0 15px rgba(164, 255, 120, 0.3);
+    border-radius: 16px;
+    border: 1px solid rgba(164, 255, 120, 0.4);
+}
+
+.nav-links a i {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* Controls */
+.nav-controls {
+    position: relative;
+    z-index: 10;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.control-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    backdrop-filter: blur(4px);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.control-btn::before {
+    content: '🌍';
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    font-size: 10px;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.control-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.control-btn:active {
+    transform: scale(0.98);
+}
+
+.control-btn select {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.control-btn i {
+    font-size: 12px;
+    pointer-events: none;
+    cursor: pointer;
+}
+
+/* Mostrar el valor seleccionado del select */
+.control-btn::after {
+    content: attr(data-lang);
+    margin-left: 4px;
+    pointer-events: none;
+}
+
