@@ -25,18 +25,17 @@ body.has-custom-cursor .chatbot-chip {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--ink, #141210);
+  background: #0d0d0d;
   pointer-events: none;
   z-index: 99999;
   transform: translate(-50%, -50%);
   transition: width 0.2s ease, height 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-  mix-blend-mode: difference;
 }
 .cursor-dot.is-hover {
   width: 44px;
   height: 44px;
   background: transparent;
-  border: 2px solid var(--ink, #141210);
+  border: 2px solid #0d0d0d;
 }
 
 /* --- Staggered reveal al hacer scroll --- */
