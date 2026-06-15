@@ -1,6 +1,6 @@
 /**
  * Carga header y footer desde partials y los inyecta en #header-partial y #footer-partial.
- * En páginas secundarias (ej. projects.html) reescribe los enlaces a index.html#sección
+ * En páginas secundarias (ej. projects.html, shop/) reescribe los enlaces a index.html#sección
  * y marca el ítem activo según la página actual.
  */
 (function () {
@@ -8,7 +8,6 @@
 
   var HEADER_PLACEHOLDER_ID = 'header-partial';
   var FOOTER_PLACEHOLDER_ID = 'footer-partial';
-  var BASE_URL = 'index.html';
 
   function getPlaceholder(id) {
     return document.getElementById(id);
@@ -20,17 +19,40 @@
     return !name || name === 'index.html' || name === '';
   }
 
+  function getPageContext() {
+    var path = window.location.pathname || '';
+    var inShop = /\/shop(\/|$)/.test(path);
+    var prefix = inShop ? '../' : '';
+    var currentPage = null;
+
+    if (/projects/i.test(path)) currentPage = 'projects';
+    else if (inShop) currentPage = 'shop';
+
+    return {
+      prefix: prefix,
+      indexUrl: prefix + 'index.html',
+      shopUrl: inShop ? './' : 'shop/',
+      currentPage: currentPage
+    };
+  }
+
   function applyNavForSubpage() {
     if (isOnIndexPage()) return;
 
-    var navLinks = document.querySelectorAll('.nav-links a[data-section]');
-    var currentPage = window.location.pathname.includes('projects') ? 'projects' : null;
+    var ctx = getPageContext();
+    var logo = document.querySelector('.logo');
+    if (logo) logo.setAttribute('href', ctx.indexUrl);
 
+    var navLinks = document.querySelectorAll('.nav-links a[data-section]');
     navLinks.forEach(function (link) {
       var section = link.getAttribute('data-section');
-      var hash = '#' + section;
-      link.setAttribute('href', BASE_URL + hash);
-      link.classList.toggle('active', currentPage === section);
+      if (section === 'shop') {
+        link.setAttribute('href', ctx.shopUrl);
+        link.classList.toggle('active', ctx.currentPage === 'shop');
+      } else {
+        link.setAttribute('href', ctx.indexUrl + '#' + section);
+        link.classList.toggle('active', ctx.currentPage === section);
+      }
     });
 
     var navbar = document.getElementById('navbar');
@@ -46,8 +68,9 @@
     var footerEl = getPlaceholder(FOOTER_PLACEHOLDER_ID);
     if (!headerEl && !footerEl) return Promise.resolve();
 
-    var headerUrl = 'static/partials/header.html';
-    var footerUrl = 'static/partials/footer.html';
+    var prefix = getPageContext().prefix;
+    var headerUrl = prefix + 'static/partials/header.html';
+    var footerUrl = prefix + 'static/partials/footer.html';
 
     return Promise.all([
       headerEl ? fetch(headerUrl).then(function (r) { return r.text(); }) : Promise.resolve(''),
