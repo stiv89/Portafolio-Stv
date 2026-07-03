@@ -31,26 +31,6 @@
   },
   "experienciaLaboral": [
     {
-      "puesto": "Product Lead",
-      "empresa": "Digita",
-      "periodo": "Marzo 2026 - Presente",
-      "responsabilidades": [
-        "Diseño de flujos de usuario y experiencias digitales para plataformas SaaS.",
-        "Definición de estructuras de producto y mejora de interfaces web.",
-        "Coordinación con desarrollo para mejorar la usabilidad y consistencia del sistema."
-      ]
-    },
-    {
-      "puesto": "Desarrollador Full-Stack",
-      "empresa": "Digita",
-      "periodo": "Octubre 2024 - Febrero 2026",
-      "responsabilidades": [
-        "Desarrollo y mantenimiento de funcionalidades frontend y backend para aplicaciones web.",
-        "Implementación de interfaces de usuario utilizando React, priorizando claridad de interacción y usabilidad.",
-        "Optimización de flujos de usuario y rendimiento de la plataforma."
-      ]
-    },
-    {
       "puesto": "Frontend Developer",
       "empresa": "CABAL PARAGUAY LTDA",
       "periodo": "Ene - May 2025",
