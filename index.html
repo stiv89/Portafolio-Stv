@@ -8,6 +8,7 @@
     <meta name="description" content="Software Engineering student with 3+ years building scalable web applications using Python/Django, JavaScript, and modern UX/UI principles. Available for freelance projects.">
     <meta name="keywords" content="Full-Stack Developer, Python Django, JavaScript React, UX UI Designer, Software Engineer, Web Development, Paraguay">
     <meta name="author" content="Esteban Jara">
+    <link rel="canonical" href="https://www.estebanjara.com/">
     
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-56XQ7LJS5B"></script>
@@ -135,10 +136,11 @@
         .nav-container {
             position: fixed;
             top: 10px;
-            left: 50%;
-            transform: translateX(-50%);
+            left: 0;
+            right: 0;
+            margin-inline: auto;
             z-index: 1000;
-            width: auto;
+            width: fit-content;
             max-width: 90vw;
             pointer-events: none;
         }
@@ -439,7 +441,7 @@
 
         /* Hero Section - Grunge Style */
         .hero {
-            min-height: 88vh;
+            min-height: 78vh;
             width: 100%;
             overflow: visible;
             background: radial-gradient(circle at 30% 20%, #141414 0%, #0a0a0a 100%);
@@ -1076,21 +1078,25 @@
 
 
 
-        /* Projects Section - Interactive Book */
+        /* Projects Section */
         .projects {
-            padding: 80px 5%;
-            background: var(--secondary-bg);
             position: relative;
-            overflow: hidden;
+            z-index: 2;
+            margin-top: -36px;
+            padding: 110px 0 90px;
+            background: var(--surface, #fff);
+            border-radius: 48px 48px 0 0;
+            box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.05);
+            overflow: visible;
             scroll-margin-top: 80px;
         }
 
-        /* Project Filters */
+        /* Project Filters — left aligned with collage */
         .project-filters {
             display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 25px;
+            justify-content: flex-start;
+            gap: 8px;
+            margin-top: 24px;
             flex-wrap: wrap;
         }
 
@@ -1554,29 +1560,29 @@
             100% { transform: rotate(360deg); }
         }
 
-        /* Desktop Large - Optimización para 1280-1440px */
+        /* Desktop Large - keep nav compact (styles in nav-footer.css) */
         @media (min-width: 1025px) and (max-width: 1600px) {
             .nav-content {
-                gap: 28px;
-                padding: 10px 20px;
+                gap: 10px;
+                padding: 5px 8px 5px 12px;
             }
 
             .nav-links {
-                gap: 8px;
-                padding: 6px;
+                gap: 2px;
+                padding: 3px;
             }
 
             .nav-links a {
-                padding: 10px 18px;
-                gap: 8px;
+                padding: 6px 10px;
+                gap: 6px;
             }
 
             .nav-controls {
-                gap: 10px;
+                gap: 6px;
             }
 
             .control-btn {
-                padding: 10px 16px;
+                padding: 5px 10px;
             }
         }
 
@@ -1615,16 +1621,20 @@
         /* Mobile Responsive */
         @media (max-width: 768px) {
             .projects {
-                padding: 32px 4%;
+                margin-top: -24px;
+                padding: 72px 0 64px;
+                border-radius: 32px 32px 0 0;
             }
 
             .projects .section-header {
-                margin-bottom: 20px !important;
+                margin-bottom: 22px !important;
+                text-align: left;
             }
 
             .project-filters {
                 gap: 8px;
-                margin-top: 12px;
+                margin-top: 16px;
+                justify-content: flex-start;
             }
 
             .filter-btn {
@@ -2020,107 +2030,10 @@
         }
 
         @media (max-width: 768px) {
-            .nav-container {
-                top: max(10px, env(safe-area-inset-top, 10px));
-                left: 50%;
-                transform: translateX(-50%);
-                width: calc(100% - 20px);
-                max-width: 95vw;
-                height: auto;
-                min-height: 56px;
-            }
-
-            .nav-content {
-                padding: 10px 12px;
-                gap: 8px;
-                flex-wrap: nowrap;
-                width: 100%;
-                justify-content: space-between;
-                align-items: center;
-                display: flex;
-                flex-direction: row;
-            }
-
-            .logo {
-                font-size: 16px;
-                flex-shrink: 0;
-                white-space: nowrap;
-                order: 1;
-            }
-
+            /* Mobile nav handled by nav-footer.css (logo + hamburger) */
             .logo span:first-child {
-                display: none;
+                display: inline !important;
             }
-
-            /* Nav links con scroll horizontal mejorado */
-            .nav-links {
-                flex: 1 1 auto;
-                gap: 4px;
-                padding: 0;
-                overflow-x: auto;
-                overflow-y: hidden;
-                scrollbar-width: none;
-                -webkit-overflow-scrolling: touch;
-                scroll-behavior: smooth;
-                display: flex;
-                justify-content: flex-start;
-                order: 2;
-                margin: 0 8px;
-            }
-
-            .nav-links::-webkit-scrollbar {
-                display: none;
-            }
-
-            .nav-links li {
-                flex-shrink: 0;
-            }
-
-            .nav-links a {
-                font-size: 11px;
-                padding: 8px 10px;
-                gap: 4px;
-                white-space: nowrap;
-                font-weight: 600;
-                min-width: fit-content;
-            }
-
-            .nav-links a i {
-                font-size: 12px;
-            }
-
-            /* Active state con glow sutil */
-            .nav-links a.active {
-                background: rgba(255, 255, 255, 0.15);
-                box-shadow: 
-                    inset 0 0 0 1px rgba(164, 255, 120, 0.3),
-                    0 0 12px rgba(164, 255, 120, 0.2);
-                border: 1px solid rgba(164, 255, 120, 0.3);
-            }
-
-            /* Control de idioma integrado */
-            .nav-controls {
-                gap: 0;
-                margin-left: 0;
-                flex-shrink: 0;
-                order: 3;
-            }
-
-            .control-btn {
-                padding: 8px 10px;
-                font-size: 11px;
-                gap: 4px;
-                min-width: fit-content;
-            }
-
-            .control-btn::before {
-                display: none;
-            }
-
-            .control-btn i {
-                font-size: 12px;
-            }
-
 
             .hero {
                 min-height: 100vh;
@@ -2438,56 +2351,36 @@
         }
 
         @media (max-width: 480px) {
-            .nav-container {
-                top: max(8px, env(safe-area-inset-top, 8px));
-                width: calc(100% - 16px);
-                max-width: 98vw;
+            .hero-grid {
+                padding: 3.5rem 1rem 1.5rem;
             }
 
-            .nav-content {
-                padding: 6px;
-                gap: 8px;
-            }
-
-            .logo {
-                font-size: 16px;
-            }
-
-            /* Solo iconos en mobile muy pequeño */
+            /* Keep mobile menu labels visible (nav handled by nav-footer.css) */
             .nav-links a {
-                font-size: 0;
-                padding: 8px;
-                gap: 0;
-                min-width: 36px;
-                justify-content: center;
+                font-size: 12px !important;
+                padding: 12px 14px !important;
+                gap: 8px !important;
+                min-width: 0 !important;
+                justify-content: flex-start !important;
             }
 
             .nav-links a i {
-                font-size: 16px;
-                margin: 0;
+                font-size: 13px !important;
             }
 
-            /* Mostrar texto solo en item activo */
             .nav-links a.active {
-                font-size: 10px;
-                padding: 8px 10px;
-                gap: 4px;
-            }
-
-            .nav-links a.active i {
-                font-size: 14px;
+                font-size: 12px !important;
+                padding: 12px 14px !important;
             }
 
             .control-btn {
-                padding: 8px;
-                font-size: 0;
-                min-width: 36px;
-                justify-content: center;
+                padding: 10px 12px;
+                font-size: 11px;
+                min-width: 0;
             }
 
             .control-btn i {
-                font-size: 14px;
-                margin: 0;
+                font-size: 12px;
             }
 
             .control-btn select {
@@ -2501,48 +2394,10 @@
             }
         }
 
-        /* Extra Small - Solo iconos */
+        /* Extra Small */
         @media (max-width: 360px) {
-            .nav-container {
-                width: calc(100% - 12px);
-            }
-
-            .nav-content {
-                padding: 5px;
-                gap: 6px;
-            }
-
             .logo {
                 font-size: 14px;
-            }
-
-            .nav-links {
-                gap: 2px;
-                padding: 3px;
-            }
-
-            .nav-links a {
-                padding: 6px;
-                min-width: 32px;
-            }
-
-            .nav-links a i {
-                font-size: 14px;
-            }
-
-            .nav-links a.active {
-                font-size: 9px;
-                padding: 6px 8px;
-                gap: 3px;
-            }
-
-            .control-btn {
-                padding: 6px;
-                min-width: 32px;
-            }
-
-            .control-btn i {
-                font-size: 13px;
             }
 
             /* Hero más compacto en XS */
@@ -4281,23 +4136,16 @@
 
         /* Clients Carousel Section */
         .clients-section {
-            padding: 32px 5% 48px;
+            padding: 40px 5% 80px;
             background: var(--primary-bg);
             border-top: 1px solid rgba(255, 255, 255, 0.05);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            border-bottom: none;
             position: relative;
-            overflow: hidden;
+            overflow: visible;
         }
 
         .clients-section::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 60px;
-            background: linear-gradient(to bottom, transparent, rgba(10, 10, 10, 0.8));
-            pointer-events: none;
+            display: none;
         }
 
         .clients-container {
@@ -4391,7 +4239,7 @@
         /* Responsive Clients */
         @media (max-width: 768px) {
             .clients-section {
-                padding: 24px 5% 32px;
+                padding: 32px 5% 64px;
             }
 
             .clients-label {
@@ -4533,14 +4381,12 @@ section,
 .mobile-apps-section,
 .startup-section,
 .contact,
-.technologies-metrics,
-.contact-form-section {
+.technologies-metrics {
   background-color: var(--primary-bg) !important;
 }
 .contact { background-color: var(--secondary-bg) !important; }
 .projects { background-color: var(--surface) !important; }
 .clients-section { background-color: var(--secondary-bg) !important; }
-.contact-form-section { background-color: var(--surface) !important; }
 .timeline-section::before,
 .timeline-section::after {
   display: none !important;
@@ -4560,41 +4406,42 @@ body::after { display: none; }
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--secondary-bg); }
 ::-webkit-scrollbar-thumb { background: var(--ink-2); border-radius: 0; }
-.nav-container { top: 14px; }
+.nav-container { top: 10px; }
 .nav-content {
-  background: rgba(248,246,241,0.85);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(20,18,16,0.12);
-  box-shadow: 0 2px 0 rgba(255,255,255,0.8) inset, 0 4px 20px rgba(20,18,16,0.08), 0 1px 3px rgba(20,18,16,0.1);
-  border-radius: 14px;
-  padding: 8px 14px;
-  gap: 20px;
+  background: rgba(248,246,241,0.55);
+  backdrop-filter: blur(22px) saturate(1.35);
+  -webkit-backdrop-filter: blur(22px) saturate(1.35);
+  border: 1px solid rgba(255,255,255,0.45);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.55) inset, 0 8px 28px rgba(20,18,16,0.1);
+  border-radius: 999px;
+  padding: 5px 8px 5px 12px;
+  gap: 10px;
 }
 .nav-content::before {
-  background: linear-gradient(180deg, rgba(255,255,255,0.5), transparent);
-  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.42), rgba(255,255,255,0.05) 42%, transparent);
+  border-radius: inherit;
 }
 .logo {
   font-family: 'Syne', sans-serif;
   font-weight: 800;
-  font-size: 17px;
+  font-size: 14px;
   color: var(--ink);
-  letter-spacing: 1px;
+  letter-spacing: 0.08em;
 }
 .nav-links {
-  background: rgba(20,18,16,0.04);
-  border-radius: 10px;
-  padding: 4px;
+  background: rgba(20,18,16,0.045);
+  border-radius: 999px;
+  padding: 3px;
 }
 .nav-links a {
   font-family: 'Syne Mono', monospace;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 400;
   color: var(--ink-3);
-  letter-spacing: 1px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  border-radius: 8px;
-  padding: 8px 14px;
+  border-radius: 999px;
+  padding: 6px 10px;
 }
 .nav-links a:hover {
   color: var(--ink);
@@ -4602,38 +4449,38 @@ body::after { display: none; }
   box-shadow: none;
 }
 .nav-links a.active {
-  background: var(--ink);
+  background: rgba(20,18,16,0.92);
   color: var(--primary-bg);
   border: none;
   box-shadow: none;
-  border-radius: 8px;
+  border-radius: 999px;
 }
 .control-btn {
-  background: rgba(20,18,16,0.05);
-  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.28);
+  border: 1px solid rgba(20,18,16,0.1);
   color: var(--ink-3);
   font-family: 'Syne Mono', monospace;
-  font-size: 11px;
-  border-radius: 8px;
+  font-size: 10px;
+  border-radius: 999px;
 }
 .control-btn:hover {
-  background: rgba(20,18,16,0.09);
-  border-color: var(--border-strong);
+  background: rgba(255,255,255,0.45);
+  border-color: rgba(20,18,16,0.16);
 }
 .control-btn::before { display: none; }
 .lang-selector-trigger {
-  background: rgba(20,18,16,0.05);
-  border-color: var(--border);
+  background: rgba(255,255,255,0.28);
+  border-color: rgba(20,18,16,0.1);
   color: var(--ink-3);
 }
 .lang-selector-trigger:hover {
-  background: rgba(20,18,16,0.09);
-  border-color: var(--border-strong);
+  background: rgba(255,255,255,0.45);
+  border-color: rgba(20,18,16,0.16);
   color: var(--ink);
 }
 .hero {
   background: var(--primary-bg);
-  min-height: 90vh;
+  min-height: 78vh;
 }
 .hero::before {
   background:
@@ -4744,9 +4591,16 @@ body::after { display: none; }
   opacity: 0.6;
 }
 .clients-section {
+  position: relative;
+  z-index: 1;
   background: var(--secondary-bg);
   border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  border-bottom: none;
+  padding: 40px 5% 80px;
+  overflow: visible;
+}
+.clients-section::after {
+  display: none !important;
 }
 .clients-label {
   color: var(--ink-3);
@@ -4772,7 +4626,47 @@ body::after { display: none; }
   filter: grayscale(100%) contrast(1.3);
   opacity: 0.9;
 }
-.projects { background: var(--surface); }
+.projects {
+  background: var(--surface) !important;
+  position: relative;
+  z-index: 2;
+  margin-top: -36px;
+  padding: 110px 0 90px !important;
+  border-radius: 48px 48px 0 0;
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.05);
+}
+@media (max-width: 768px) {
+  .clients-section {
+    padding: 32px 5% 64px;
+  }
+  .projects {
+    margin-top: -24px;
+    padding: 72px 0 64px !important;
+    border-radius: 32px 32px 0 0;
+  }
+}
+.projects .section-header,
+.projects .section-title,
+.projects .section-subtitle {
+  text-align: left;
+  margin-left: 0;
+  margin-right: 0;
+}
+.projects .section-header {
+  max-width: none;
+  width: 100%;
+  margin-bottom: 24px;
+}
+.projects .section-title {
+  font-size: clamp(32px, 4.4vw, 46px) !important;
+}
+.collage-wrap {
+  width: min(100% - 48px, 1280px);
+  margin-inline: auto;
+}
+.project-filters {
+  justify-content: flex-start !important;
+}
 .section-title {
   font-family: 'Instrument Serif', serif;
   color: var(--ink);
@@ -4785,62 +4679,26 @@ body::after { display: none; }
   font-family: 'Syne', sans-serif;
   font-size: 14px;
 }
-.filter-btn {
+.project-chip {
   background: transparent;
-  border: 1.5px solid var(--border-strong);
+  border: 1px solid var(--border-strong);
   color: var(--ink-3);
-  border-radius: 6px;
-  font-family: 'Syne Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  padding: 10px 18px;
 }
-.filter-btn:hover {
-  background: rgba(20,18,16,0.05);
+.project-chip:hover {
   border-color: var(--ink);
   color: var(--ink);
 }
-.filter-btn.active {
+.project-chip.active {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--primary-bg);
-  box-shadow: 3px 3px 0 var(--ink-2);
 }
-.page {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: 0 4px 20px rgba(20,18,16,0.06);
-}
-.project-category {
+.collage-stats {
   color: var(--ink-3);
-  font-family: 'Syne Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 2px;
 }
-.project-title {
-  font-family: 'Instrument Serif', serif;
-  font-size: 26px;
+.collage-stats strong,
+.collage-all {
   color: var(--ink);
-  font-style: italic;
-}
-.project-description {
-  color: var(--ink-3);
-  font-family: 'Syne', sans-serif;
-  font-size: 13px;
-}
-.tech-tag {
-  background: rgba(20,18,16,0.05);
-  border: 1px solid rgba(20,18,16,0.15);
-  color: var(--ink-2);
-  border-radius: 4px;
-  font-family: 'Syne Mono', monospace;
-  font-size: 11px;
-}
-.tech-tag:hover {
-  background: var(--ink);
-  color: var(--primary-bg);
-  transform: none;
 }
 .project-link.demo {
   background: var(--ink);
@@ -4907,101 +4765,49 @@ body::after { display: none; }
 }
 .timeline-section {
   background: var(--primary-bg);
-  padding: 40px 5% 48px;
+  padding: 88px 0 !important;
 }
 .timeline-section::before, .timeline-section::after { display: none; }
-.timeline::before {
-  background: linear-gradient(180deg, transparent 0%, var(--ink) 10%, var(--ink-3) 50%, var(--ink) 90%, transparent 100%);
-  width: 1.5px;
-  box-shadow: none;
-  opacity: 0.3;
-}
-.timeline-dot {
-  background: var(--ink);
-  border: 3px solid var(--primary-bg);
-  box-shadow: 0 0 0 2px var(--ink);
-  width: 14px;
-  height: 14px;
-}
-.timeline-item:hover .timeline-dot {
-  transform: scale(1.2);
-  box-shadow: 0 0 0 3px var(--ink);
-}
-.timeline-content {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: 2px 2px 0 rgba(20,18,16,0.08);
-  border-radius: 8px;
-}
+.timeline-container .section-header::before { display: none; }
+.timeline::before,
+.timeline-marker,
+.timeline-year-label,
+.timeline-dot,
 .timeline-content::before {
-  background: var(--surface);
-  border-color: var(--border);
+  display: none !important;
 }
-.timeline-content:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-strong);
-  box-shadow: 4px 4px 0 rgba(20,18,16,0.1);
-}
-.timeline-badge {
-  background: rgba(20,18,16,0.06);
-  border: 1px solid var(--border-strong);
-  color: var(--ink-2);
-  font-family: 'Syne Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 2px;
-  border-radius: 4px;
-}
-.timeline-badge.current {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--primary-bg);
-  animation: none;
-  box-shadow: 2px 2px 0 var(--ink-2);
-}
-.timeline-badge.program {
-  background: rgba(42,92,69,0.08);
-  border-color: rgba(42,92,69,0.3);
-  color: var(--accent-3);
-}
-.timeline-badge.volunteer {
-  background: rgba(20,18,16,0.06);
-  border-color: var(--border-strong);
-  color: var(--ink-2);
-}
-.timeline-date {
-  background: rgba(20,18,16,0.04);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  font-family: 'Syne Mono', monospace;
-  font-size: 11px;
-  color: var(--ink-3);
-}
-.timeline-title {
+.experience-role,
+.volunteer-card-title,
+.cert-card-title {
   font-family: 'Instrument Serif', serif;
   font-style: italic;
   color: var(--ink);
-  font-size: 22px;
-  letter-spacing: -0.5px;
 }
-.timeline-company {
+.experience-company,
+.volunteer-card-org,
+.cert-card-org {
   color: var(--ink-2);
   font-family: 'Syne', sans-serif;
-  font-size: 14px;
-  font-weight: 600;
 }
-.timeline-description p {
+.experience-desc,
+.volunteer-card-desc {
   color: var(--ink-3);
   font-family: 'Syne', sans-serif;
-  font-size: 13px;
-  line-height: 1.65;
+}
+.experience-year,
+.volunteer-card-meta,
+.cert-card-year {
+  font-family: 'Syne Mono', monospace;
+  color: var(--ink-3);
 }
 .tech-pill {
-  background: rgba(20,18,16,0.05);
-  border: 1px solid rgba(20,18,16,0.15);
+  background: rgba(20,18,16,0.04);
+  border: 1px solid rgba(20,18,16,0.1);
   color: var(--ink-2);
-  border-radius: 4px;
+  border-radius: 999px;
   font-family: 'Syne Mono', monospace;
-  font-size: 11px;
+  font-size: 10px !important;
+  padding: 3px 8px !important;
 }
 .tech-pill:hover {
   background: var(--ink);
@@ -5010,81 +4816,12 @@ body::after { display: none; }
   transform: none;
   box-shadow: none;
 }
-.timeline-link {
-  background: var(--ink);
-  color: var(--primary-bg);
-  border-radius: 6px;
-  font-family: 'Syne Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 1px;
-  padding: 8px 16px;
-}
-.timeline-link:hover {
-  background: var(--ink-2);
-  box-shadow: 2px 2px 0 var(--ink);
-  transform: none;
-}
-.cert-link {
-  font-family: 'Syne Mono', monospace !important;
-  font-size: 11px !important;
-  border-radius: 4px !important;
-  letter-spacing: 1px !important;
-}
-.contact { background: var(--secondary-bg); padding: 48px 5%; }
-.contact .section-title { font-size: 28px; }
-.contact-form-section {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: 3px 3px 0 rgba(20,18,16,0.06);
-  border-radius: 8px;
-}
-.contact-form-section h3 {
+.experience-link {
   color: var(--ink) !important;
-  font-family: 'Instrument Serif', serif;
-  font-size: 22px;
-  font-style: italic;
+  background: none !important;
+  box-shadow: none !important;
 }
-.form-input {
-  background: rgba(20,18,16,0.03);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  color: var(--ink);
-  font-family: 'Syne', sans-serif;
-  font-size: 14px;
-}
-.form-input:focus {
-  border-color: var(--ink);
-  box-shadow: 2px 2px 0 rgba(20,18,16,0.1);
-  background: var(--surface);
-  outline: none;
-}
-.form-input::placeholder { color: var(--ink-4); }
-.contact-item {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-.contact-item:hover {
-  border-color: var(--border-strong);
-  transform: translateX(4px);
-  box-shadow: 2px 2px 0 rgba(20,18,16,0.08);
-}
-.contact-icon {
-  background: var(--ink);
-  border-radius: 6px;
-  color: var(--primary-bg);
-}
-.contact-details h4 { color: var(--ink); font-family: 'Syne', sans-serif; }
-.contact-details a { color: var(--ink-3); font-family: 'Syne Mono', monospace; font-size: 13px; }
-.contact-details a:hover { color: var(--ink); }
-.availability {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-.status-dot { background: var(--accent-3); }
-.status-indicator span { color: var(--accent-3); font-family: 'Syne', sans-serif; }
-.availability p { color: var(--ink-3); font-family: 'Syne', sans-serif; font-size: 13px; }
+/* Contact chrome lives in static/css/contact.css */
 .footer {
   background: var(--ink);
   border-top: none;
@@ -5155,68 +4892,14 @@ a, button, .project-card, .tech-tag {
   cursor: url("data:image/svg+xml,%3Csvg width='18' height='18' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='9' cy='9' r='7' fill='none' stroke='%23141210' stroke-width='2'/%3E%3Ccircle cx='9' cy='9' r='2' fill='%23141210'/%3E%3C/svg%3E"), pointer !important;
 }
     </style>
+<link rel="stylesheet" href="static/css/nav-footer.css">
+<link rel="stylesheet" href="static/css/timeline.css">
+<link rel="stylesheet" href="static/css/contact.css">
 </head>
 <body>
 
 
-    <!-- Navigation - Glass Mac Style -->
-    <nav class="nav-container" id="navbar">
-        <div class="nav-content">
-            <!-- Logo -->
-            <div class="logo" onclick="location.reload()">
-                <span>ESTEBAN</span>
-            </div>
-
-            <!-- Navigation Tabs -->
-            <ul class="nav-links">
-                <li><a href="#home" class="active" data-es="Inicio" data-en="Home"><i class="fas fa-home"></i><span>Inicio</span></a></li>
-                <li><a href="#projects" data-es="Mis Proyectos" data-en="My Projects"><i class="fas fa-layer-group"></i><span>Mis Proyectos</span></a></li>
-                <li><a href="#experience" data-es="Experiencias" data-en="Experience"><i class="fas fa-briefcase"></i><span>Experiencias</span></a></li>
-                <li><a href="#volunteer" data-es="Voluntariados" data-en="Volunteer Work"><i class="fas fa-hand-holding-heart"></i><span>Voluntariados</span></a></li>
-                <li><a href="#certifications" data-es="Certificaciones" data-en="Certifications"><i class="fas fa-certificate"></i><span>CERTIFICACIONES</span></a></li>
-                <li><a href="shop/" data-es="Tienda" data-en="Shop"><i class="fas fa-store"></i><span>Tienda</span></a></li>
-                <li><a href="#contact" data-es="Contacto" data-en="Contact"><i class="fas fa-envelope"></i><span>Contacto</span></a></li>
-            </ul>
-
-            <!-- Controls -->
-            <div class="nav-controls">
-                <div class="lang-selector" id="langSelector">
-                    <button type="button" class="lang-selector-trigger" id="langSelectorTrigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma">
-                        <i class="fas fa-globe" aria-hidden="true"></i>
-                        <span class="lang-selector-value" id="langSelectorValue">ES</span>
-                        <i class="fas fa-chevron-down lang-selector-chevron" aria-hidden="true"></i>
-                    </button>
-                    <div class="lang-selector-dropdown" id="langSelectorDropdown" role="listbox" aria-hidden="true">
-                        <button type="button" class="lang-selector-option" data-lang="es" role="option">ES · Español</button>
-                        <button type="button" class="lang-selector-option" data-lang="en" role="option">EN · English</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Language detection notification -->
-        <div id="langNotification" style="
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: linear-gradient(135deg, rgba(166, 255, 77, 0.95), rgba(0, 212, 170, 0.95));
-            color: #0a0a0a;
-            padding: 12px 20px;
-            border-radius: 12px;
-            font-size: 13px;
-            font-weight: 600;
-            box-shadow: 0 8px 24px rgba(166, 255, 77, 0.3);
-            z-index: 10000;
-            display: none;
-            align-items: center;
-            gap: 10px;
-            animation: slideIn 0.3s ease;
-        ">
-            <i class="fas fa-globe"></i>
-            <span id="langNotificationText"></span>
-            <i class="fas fa-check-circle" style="color: #0a0a0a;"></i>
-        </div>
-    </nav>
+    <div id="header-partial"></div>
 
     <style>
         @keyframes slideIn {
@@ -5424,499 +5107,224 @@ a, button, .project-card, .tech-tag {
         </div>
     </section>
 
-    <!-- Projects Section - Interactive Book -->
-    <section class="projects" id="projects" style="padding: 40px 5%; position: relative;">
-        <div class="section-header" style="margin-bottom: 28px; text-align: center;">
-            <h2 class="section-title" data-es="Mis Proyectos" data-en="My Projects" style="font-size: 28px; margin-bottom: 4px;">Mis Proyectos</h2>
-            <p class="section-subtitle" data-es="Explora mi trabajo y experiencia" data-en="Explore my work and experience" style="font-size: 14px; color: var(--text-secondary);">Explora mi trabajo y experiencia</p>
-        </div>
+    <!-- Projects Section — Interactive Collage -->
+    <section class="projects" id="projects">
+        <div class="collage-wrap">
+            <div class="section-header">
+                <h2 class="section-title" data-es="Mis proyectos" data-en="My projects">Mis proyectos</h2>
+                <p class="section-subtitle" data-es="Construyo productos digitales de punta a punta." data-en="I build digital products end to end.">Construyo productos digitales de punta a punta.</p>
+                <div class="project-filters" id="projectFilters" aria-label="Filtros de proyectos"></div>
+            </div>
 
-        <div class="book-container">
-            <div class="book">
-                <!-- Portada del libro -->
-                <div class="book-cover">
-                    <div class="cover-content">
-                        <div class="cover-title">
-                            <h3>PORTAFOLIO</h3>
-                            <h4>ESTEBAN JARA</h4>
-                        </div>
-                        <div class="cover-decoration">
-                            <div class="decoration-line"></div>
-                            <div class="decoration-circle"></div>
-                        </div>
-                        <div class="cover-year">2024</div>
-                    </div>
-                </div>
-
-                <!-- Páginas del libro - Cargadas dinámicamente desde JSON -->
-                <div class="book-pages">
-                    <!-- Loader mientras se cargan los proyectos -->
-                    <div class="page page-loader active">
-                        <div class="page-content" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;">
-                            <div style="width: 50px; height: 50px; border: 3px solid rgba(166, 255, 77, 0.2); border-top-color: var(--accent-1); border-radius: 50%; animation: spin 1s linear infinite;"></div>
-                            <p style="color: var(--text-secondary); font-size: 14px;">Cargando proyectos...</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Contraportada -->
-                <div class="book-back-cover">
-                    <div class="back-cover-content">
-                        <div class="contact-cta">
-                            <h3>¿Te gusta lo que ves?</h3>
-                            <p>Hablemos de tu próximo proyecto</p>
-                            <a href="#contact" class="cta-button">
-                                <span>Contactame</span>
-                                <i class="fas fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
+            <div class="collage-grid" id="collageGrid">
+                <div class="collage-loader">
+                    <div class="collage-loader-spin" aria-hidden="true"></div>
+                    <span data-es="Cargando proyectos..." data-en="Loading projects...">Cargando proyectos...</span>
                 </div>
             </div>
 
-            <!-- Controles de navegación -->
-            <div class="book-navigation">
-                <button class="nav-btn prev-btn" id="prevPage" disabled>
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-                <div class="navigation-center">
-                    <div class="page-counter">
-                        <span class="current-page">1</span> 
-                        <span class="separator" data-es="de" data-en="of">de</span> 
-                        <span class="total-pages">8</span>
-                    </div>
-                    <div class="page-indicators">
-                        <!-- Los indicadores se generarán dinámicamente -->
-                    </div>
+            <div class="collage-footer">
+                <div class="collage-stats">
+                    <span><strong id="collageCount">—</strong></span>
+                    <span id="collageYears">2022 — 2026</span>
                 </div>
-                <button class="nav-btn next-btn" id="nextPage">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
-            </div>
-
-            <!-- Hint de swipe para móviles -->
-            <div class="swipe-hint">
-                <i class="fas fa-chevron-left"></i>
-                Desliza
-                <i class="fas fa-chevron-right"></i>
-            </div>
-        </div>
-
-        <!-- Botón para ver todos los proyectos -->
-        <div class="view-all-projects">
-            <a href="projects.html" class="view-all-btn" data-es="Ver todos los proyectos" data-en="View all projects">
-                <span>Ver todos los proyectos</span>
-                <i class="fas fa-arrow-right"></i>
-            </a>
-        </div>
-    </section>
-
-    <!-- Timeline Section -->
-    <section class="timeline-section" id="experience" style="padding: 40px 5%;">
-        <div class="timeline-container">
-            <div class="section-header" style="margin-bottom: 24px;">
-                <h2 class="section-title" data-es="Experiencia Profesional" data-en="Professional Experience" style="font-size: 26px; margin-bottom: 4px;">Experiencia Profesional</h2>
-                <p class="section-subtitle" data-es="Mi trayectoria en el desarrollo de software" data-en="My journey in software development" style="font-size: 13px;">Mi trayectoria en el desarrollo de software</p>
-            </div>
-            <div class="timeline">
-                <!-- Digita - Product Lead (oculto temporalmente)
-                <div class="timeline-item" data-aos="fade-up" data-aos-delay="100" style="margin-bottom: 18px;">
-                    <div class="timeline-marker">
-                        <div class="timeline-dot" style="width: 12px; height: 12px;"></div>
-                        <div class="timeline-line"></div>
-                    </div>
-                    <div class="timeline-content" style="padding: 14px; gap: 6px;">
-                        <div class="timeline-badge current" data-es="Actual" data-en="Current" style="padding: 3px 10px; font-size: 10px;">Actual</div>
-                        <div class="timeline-date" data-es="Marzo 2026 - Presente" data-en="March 2026 - Present" style="font-size: 12px; margin-bottom: 4px;">Marzo 2026 - Presente</div>
-                        <h3 class="timeline-title" style="font-size: 18px; margin-bottom: 2px;">Product Lead</h3>
-                        <h4 class="timeline-company" style="font-size: 14px; margin-bottom: 6px;">Digita</h4>
-                        <div class="timeline-description" style="gap: 6px; margin-bottom: 8px;">
-                            <p data-es="Diseño de flujos de usuario y experiencias digitales para plataformas SaaS." data-en="Design of user flows and digital experiences for SaaS platforms." style="font-size: 12px; line-height: 1.45;">Diseño de flujos de usuario y experiencias digitales para plataformas SaaS.</p>
-                            <p data-es="Definición de estructuras de producto y mejora de interfaces web." data-en="Definition of product structures and improvement of web interfaces." style="font-size: 12px; line-height: 1.45;">Definición de estructuras de producto y mejora de interfaces web.</p>
-                            <p data-es="Coordinación con desarrollo para mejorar la usabilidad y consistencia del sistema." data-en="Coordination with development to improve system usability and consistency." style="font-size: 12px; line-height: 1.45;">Coordinación con desarrollo para mejorar la usabilidad y consistencia del sistema.</p>
-                        </div>
-                        <div class="timeline-technologies" style="gap: 5px; margin-bottom: 6px;">
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">Product</span>
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">UX</span>
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">SaaS</span>
-                        </div>
-                        <a href="https://www.digita.com.py/" class="timeline-link" target="_blank" rel="noopener noreferrer" style="padding: 6px 12px; font-size: 11px;">
-                            <i class="fas fa-external-link-alt"></i>
-                            <span data-es="Visitar Sitio Web" data-en="Visit Website">Visitar Sitio Web</span>
-                        </a>
-                    </div>
-                </div>
-                -->
-
-                <!-- Digita - Desarrollador Full-Stack (oculto temporalmente)
-                <div class="timeline-item" data-aos="fade-up" data-aos-delay="200" style="margin-bottom: 18px;">
-                    <div class="timeline-marker">
-                        <div class="timeline-dot" style="width: 12px; height: 12px;"></div>
-                        <div class="timeline-line"></div>
-                    </div>
-                    <div class="timeline-content" style="padding: 14px; gap: 6px;">
-                        <div class="timeline-date" data-es="Oct 2024 - Feb 2025" data-en="Oct 2024 - Feb 2025" style="font-size: 12px; margin-bottom: 4px;">Oct 2024 - Feb 2025</div>
-                        <h3 class="timeline-title" style="font-size: 18px; margin-bottom: 2px;">Desarrollador Full-Stack</h3>
-                        <h4 class="timeline-company" style="font-size: 14px; margin-bottom: 6px;">Digita</h4>
-                        <div class="timeline-description" style="gap: 6px; margin-bottom: 8px;">
-                            <p data-es="Desarrollo y mantenimiento de funcionalidades frontend y backend para aplicaciones web." data-en="Development and maintenance of frontend and backend features for web applications." style="font-size: 12px; line-height: 1.45;">Desarrollo y mantenimiento de funcionalidades frontend y backend para aplicaciones web.</p>
-                            <p data-es="Implementación de interfaces de usuario utilizando React, priorizando claridad de interacción y usabilidad." data-en="Implementation of user interfaces using React, prioritizing interaction clarity and usability." style="font-size: 12px; line-height: 1.45;">Implementación de interfaces de usuario utilizando React, priorizando claridad de interacción y usabilidad.</p>
-                            <p data-es="Optimización de flujos de usuario y rendimiento de la plataforma." data-en="Optimization of user flows and platform performance." style="font-size: 12px; line-height: 1.45;">Optimización de flujos de usuario y rendimiento de la plataforma.</p>
-                        </div>
-                        <div class="timeline-technologies" style="gap: 5px; margin-bottom: 6px;">
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">React</span>
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">JavaScript</span>
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">Full-Stack</span>
-                        </div>
-                        <a href="https://www.digita.com.py/" class="timeline-link" target="_blank" rel="noopener noreferrer" style="padding: 6px 12px; font-size: 11px;">
-                            <i class="fas fa-external-link-alt"></i>
-                            <span data-es="Visitar Sitio Web" data-en="Visit Website">Visitar Sitio Web</span>
-                        </a>
-                    </div>
-                </div>
-                -->
-
-                <div class="timeline-item" data-aos="fade-up" data-aos-delay="250" style="margin-bottom: 18px;">
-                    <div class="timeline-marker">
-                        <div class="timeline-dot" style="width: 12px; height: 12px;"></div>
-                        <div class="timeline-line"></div>
-                    </div>
-                    <div class="timeline-content" style="padding: 14px; gap: 6px;">
-                        <div class="timeline-date" data-es="Ene - May 2025" data-en="Jan - May 2025" style="font-size: 12px; margin-bottom: 4px;">Ene - May 2025</div>
-                        <h3 class="timeline-title" style="font-size: 18px; margin-bottom: 2px;">Frontend Developer</h3>
-                        <h4 class="timeline-company" style="font-size: 14px; margin-bottom: 6px;">CABAL PARAGUAY LTDA</h4>
-                        <div class="timeline-description" style="gap: 6px; margin-bottom: 8px;">
-                            <p data-es="Mantenimiento y monitoreo de sistemas internos utilizados en procesos operativos y financieros." data-en="Maintenance and monitoring of internal systems used in operational and financial processes." style="font-size: 12px; line-height: 1.45;">Mantenimiento y monitoreo de sistemas internos utilizados en procesos operativos y financieros.</p>
-                            <p data-es="Procesamiento y validación de datos dentro de aplicaciones web y herramientas internas." data-en="Processing and validation of data within web applications and internal tools." style="font-size: 12px; line-height: 1.45;">Procesamiento y validación de datos dentro de aplicaciones web y herramientas internas.</p>
-                            <p data-es="Identificación y resolución de inconsistencias en registros y reportes del sistema." data-en="Identification and resolution of inconsistencies in system records and reports." style="font-size: 12px; line-height: 1.45;">Identificación y resolución de inconsistencias en registros y reportes del sistema.</p>
-                        </div>
-                        <div class="timeline-technologies" style="gap: 5px; margin-bottom: 6px;">
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">React</span>
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">TypeScript</span>
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">JavaScript</span>
-                        </div>
-                        <a href="https://www.cabal.coop.py/" class="timeline-link" target="_blank" rel="noopener noreferrer" style="padding: 6px 12px; font-size: 11px;">
-                            <i class="fas fa-external-link-alt"></i>
-                            <span data-es="Visitar Sitio Web" data-en="Visit Website">Visitar Sitio Web</span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="timeline-item" data-aos="fade-up" data-aos-delay="300">
-                    <div class="timeline-marker">
-                        <div class="timeline-dot" style="width: 12px; height: 12px;"></div>
-                    </div>
-                    <div class="timeline-content" style="padding: 14px; gap: 6px;">
-                        <div class="timeline-badge program" style="padding: 3px 10px; font-size: 10px;">Work & Travel</div>
-                        <div class="timeline-date" style="font-size: 12px; margin-bottom: 4px;">2023 - 2024</div>
-                        <h3 class="timeline-title" style="font-size: 18px; margin-bottom: 2px;">J1 W&T</h3>
-                        <h4 class="timeline-company" style="font-size: 14px; margin-bottom: 6px;">Hyatt Regency Lake Tahoe - Reno, NV</h4>
-                        <div class="timeline-description" style="gap: 6px; margin-bottom: 8px;">
-                            <p data-es="Trabajé en el área de Food & Beverage durante el programa Work and Travel, rotando y realizando tareas básicas de soporte." data-en="I worked in the Food & Beverage area during the Work and Travel program, rotating and performing basic support tasks." style="font-size: 12px; line-height: 1.45;">Trabajé en el área de Food & Beverage durante el programa Work and Travel, rotando y realizando tareas básicas de soporte.</p>
-                        </div>
-                        <div class="timeline-technologies" style="gap: 6px;">
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">Food & Beverage</span>
-                        </div>
-                    </div>
-                </div>
+                <a href="projects.html" class="collage-all" data-es="Ver todos →" data-en="View all →">Ver todos →</a>
             </div>
         </div>
     </section>
 
-    <!-- Volunteer Section -->
-    <section class="timeline-section" id="volunteer" style="padding: 40px 5%;">
+    <!-- Experience -->
+    <section class="timeline-section" id="experience">
         <div class="timeline-container">
-            <div class="section-header" style="margin-bottom: 24px;">
-                <h2 class="section-title" data-es="Trabajo Voluntario" data-en="Volunteer Work" style="font-size: 26px; margin-bottom: 4px;">Trabajo Voluntario</h2>
-                <p class="section-subtitle" data-es="Mi contribución a la comunidad y causas sociales" data-en="My contribution to the community and social causes" style="font-size: 13px;">Mi contribución a la comunidad y causas sociales</p>
+            <div class="section-header">
+                <h2 class="section-title" data-es="Experiencia Profesional" data-en="Professional Experience">Experiencia Profesional</h2>
+                <p class="section-subtitle" data-es="Un recorrido compacto por productos, equipos y lugares." data-en="A compact journey through products, teams, and places.">Un recorrido compacto por productos, equipos y lugares.</p>
             </div>
-            <div class="timeline">
-
-
-
-
-
-                
-                <!-- Nuevo voluntariado: Comilona Teleton - Junio 2024 -->
-                <div class="timeline-item" data-aos="fade-up" data-aos-delay="100" style="margin-bottom: 18px;">
-                    <div class="timeline-marker">
-                        <div class="timeline-dot" style="width: 12px; height: 12px;"></div>
-                        <div class="timeline-line"></div>
+            <div class="experience-list">
+                <article class="experience-row reveal-on-scroll">
+                    <div class="experience-year" data-es="Ene — May 2025" data-en="Jan — May 2025">Ene — May 2025</div>
+                    <div class="experience-main">
+                        <h3 class="experience-role">Frontend Developer</h3>
+                        <h4 class="experience-company">Cabal Paraguay LTDA</h4>
+                        <p class="experience-desc" data-es="Mantenimiento y monitoreo de sistemas internos, validación de datos y resolución de inconsistencias en reportes operativos y financieros." data-en="Maintenance and monitoring of internal systems, data validation, and resolving inconsistencies in operational and financial reports.">Mantenimiento y monitoreo de sistemas internos, validación de datos y resolución de inconsistencias en reportes operativos y financieros.</p>
                     </div>
-                    <div class="timeline-content" style="padding: 14px; gap: 6px;">
-                        <div class="timeline-badge volunteer" data-es="Voluntariado" data-en="Volunteer" style="padding: 3px 10px; font-size: 10px;">Voluntariado</div>
-                        <div class="timeline-date" data-es="Junio 2024" data-en="Jun 2024" style="font-size: 12px; margin-bottom: 4px;">Junio 2024</div>
-                        <h3 class="timeline-title" style="font-size: 18px; margin-bottom: 2px;">Comilona Teleton</h3>
-                        <h4 class="timeline-company" style="font-size: 14px; margin-bottom: 6px;">La Comilona - Teleton</h4>
-                        <div class="timeline-description" style="gap: 8px; margin-bottom: 12px; display:flex; flex-direction:column;">
-                            <img src="static/images/heropic2.png" alt="Comilona Teleton Junio 2024" style="width:100%; max-width:480px; border-radius:8px; margin-bottom:10px;"/>
-                            <p data-es="Participé en la Comilona Teleton, un evento de recaudación de fondos para la rehabilitación de niños y adolescentes en Paraguay" data-en="Participated in the Comilona Teleton, a fundraising event for the rehabilitation of children and adolescents in Paraguay" style="font-size: 12px; line-height: 1.45;">Participé en la Comilona Teleton, un evento de recaudación de fondos para la rehabilitación de niños y adolescentes en Paraguay</p>
+                    <div class="experience-side">
+                        <div class="experience-tags">
+                            <span class="tech-pill">React</span>
+                            <span class="tech-pill">TypeScript</span>
+                            <span class="tech-pill">JavaScript</span>
                         </div>
-                        <div class="timeline-technologies" style="gap: 5px; margin-bottom: 6px;">
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">Eventos</span>
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">Recaudación</span>
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">Comunicación</span>
-                        </div>
-                        <a href="https://www.instagram.com/lacomilonapy/" class="timeline-link" target="_blank" rel="noopener noreferrer" style="padding: 6px 12px; font-size: 11px;">
-                            <i class="fas fa-external-link-alt"></i>
-                            <span data-es="Ver en Instagram" data-en="View on Instagram">Ver en Instagram</span>
+                        <a href="https://www.cabal.coop.py/" class="experience-link" target="_blank" rel="noopener noreferrer">
+                            <span data-es="Ver empresa" data-en="View company">Ver empresa</span>
                         </a>
                     </div>
-                </div>
+                </article>
 
-                <!-- Nuevo voluntariado: Feria de Movilidad - MOBE Politécnica -->
-                <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
-                    <div class="timeline-marker">
-                        <div class="timeline-dot" style="width: 12px; height: 12px;"></div>
-                        <div class="timeline-line"></div>
+                <article class="experience-row reveal-on-scroll">
+                    <div class="experience-year">2023 — 2024</div>
+                    <div class="experience-main">
+                        <h3 class="experience-role">Hospitality Team Member — Work &amp; Travel USA</h3>
+                        <h4 class="experience-company">Hyatt Regency Lake Tahoe — Reno, NV</h4>
+                        <p class="experience-desc" data-es="Food &amp; Beverage en programa Work and Travel: rotación y soporte en un hotel de alto estándar en Lake Tahoe." data-en="Food &amp; Beverage during Work and Travel: rotating support roles in a high-standard Lake Tahoe hotel.">Food &amp; Beverage en programa Work and Travel: rotación y soporte en un hotel de alto estándar en Lake Tahoe.</p>
                     </div>
-                    <div class="timeline-content" style="padding: 14px; gap: 6px;">
-                        <div class="timeline-badge volunteer" data-es="Voluntariado" data-en="Volunteer" style="padding: 3px 10px; font-size: 10px;">Voluntariado</div>
-                        <div class="timeline-date" data-es="2023" data-en="2023" style="font-size: 12px; margin-bottom: 4px;">2023</div>
-                        <h3 class="timeline-title" style="font-size: 18px; margin-bottom: 2px;">Feria de Movilidad - FACULTAD POLITÉCNICA</h3>
-                        <h4 class="timeline-company" style="font-size: 14px; margin-bottom: 6px;">MOBE - Politécnica</h4>
-                        <div class="timeline-description" style="gap: 8px; margin-bottom: 12px; display:flex; flex-direction:column;">
-                            <img src="static/images/heropic3.jpg" alt="Feria de Movilidad MOBE Politécnica" style="width:100%; max-width:480px; border-radius:8px; margin-bottom:10px;"/>
-                            <p data-es="Colaboré en la organización de la feria de movilidad en la Facultad Politécnica, promoviendo opciones de transporte sustentable y la educación vial entre estudiantes" data-en="Collaborated in organizing the mobility fair at the Polytechnic Faculty, promoting sustainable transport options and road safety education among students" style="font-size: 12px; line-height: 1.45;">Colaboré en la organización de la feria de movilidad en la Facultad Politécnica, promoviendo opciones de transporte sustentable y la educación vial entre estudiantes.</p>
+                    <div class="experience-side">
+                        <div class="experience-tags">
+                            <span class="tech-pill">Food &amp; Beverage</span>
+                            <span class="tech-pill">Hospitality</span>
+                            <span class="tech-pill">English</span>
                         </div>
-                        <div class="timeline-technologies" style="gap: 5px; margin-bottom: 6px;">
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">Movilidad</span>
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">Sostenibilidad</span>
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">Educación</span>
-                        </div>
-                        <a href="https://www.instagram.com/mobepoli/" class="timeline-link" target="_blank" rel="noopener noreferrer" style="padding: 6px 12px; font-size: 11px;">
-                            <i class="fas fa-external-link-alt"></i>
-                            <span data-es="Ver en Instagram" data-en="View on Instagram">Ver en Instagram</span>
-                        </a>
                     </div>
-                </div>
+                </article>
             </div>
         </div>
     </section>
 
-    <!-- Certifications Section -->
-    <section class="timeline-section" id="certifications" style="padding: 40px 5%;">
+    <!-- Volunteer -->
+    <section class="timeline-section" id="volunteer">
         <div class="timeline-container">
-            <div class="section-header" style="margin-bottom: 24px;">
-                <h2 class="section-title" data-es="Certificaciones" data-en="Certifications" style="font-size: 26px; margin-bottom: 4px;">CERTIFICACIONES</h2>
-                <p class="section-subtitle" data-es="Mis certificaciones y cursos completados" data-en="My certifications and completed courses" style="font-size: 13px;">Mis certificaciones y cursos completados</p>
+            <div class="section-header">
+                <h2 class="section-title" data-es="Trabajo Voluntario" data-en="Volunteer Work">Trabajo Voluntario</h2>
+                <p class="section-subtitle" data-es="Tiempo puesto en causas que me importan." data-en="Time given to causes that matter to me.">Tiempo puesto en causas que me importan.</p>
             </div>
-            <div class="timeline">
-                <div class="timeline-item" data-aos="fade-up" data-aos-delay="100" style="margin-bottom: 18px;">
-                    <div class="timeline-marker">
-                        <div class="timeline-dot" style="width: 12px; height: 12px;"></div>
-                        <div class="timeline-line"></div>
+            <div class="volunteer-grid">
+                <a class="volunteer-card reveal-on-scroll" href="https://www.instagram.com/lacomilonapy/" target="_blank" rel="noopener noreferrer">
+                    <div class="volunteer-card-media">
+                        <img src="static/images/heropic2.png" alt="Comilona Teleton" loading="lazy">
                     </div>
-                    <div class="timeline-content" style="padding: 14px; gap: 6px;">
-                        <div class="timeline-badge" style="background: linear-gradient(45deg, var(--accent-1), var(--accent-2)); padding: 4px 12px; font-size: 11px;">Certificación</div>
-                        <div class="timeline-date" style="font-size: 12px; margin-bottom: 4px;">2024</div>
-                        <h3 class="timeline-title" style="font-size: 18px; margin-bottom: 2px;">Google UX Design</h3>
-                        <h4 class="timeline-company" style="font-size: 14px; margin-bottom: 6px;">Google Career Certificates</h4>
-                        <div class="timeline-description" style="gap: 6px; margin-bottom: 8px;">
-                            <p data-es="Certificación profesional en diseño de experiencia de usuario de Google, cubriendo principios de UX, investigación de usuarios, wireframing, prototipado y diseño de interfaces." data-en="Professional certification in user experience design from Google, covering UX principles, user research, wireframing, prototyping, and interface design." style="font-size: 12px; line-height: 1.45;">Certificación profesional en diseño de experiencia de usuario de Google, cubriendo principios de UX, investigación de usuarios, wireframing, prototipado y diseño de interfaces.</p>
-                        </div>
-                        <div class="timeline-links" style="margin-bottom: 6px;">
-                            <a href="https://www.coursera.org/account/accomplishments/specialization/CXNR5SHXIY51" target="_blank" class="cert-link" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: rgba(255, 107, 53, 0.1); border: 1px solid rgba(255, 107, 53, 0.3); border-radius: 20px; color: var(--accent-1); text-decoration: none; font-size: 12px; font-weight: 500; transition: all 0.3s ease;">
-                                <i class="fas fa-external-link-alt" style="font-size: 10px;"></i>
-                                Mostrar credencial
-                            </a>
-                        </div>
-                        <div class="timeline-technologies" style="gap: 5px; margin-bottom: 6px;">
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">UX Design</span>
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">User Research</span>
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">Prototyping</span>
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">Figma</span>
-                        </div>
+                    <div class="volunteer-card-body">
+                        <span class="volunteer-card-meta" data-es="Junio 2024" data-en="June 2024">Junio 2024</span>
+                        <h3 class="volunteer-card-title">Comilona Teleton</h3>
+                        <p class="volunteer-card-org">La Comilona — Teleton</p>
+                        <p class="volunteer-card-desc" data-es="Evento de recaudación de fondos para rehabilitación de niños y adolescentes en Paraguay." data-en="Fundraising event supporting rehabilitation for children and teens in Paraguay.">Evento de recaudación de fondos para rehabilitación de niños y adolescentes en Paraguay.</p>
                     </div>
-                </div>
+                </a>
 
-                <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
-                    <div class="timeline-marker">
-                        <div class="timeline-dot" style="width: 12px; height: 12px;"></div>
+                <a class="volunteer-card reveal-on-scroll" href="https://www.instagram.com/mobepoli/" target="_blank" rel="noopener noreferrer">
+                    <div class="volunteer-card-media">
+                        <img src="static/images/heropic3.jpg" alt="Feria de Movilidad MOBE" loading="lazy">
                     </div>
-                    <div class="timeline-content" style="padding: 14px; gap: 6px;">
-                        <div class="timeline-badge" style="background: linear-gradient(45deg, var(--accent-3), var(--accent-4)); padding: 4px 12px; font-size: 11px;">Certificación</div>
-                        <div class="timeline-date" style="font-size: 12px; margin-bottom: 4px;">2025</div>
-                        <h3 class="timeline-title" style="font-size: 18px; margin-bottom: 2px;">The Complete 2025 Web Development Bootcamp</h3>
-                        <h4 class="timeline-company" style="font-size: 14px; margin-bottom: 6px;">Udemy - Dr. Angela Yu</h4>
-                        <div class="timeline-description" style="gap: 6px; margin-bottom: 8px;">
-                            <p data-es="Bootcamp completo de desarrollo web que cubre HTML, CSS, JavaScript, Node.js, React, MongoDB y más. Incluye proyectos prácticos y deployment." data-en="Complete web development bootcamp covering HTML, CSS, JavaScript, Node.js, React, MongoDB and more. Includes practical projects and deployment." style="font-size: 12px; line-height: 1.45;">Bootcamp completo de desarrollo web que cubre HTML, CSS, JavaScript, Node.js, React, MongoDB y más. Incluye proyectos prácticos y deployment.</p>
-                        </div>
-                        <div class="timeline-links" style="margin-bottom: 6px;">
-                            <a href="https://www.udemy.com/certificate/UC-e5d5a854-d3f0-4dba-8544-fb19a3845a02/" target="_blank" class="cert-link" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: rgba(0, 212, 170, 0.1); border: 1px solid rgba(0, 212, 170, 0.3); border-radius: 20px; color: var(--accent-3); text-decoration: none; font-size: 12px; font-weight: 500; transition: all 0.3s ease;">
-                                <i class="fas fa-external-link-alt" style="font-size: 10px;"></i>
-                                Mostrar credencial
-                            </a>
-                        </div>
-                        <div class="timeline-technologies" style="gap: 5px; margin-bottom: 6px;">
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">HTML</span>
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">CSS</span>
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">JavaScript</span>
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">React</span>
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">Node.js</span>
-                        </div>
+                    <div class="volunteer-card-body">
+                        <span class="volunteer-card-meta">2023</span>
+                        <h3 class="volunteer-card-title">Feria de Movilidad</h3>
+                        <p class="volunteer-card-org">MOBE — Facultad Politécnica</p>
+                        <p class="volunteer-card-desc" data-es="Organización de feria universitaria sobre transporte sustentable y educación vial." data-en="University fair focused on sustainable transport and road-safety education.">Organización de feria universitaria sobre transporte sustentable y educación vial.</p>
                     </div>
-                </div>
+                </a>
+            </div>
+        </div>
+    </section>
 
-                <div class="timeline-item" data-aos="fade-up" data-aos-delay="300">
-                    <div class="timeline-marker">
-                        <div class="timeline-dot" style="width: 12px; height: 12px;"></div>
+    <!-- Certifications -->
+    <section class="timeline-section" id="certifications">
+        <div class="timeline-container">
+            <div class="section-header">
+                <h2 class="section-title" data-es="Certificaciones" data-en="Certifications">Certificaciones</h2>
+                <p class="section-subtitle" data-es="Credenciales que respaldan cómo construyo." data-en="Credentials behind how I build.">Credenciales que respaldan cómo construyo.</p>
+            </div>
+            <div class="cert-grid">
+                <a class="cert-card reveal-on-scroll" href="https://www.coursera.org/account/accomplishments/specialization/CXNR5SHXIY51" target="_blank" rel="noopener noreferrer">
+                    <div class="cert-card-media">
+                        <img src="static/images/uxuigoogle.jpeg" alt="Google UX Design" loading="lazy">
                     </div>
-                    <div class="timeline-content" style="padding: 14px; gap: 6px;">
-                        <div class="timeline-badge" style="background: linear-gradient(45deg, var(--accent-2), var(--accent-3)); padding: 4px 12px; font-size: 11px;">Certificación</div>
-                        <div class="timeline-date" style="font-size: 12px; margin-bottom: 4px;">2024</div>
-                        <h3 class="timeline-title" style="font-size: 18px; margin-bottom: 2px;">EF SET English Certificate</h3>
-                        <h4 class="timeline-company" style="font-size: 14px; margin-bottom: 6px;">EF Education First</h4>
-                        <div class="timeline-description" style="gap: 6px; margin-bottom: 8px;">
-                            <p data-es="Certificado de inglés EF SET con puntuación de 68/100, nivel C1 Advanced. Demuestra competencia avanzada en comprensión y expresión oral y escrita." data-en="EF SET English Certificate with a score of 68/100, C1 Advanced level. Demonstrates advanced proficiency in listening and reading comprehension, as well as oral and written expression." style="font-size: 12px; line-height: 1.45;">Certificado de inglés EF SET con puntuación de 68/100, nivel C1 Advanced. Demuestra competencia avanzada en comprensión y expresión oral y escrita.</p>
-                        </div>
-                        <div class="timeline-links" style="margin-bottom: 6px;">
-                            <a href="https://cert.efset.org/en/DeYhMf" target="_blank" class="cert-link" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: rgba(185, 66, 245, 0.1); border: 1px solid rgba(185, 66, 245, 0.3); border-radius: 20px; color: var(--accent-4); text-decoration: none; font-size: 12px; font-weight: 500; transition: all 0.3s ease;">
-                                <i class="fas fa-external-link-alt" style="font-size: 10px;"></i>
-                                Mostrar credencial
-                            </a>
-                        </div>
-                        <div class="timeline-technologies" style="gap: 5px; margin-bottom: 6px;">
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">English</span>
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">C1 Advanced</span>
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">EF SET</span>
-                        </div>
+                    <div class="cert-card-body">
+                        <span class="cert-card-year">2024</span>
+                        <h3 class="cert-card-title">Google UX Design</h3>
+                        <p class="cert-card-org">Google Career Certificates</p>
                     </div>
-                </div>
+                </a>
 
-                <div class="timeline-item" data-aos="fade-up" data-aos-delay="400">
-                    <div class="timeline-marker">
-                        <div class="timeline-dot" style="width: 12px; height: 12px;"></div>
+                <a class="cert-card reveal-on-scroll" href="https://www.udemy.com/certificate/UC-e5d5a854-d3f0-4dba-8544-fb19a3845a02/" target="_blank" rel="noopener noreferrer">
+                    <div class="cert-card-media">
+                        <img src="static/images/udemy.jpg" alt="Web Development Bootcamp" loading="lazy">
                     </div>
-                    <div class="timeline-content" style="padding: 14px; gap: 6px;">
-                        <div class="timeline-badge" style="background: linear-gradient(45deg, var(--accent-1), var(--accent-3)); padding: 4px 12px; font-size: 11px;">Certificación</div>
-                        <div class="timeline-date" style="font-size: 12px; margin-bottom: 4px;">2025</div>
-                        <h3 class="timeline-title" style="font-size: 18px; margin-bottom: 2px;">Programming Foundations with JavaScript, HTML and CSS</h3>
-                        <h4 class="timeline-company" style="font-size: 14px; margin-bottom: 6px;">Duke University</h4>
-                        <div class="timeline-description" style="gap: 6px; margin-bottom: 8px;">
-                            <p data-es="Curso de fundamentos de programación web de Duke University en Coursera. Cubre los conceptos básicos de JavaScript, HTML y CSS para el desarrollo de aplicaciones web interactivas." data-en="Programming foundations course from Duke University on Coursera. Covers the basics of JavaScript, HTML and CSS for developing interactive web applications." style="font-size: 12px; line-height: 1.45;">Curso de fundamentos de programación web de Duke University en Coursera. Cubre los conceptos básicos de JavaScript, HTML y CSS para el desarrollo de aplicaciones web interactivas.</p>
-                        </div>
-                        <div class="timeline-links" style="margin-bottom: 6px;">
-                            <a href="https://coursera.org/share/d88fcf8441cb02612ff804c0aa934d82" target="_blank" class="cert-link" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: rgba(164, 255, 77, 0.1); border: 1px solid rgba(164, 255, 77, 0.3); border-radius: 20px; color: #A6FF4D; text-decoration: none; font-size: 12px; font-weight: 500; transition: all 0.3s ease;">
-                                <i class="fas fa-external-link-alt" style="font-size: 10px;"></i>
-                                Mostrar credencial
-                            </a>
-                        </div>
-                        <div class="timeline-technologies" style="gap: 5px; margin-bottom: 6px;">
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">JavaScript</span>
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">HTML</span>
-                            <span class="tech-pill" style="padding: 3px 8px; font-size: 10px;">CSS</span>
-                        </div>
+                    <div class="cert-card-body">
+                        <span class="cert-card-year">2025</span>
+                        <h3 class="cert-card-title">Web Dev Bootcamp</h3>
+                        <p class="cert-card-org">Udemy — Angela Yu</p>
                     </div>
-                </div>
+                </a>
+
+                <a class="cert-card reveal-on-scroll" href="https://cert.efset.org/en/DeYhMf" target="_blank" rel="noopener noreferrer">
+                    <div class="cert-card-media">
+                        <img src="static/images/ef.png" alt="EF SET English" loading="lazy">
+                    </div>
+                    <div class="cert-card-body">
+                        <span class="cert-card-year">2024</span>
+                        <h3 class="cert-card-title">EF SET C1</h3>
+                        <p class="cert-card-org">EF Education First</p>
+                    </div>
+                </a>
+
+                <a class="cert-card reveal-on-scroll" href="https://coursera.org/share/d88fcf8441cb02612ff804c0aa934d82" target="_blank" rel="noopener noreferrer">
+                    <div class="cert-card-media">
+                        <img src="static/images/programming-foundations.png" alt="Programming Foundations Duke" loading="lazy">
+                    </div>
+                    <div class="cert-card-body">
+                        <span class="cert-card-year">2025</span>
+                        <h3 class="cert-card-title">Programming Foundations</h3>
+                        <p class="cert-card-org">Duke University</p>
+                    </div>
+                </a>
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
     <section class="contact" id="contact">
-        <div class="section-header">
-            <h2 class="section-title" data-es="TRABAJEMOS JUNTOS" data-en="LET'S WORK TOGETHER">TRABAJEMOS JUNTOS</h2>
-            <p data-es="Listo para dar vida a tus ideas" data-en="Ready to bring your ideas to life">Listo para dar vida a tus ideas</p>
-        </div>
-        <div class="contact-content">
-            <div class="contact-form-section">
-                <h3 style="color: var(--accent-1);" data-es="Envíame un mensaje" data-en="Send me a message">Envíame un mensaje</h3>
+        <div class="contact-wrap">
+            <div class="contact-pitch">
+                <p class="contact-status">
+                    <span class="contact-status-dot" aria-hidden="true"></span>
+                    <span data-es="Disponible para nuevos proyectos" data-en="Available for new projects">Disponible para nuevos proyectos</span>
+                </p>
+                <h2 class="contact-title" data-es="Construyamos algo juntos" data-en="Let's build something together">Construyamos algo juntos</h2>
+                <p class="contact-lead" data-es="¿Tenés una idea, un proyecto en marcha o una oportunidad de colaboración? Contame un poco y te responderé lo antes posible." data-en="Got an idea, a project in progress, or a collaboration opportunity? Tell me a bit and I'll get back to you soon.">¿Tenés una idea, un proyecto en marcha o una oportunidad de colaboración? Contame un poco y te responderé lo antes posible.</p>
+                <a class="contact-whatsapp" href="https://wa.me/595971528690" target="_blank" rel="noopener noreferrer">
+                    <span data-es="Hablemos por WhatsApp" data-en="Chat on WhatsApp">Hablemos por WhatsApp</span>
+                </a>
+                <div class="contact-links">
+                    <a href="mailto:ejara176@gmail.com">ejara176@gmail.com</a>
+                    <span class="contact-links-sep" aria-hidden="true">·</span>
+                    <a href="https://www.linkedin.com/in/estebanjaran/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <span class="contact-links-sep" aria-hidden="true">·</span>
+                    <a href="https://github.com/stiv89" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+            </div>
+
+            <div class="contact-form-panel">
                 <form class="contact-form" action="#" method="POST">
                     <div class="form-row">
                         <div class="form-group">
-                            <input type="text" class="form-input" data-placeholder-es="Tu Nombre" data-placeholder-en="Your Name" placeholder="Tu Nombre" name="name" required>
+                            <label class="form-label" for="contact-name" data-es="Nombre" data-en="Name">Nombre</label>
+                            <input id="contact-name" type="text" class="form-input" name="name" autocomplete="name" required data-placeholder-es="Tu nombre" data-placeholder-en="Your name" placeholder="Tu nombre">
                         </div>
                         <div class="form-group">
-                            <input type="email" class="form-input" data-placeholder-es="Tu Email" data-placeholder-en="Your Email" placeholder="Tu Email" name="email" required>
+                            <label class="form-label" for="contact-email" data-es="Correo" data-en="Email">Correo</label>
+                            <input id="contact-email" type="email" class="form-input" name="email" autocomplete="email" required data-placeholder-es="tu@email.com" data-placeholder-en="you@email.com" placeholder="tu@email.com">
                         </div>
                     </div>
                     <div class="form-group">
-                        <input type="text" class="form-input" data-placeholder-es="Asunto del Proyecto" data-placeholder-en="Project Subject" placeholder="Asunto del Proyecto" name="subject" required>
+                        <label class="form-label" for="contact-message" data-es="¿En qué puedo ayudarte?" data-en="How can I help?">¿En qué puedo ayudarte?</label>
+                        <textarea id="contact-message" class="form-input form-textarea" name="message" rows="4" required data-placeholder-es="Contame sobre tu proyecto..." data-placeholder-en="Tell me about your project..." placeholder="Contame sobre tu proyecto..."></textarea>
                     </div>
-                    <div class="form-group">
-                        <textarea class="form-input form-textarea" data-placeholder-es="Cuéntame sobre tu proyecto..." data-placeholder-en="Tell me about your project..." placeholder="Cuéntame sobre tu proyecto..." name="message" rows="3" required></textarea>
-                    </div>
-                    <button type="submit" class="btn-primary form-submit" data-es="Enviar Mensaje" data-en="Send Message">
-                        <span>Enviar Mensaje</span>
-                        <i class="fas fa-paper-plane"></i>
+                    <button type="submit" class="contact-submit">
+                        <span data-es="Enviar mensaje" data-en="Send message">Enviar mensaje</span>
                     </button>
                 </form>
-            </div>
-            <div class="contact-info-section">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h4>Email</h4>
-                            <a href="mailto:ejara176@gmail.com">ejara176@gmail.com</a>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fab fa-linkedin"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h4>LinkedIn</h4>
-                            <a href="https://www.linkedin.com/in/estebanjaran/" target="_blank">linkedin.com/in/estebanjaran</a>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fab fa-github"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h4>GitHub</h4>
-                            <a href="https://github.com/stiv89" target="_blank">github.com/stiv89</a>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fab fa-whatsapp"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h4>WhatsApp</h4>
-                            <a href="https://wa.me/595981234567" target="_blank">+595 971 528690</a>
-                        </div>
-                    </div>
-                </div>
-                <!--
-                <div class="availability">
-                    <div class="status-indicator">
-                        <div class="status-dot"></div>
-                        <span data-es="Disponible para proyectos freelance" data-en="Available for freelance projects">Disponible para proyectos freelance</span>
-                    </div>
-                    <p data-es="Actualmente aceptando nuevas oportunidades para Q2 2026" data-en="Currently accepting new opportunities for Q2 2026">Actualmente aceptando nuevas oportunidades para Q2 2026</p>
-                </div>
-                -->
             </div>
         </div>
     </section>
 
 
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-text" data-es="© 2024 Esteban Jara. Todos los derechos reservados." data-en="© 2025 Esteban Jara. All rights reserved.">
-                © 2025 Esteban Jara.  Todos los derechos reservados.
-            </div>
-            <div class="footer-social">
-                <a href="https://www.linkedin.com/in/estebanjaran/" target="_blank"><i class="fab fa-linkedin"></i></a>
-                <a href="https://github.com/stiv89" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="https://www.instagram.com/manu.noceda/" target="_blank"><i class="fab fa-instagram"></i></a>
-            </div>
-        </div>
-    </footer>
+    <div id="footer-partial"></div>
 
+    <script src="static/js/load-partials.js"></script>
+    <script src="static/js/translations.js"></script>
     <script>
         // Optimized image loading for hero images
         document.addEventListener('DOMContentLoaded', function() {
-            // Load hero images with fade-in effect
             const heroImages = document.querySelectorAll('.hero-img, .hero-img-small');
-            
             heroImages.forEach(img => {
                 if (img.complete) {
                     img.classList.remove('loading');
@@ -5926,7 +5334,6 @@ a, button, .project-card, .tech-tag {
                         this.classList.remove('loading');
                         this.classList.add('loaded');
                     });
-                    
                     img.addEventListener('error', function() {
                         console.warn('Failed to load image:', this.src);
                         this.classList.remove('loading');
@@ -5935,106 +5342,60 @@ a, button, .project-card, .tech-tag {
             });
         });
 
-        // Navigation scroll effect - Glass Mac style
-        window.addEventListener('scroll', function() {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
+        // Navigation scroll effect + active section (after header partial loads)
+        function setupNavBehavior() {
+            window.addEventListener('scroll', function() {
+                const navbar = document.getElementById('navbar');
+                if (!navbar) return;
+                navbar.classList.toggle('scrolled', window.scrollY > 50);
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href') || '';
+                    if (!href.startsWith('#')) return;
+                    e.preventDefault();
+                    const targetSection = document.querySelector(href);
+                    if (!targetSection) return;
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                    document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            window.addEventListener('scroll', function() {
+                const sections = document.querySelectorAll('section[id]');
+                const navLinks = document.querySelectorAll('.nav-links a');
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 150;
+                    if (window.scrollY >= sectionTop && window.scrollY < sectionTop + section.offsetHeight) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        }
 
         // Video autoplay on hover for project cards
         document.querySelectorAll('.project-card').forEach(card => {
             const video = card.querySelector('.project-video');
-            
+            if (!video) return;
             card.addEventListener('mouseenter', () => {
                 video.currentTime = 0;
                 video.play();
             });
-            
             card.addEventListener('mouseleave', () => {
                 video.pause();
                 video.currentTime = 0;
-            });
-        });
-
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                
-                // Handle navigation to other pages
-                if (targetId === '#about') {
-                    window.location.href = 'about.html';
-                    return;
-                }
-                
-                const targetSection = document.querySelector(targetId);
-                
-                if (targetSection) {
-                    const offsetTop = targetSection.offsetTop - 100;
-                    
-                    window.scrollTo({
-                        top: offsetTop,
-                        behavior: 'smooth'
-                    });
-                    
-                    // Update active link
-                    document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
-                    this.classList.add('active');
-                }
-            });
-        });
-
-        // Update active nav link on scroll
-        window.addEventListener('scroll', function() {
-            const sections = document.querySelectorAll('section[id]');
-            const navLinks = document.querySelectorAll('.nav-links a');
-            
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop - 150;
-                const sectionHeight = section.offsetHeight;
-                
-                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
-                    current = section.getAttribute('id');
-                }
-            });
-            
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === '#' + current) {
-                    link.classList.add('active');
-                }
-            });
-        });
-
-        // Project card click functionality
-        document.querySelectorAll('.project-card').forEach((card, index) => {
-            card.addEventListener('click', function() {
-                // Redirect to experience page with project parameter
-                window.location.href = `experience.html?project_id=${index + 1}`;
-            });
-        });
-
-        // Make project buttons functional
-        document.querySelectorAll('.project-btn').forEach((btn, index) => {
-            btn.addEventListener('click', function(e) {
-                e.stopPropagation(); // Prevent card click
-                window.location.href = `experience.html?project_id=${index + 1}`;
-            });
-        });
-
-        // External links functionality
-        document.querySelectorAll('.social-links a, .contact-details a').forEach(link => {
-            link.addEventListener('click', function(e) {
-                if (this.href && this.href !== '#') {
-                    return true;
-                }
             });
         });
 
@@ -6048,10 +5409,8 @@ a, button, .project-card, .tech-tag {
             });
         });
 
-        // Timeline scroll animations
         function initTimelineAnimations() {
-            const timelineItems = document.querySelectorAll('.timeline-item');
-            
+            const timelineItems = document.querySelectorAll('.reveal-on-scroll, .timeline-item');
             const timelineObserver = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
@@ -6059,20 +5418,11 @@ a, button, .project-card, .tech-tag {
                     }
                 });
             }, {
-                threshold: 0.3,
-                rootMargin: '0px 0px -100px 0px'
+                threshold: 0.12,
+                rootMargin: '0px 0px -40px 0px'
             });
-            
-            timelineItems.forEach(item => {
-                timelineObserver.observe(item);
-            });
+            timelineItems.forEach(item => timelineObserver.observe(item));
         }
-
-        // Add intersection observer for animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -6081,122 +5431,66 @@ a, button, .project-card, .tech-tag {
                     entry.target.style.transform = 'translateY(0)';
                 }
             });
-        }, observerOptions);
-
-        // Observe elements for scroll animations
-        document.addEventListener('DOMContentLoaded', function() {
-            // Initialize timeline animations
-            initTimelineAnimations();
-            
-            // Initialize other animations
-            const animateElements = document.querySelectorAll('.metric-card, .tech-category, .contact-item');
-            animateElements.forEach(el => {
-                el.style.opacity = '0';
-                el.style.transform = 'translateY(30px)';
-                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-                observer.observe(el);
-            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
         });
 
-        // Contact form handling
         const contactForm = document.querySelector('.contact-form');
         if (contactForm) {
             contactForm.addEventListener('submit', function(e) {
                 e.preventDefault();
-                
-                // Get form data
                 const formData = new FormData(this);
-                const name = formData.get('name');
-                const email = formData.get('email');
-                const subject = formData.get('subject');
-                const message = formData.get('message');
-                
-                // Create email body
-                const emailBody = `Nombre: ${name}%0D%0AEmail: ${email}%0D%0AAsunto: ${subject}%0D%0A%0D%0AMensaje:%0D%0A${message}`;
-                
-                // Create mailto link
-                const mailtoLink = `mailto:ejara176@gmail.com?subject=Contacto desde Portfolio - ${subject}&body=${emailBody}`;
-                
-                // Open email client
-                window.location.href = mailtoLink;
-                
-                // Show confirmation message
-                const submitBtn = this.querySelector('button[type="submit"]');
-                const originalText = submitBtn.innerHTML;
-                submitBtn.innerHTML = '<i class="fas fa-check"></i> ¡Enviado!';
-                submitBtn.style.background = 'linear-gradient(135deg, #00b894, #00a085)';
-                
-                // Reset after 3 seconds
+                const name = formData.get('name') || '';
+                const email = formData.get('email') || '';
+                const message = formData.get('message') || '';
+                const subject = encodeURIComponent(`Mensaje de ${name} — Portfolio`);
+                const emailBody = encodeURIComponent(
+                    `Nombre: ${name}\nEmail: ${email}\n\nMensaje:\n${message}`
+                );
+                window.location.href = `mailto:ejara176@gmail.com?subject=${subject}&body=${emailBody}`;
+                const submitBtn = this.querySelector('.contact-submit');
+                if (!submitBtn) return;
+                const label = submitBtn.querySelector('span');
+                const originalText = label ? label.textContent : submitBtn.textContent;
+                submitBtn.classList.add('is-sent');
+                if (label) label.textContent = '¡Listo!';
                 setTimeout(() => {
-                    submitBtn.innerHTML = originalText;
-                    submitBtn.style.background = '';
+                    submitBtn.classList.remove('is-sent');
+                    if (label) label.textContent = originalText;
                     this.reset();
-                }, 3000);
+                }, 2800);
             });
         }
 
-        // Global state management for theme
         let currentTheme = localStorage.getItem('portfolio-theme') || document.documentElement.getAttribute('data-theme') || 'light';
 
-        // Initialize theme and language on page load
-        document.addEventListener('DOMContentLoaded', function() {
-            initializeTheme();
-            initializeLanguage(); // From translations.js
-            setupControlsListeners();
-            
-            // Update language button display
-            updateLanguageButtonDisplay();
-            
-            // Show language detection notification (only first time)
-            const isFirstVisit = !localStorage.getItem('portfolio-lang-notified');
-            if (isFirstVisit) {
-                showLanguageNotification();
-                localStorage.setItem('portfolio-lang-notified', 'true');
-            }
-        });
-        
-        // Function to show language detection notification
         function showLanguageNotification() {
             const notification = document.getElementById('langNotification');
             const notificationText = document.getElementById('langNotificationText');
+            if (!notification || !notificationText || !window.getCurrentLang) return;
             const currentLang = window.getCurrentLang();
-            
-            if (notification && notificationText) {
-                // Set notification text based on detected language
-                if (currentLang === 'es') {
-                    notificationText.textContent = '🇪🇸 Idioma español detectado automáticamente';
-                } else {
-                    notificationText.textContent = '🇺🇸 English language detected automatically';
-                }
-                
-                // Show notification
-                notification.style.display = 'flex';
-                
-                // Hide after 4 seconds with animation
+            notificationText.textContent = currentLang === 'es'
+                ? 'Idioma español detectado automáticamente'
+                : 'English language detected automatically';
+            notification.style.display = 'flex';
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
                 setTimeout(() => {
-                    notification.style.animation = 'slideOut 0.3s ease';
-                    setTimeout(() => {
-                        notification.style.display = 'none';
-                        notification.style.animation = 'slideIn 0.3s ease';
-                    }, 300);
-                }, 4000);
-            }
+                    notification.style.display = 'none';
+                    notification.style.animation = 'slideIn 0.3s ease';
+                }, 300);
+            }, 4000);
         }
 
-        // Theme management - Updated for glass header
         function initializeTheme() {
             const themeToggle = document.getElementById('themeToggle');
-            
             if (currentTheme === 'light') {
                 enableLightMode();
-                if (themeToggle) {
-                    themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
-                }
+                if (themeToggle) themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
             } else {
                 enableDarkMode();
-                if (themeToggle) {
-                    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-                }
+                if (themeToggle) themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
             }
         }
 
@@ -6224,87 +5518,72 @@ a, button, .project-card, .tech-tag {
 
         function toggleTheme() {
             const themeToggle = document.getElementById('themeToggle');
-            
             if (currentTheme === 'dark') {
                 currentTheme = 'light';
                 enableLightMode();
-                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                if (themeToggle) themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
             } else {
                 currentTheme = 'dark';
                 enableDarkMode();
-                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                if (themeToggle) themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
             }
-            
             localStorage.setItem('portfolio-theme', currentTheme);
         }
 
-        // Language management functions are now in translations.js
-
         function setupControlsListeners() {
-            // Theme toggle
             const themeToggle = document.getElementById('themeToggle');
-            if (themeToggle) {
-                themeToggle.addEventListener('click', toggleTheme);
-            }
-
-            // Language selector - now handled by translations.js
-            setupLanguageSelector();
-
-            // Settings button
+            if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
+            if (window.setupLanguageSelector) window.setupLanguageSelector();
             const settingsBtn = document.getElementById('settingsBtn');
             if (settingsBtn) {
                 settingsBtn.addEventListener('click', function() {
-                    // Placeholder for settings functionality
                     alert('Settings panel coming soon!');
                 });
             }
-
-            // Smooth scrolling for navigation links
-            const navLinks = document.querySelectorAll('.nav-links a');
-            navLinks.forEach(link => {
-                link.addEventListener('click', function(e) {
-                    const href = this.getAttribute('href');
-                    if (href.startsWith('#')) {
-                        e.preventDefault();
-                        const targetSection = document.querySelector(href);
-                        if (targetSection) {
-                            targetSection.scrollIntoView({
-                                behavior: 'smooth',
-                                block: 'start'
-                            });
-                        }
-                    }
-                });
-            });
         }
 
-        // Initialize on page load
-        document.addEventListener('DOMContentLoaded', function() {
-            // Initialize existing functionality
+        function initAfterPartials() {
+            setupNavBehavior();
             initializeTheme();
-            initializeLanguage();
+            if (window.initializeLanguage) window.initializeLanguage();
             setupControlsListeners();
-            initTimelineAnimations();
+            if (window.updateLanguageButtonDisplay) window.updateLanguageButtonDisplay();
 
-            // Initialize other animations
-            const animateElements = document.querySelectorAll('.metric-card, .tech-category, .contact-item');
-            animateElements.forEach(el => {
+            const isFirstVisit = !localStorage.getItem('portfolio-lang-notified');
+            if (isFirstVisit) {
+                showLanguageNotification();
+                localStorage.setItem('portfolio-lang-notified', 'true');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeTheme();
+            initTimelineAnimations();
+            document.querySelectorAll('.metric-card, .tech-category, .contact-item').forEach(el => {
                 el.style.opacity = '0';
                 el.style.transform = 'translateY(30px)';
                 el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
                 observer.observe(el);
             });
+
+            // Language selector works even before/while header injects
+            if (window.setupLanguageSelector) window.setupLanguageSelector();
+
+            const headerPlaceholder = document.getElementById('header-partial');
+            if (headerPlaceholder && headerPlaceholder.children.length === 0) {
+                document.addEventListener('partialsLoaded', function once() {
+                    document.removeEventListener('partialsLoaded', once);
+                    initAfterPartials();
+                });
+            } else {
+                initAfterPartials();
+            }
         });
     </script>
-    
-    <!-- Translation System -->
-    <script src="static/js/translations.js"></script>
 
-    <!-- Supabase: solo URL + anon/publishable key (nunca service_role en frontend) -->
     <script src="static/js/supabase-config.js"></script>
     <script src="static/js/project-detail-modal.js"></script>
-    <!-- Project Book: carga desde Supabase si está configurado, sino desde static/data/projects.json -->
-    <script src="static/js/project-book.js"></script>
+    <script src="static/js/project-collage.js"></script>
     <script src="static/js/chatbot.js"></script>
     <script src="static/js/effects.js"></script>
 </body>

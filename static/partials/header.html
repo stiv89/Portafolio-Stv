@@ -3,32 +3,44 @@
         <a href="index.html" class="logo">
             <span>ESTEBAN</span>
         </a>
-        <ul class="nav-links">
-            <li><a href="#home" data-section="home" data-es="Inicio" data-en="Home"><i class="fas fa-home"></i><span>Inicio</span></a></li>
-            <li><a href="#projects" data-section="projects" data-es="Mis Proyectos" data-en="My Projects"><i class="fas fa-layer-group"></i><span>Mis Proyectos</span></a></li>
-            <li><a href="#experience" data-section="experience" data-es="Experiencias" data-en="Experience"><i class="fas fa-briefcase"></i><span>Experiencias</span></a></li>
-            <li><a href="#volunteer" data-section="volunteer" data-es="Voluntariados" data-en="Volunteer Work"><i class="fas fa-hand-holding-heart"></i><span>Voluntariados</span></a></li>
-            <li><a href="#certifications" data-section="certifications" data-es="Certificaciones" data-en="Certifications"><i class="fas fa-certificate"></i><span>CERTIFICACIONES</span></a></li>
-            <li><a href="shop/" data-section="shop" data-es="Tienda" data-en="Shop"><i class="fas fa-store"></i><span>Tienda</span></a></li>
-            <li><a href="#contact" data-section="contact" data-es="Contacto" data-en="Contact"><i class="fas fa-envelope"></i><span>Contacto</span></a></li>
-        </ul>
-        <div class="nav-controls">
-            <div class="lang-selector" id="langSelector">
-                <button type="button" class="lang-selector-trigger" id="langSelectorTrigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma">
-                    <i class="fas fa-globe" aria-hidden="true"></i>
-                    <span class="lang-selector-value" id="langSelectorValue">ES</span>
-                    <i class="fas fa-chevron-down lang-selector-chevron" aria-hidden="true"></i>
-                </button>
-                <div class="lang-selector-dropdown" id="langSelectorDropdown" role="listbox" aria-hidden="true">
-                    <button type="button" class="lang-selector-option" data-lang="es" role="option">ES · Español</button>
-                    <button type="button" class="lang-selector-option" data-lang="en" role="option">EN · English</button>
+
+        <div class="nav-panel" id="navPanel">
+            <ul class="nav-links">
+                <li><a href="#home" data-section="home" data-es="Inicio" data-en="Home"><i class="fas fa-home"></i><span>Inicio</span></a></li>
+                <li><a href="#projects" data-section="projects" data-es="Mis Proyectos" data-en="My Projects"><i class="fas fa-layer-group"></i><span>Mis Proyectos</span></a></li>
+                <li><a href="#experience" data-section="experience" data-es="Experiencias" data-en="Experience"><i class="fas fa-briefcase"></i><span>Experiencias</span></a></li>
+                <li><a href="#volunteer" data-section="volunteer" data-es="Voluntariados" data-en="Volunteer Work"><i class="fas fa-hand-holding-heart"></i><span>Voluntariados</span></a></li>
+                <li><a href="#certifications" data-section="certifications" data-es="Certificaciones" data-en="Certifications"><i class="fas fa-certificate"></i><span>Certificaciones</span></a></li>
+                <li><a href="shop/" data-section="shop" data-es="Tienda" data-en="Shop"><i class="fas fa-store"></i><span>Tienda</span></a></li>
+                <li><a href="#contact" data-section="contact" data-es="Contacto" data-en="Contact"><i class="fas fa-envelope"></i><span>Contacto</span></a></li>
+            </ul>
+            <div class="nav-controls">
+                <div class="lang-selector" id="langSelector">
+                    <button type="button" class="lang-selector-trigger" id="langSelectorTrigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma">
+                        <i class="fas fa-globe" aria-hidden="true"></i>
+                        <span class="lang-selector-value" id="langSelectorValue">ES</span>
+                        <i class="fas fa-chevron-down lang-selector-chevron" aria-hidden="true"></i>
+                    </button>
+                    <div class="lang-selector-dropdown" id="langSelectorDropdown" role="listbox" aria-hidden="true">
+                        <button type="button" class="lang-selector-option" data-lang="es" role="option">ES · Español</button>
+                        <button type="button" class="lang-selector-option" data-lang="en" role="option">EN · English</button>
+                    </div>
                 </div>
             </div>
         </div>
+
+        <button type="button" class="nav-burger" id="navBurger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navPanel">
+            <span class="nav-burger-lines" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+        </button>
     </div>
-    <div id="langNotification" style="position: fixed; bottom: 20px; right: 20px; background: linear-gradient(135deg, rgba(166, 255, 77, 0.95), rgba(0, 212, 170, 0.95)); color: #0a0a0a; padding: 12px 20px; border-radius: 12px; font-size: 13px; font-weight: 600; box-shadow: 0 8px 24px rgba(166, 255, 77, 0.3); z-index: 10000; display: none; align-items: center; gap: 10px;">
+    <div class="nav-backdrop" id="navBackdrop" hidden></div>
+    <div id="langNotification" class="lang-notification" style="display: none;">
         <i class="fas fa-globe"></i>
         <span id="langNotificationText"></span>
-        <i class="fas fa-check-circle" style="color: #0a0a0a;"></i>
+        <i class="fas fa-check-circle"></i>
     </div>
 </nav>

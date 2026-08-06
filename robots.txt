@@ -1,3 +1,5 @@
 User-agent: *
-Disallow:
+Disallow: /home.html
+Disallow: /index-landing-backup.html
+Disallow: /base.html
 Sitemap: https://www.estebanjara.com/sitemap.xml

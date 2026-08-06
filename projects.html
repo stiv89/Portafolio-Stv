@@ -608,11 +608,15 @@
                 const links = project.links || {};
                 const hasDemo = links.demo && links.demo !== '#';
                 const hasCode = links.code && links.code !== '#';
+                const caseStudy = project.caseStudy && project.caseStudy !== '#' ? project.caseStudy : '';
                 const demoLinkHtml = hasDemo
                     ? `<a href="${links.demo}" class="project-link demo" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i><span data-es="Demo" data-en="Demo">Demo</span></a>`
                     : '';
                 const codeLinkHtml = hasCode
                     ? `<a href="${links.code}" class="project-link code" target="_blank" rel="noopener"><i class="fab fa-github"></i><span data-es="Código" data-en="Code">Código</span></a>`
+                    : '';
+                const caseStudyHtml = caseStudy
+                    ? `<a href="${caseStudy}" class="project-link code" rel="noopener"><i class="fas fa-images"></i><span data-es="Overview" data-en="Overview">Overview</span></a>`
                     : '';
 
                 const card = document.createElement('div');
@@ -634,6 +638,7 @@
                         </div>
                         <div class="project-links">
                             ${demoLinkHtml}
+                            ${caseStudyHtml}
                             ${codeLinkHtml}
                             <span class="project-link project-link-more"><i class="fas fa-arrow-right"></i> <span data-es="Ver proyecto" data-en="View project">Ver proyecto</span></span>
                         </div>

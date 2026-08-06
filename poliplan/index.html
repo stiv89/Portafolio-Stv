@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PoliPlan — Fotos y overview</title>
+    <meta
+      name="description"
+      content="Overview visual de PoliPlan: horarios FP-UNA, mockups y capturas para compartir."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0c1526;
+        --ink-soft: #3a4660;
+        --ink-mute: #6b7690;
+        --paper: #f3f6fb;
+        --paper-2: #e8eef8;
+        --surface: #ffffff;
+        --navy: #143a7a;
+        --blue: #2b6ef2;
+        --blue-deep: #0b2c6b;
+        --sky: #7eb6ff;
+        --line: rgba(12, 21, 38, 0.1);
+        --glow: rgba(43, 110, 242, 0.18);
+        --radius: 18px;
+        --max: 1080px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: Manrope, system-ui, sans-serif;
+        background:
+          radial-gradient(900px 480px at 12% -8%, rgba(126, 182, 255, 0.35), transparent 55%),
+          radial-gradient(720px 420px at 92% 8%, rgba(20, 58, 122, 0.12), transparent 50%),
+          linear-gradient(180deg, #edf3fc 0%, var(--paper) 28%, #eef2f8 100%);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      a {
+        color: var(--blue);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+
+      .wrap {
+        width: min(var(--max), calc(100% - 2.5rem));
+        margin-inline: auto;
+      }
+
+      /* —— header —— */
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.25rem 0 0.5rem;
+      }
+
+      .brand-mark {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .brand-mark img {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: #000;
+      }
+
+      .brand-mark strong {
+        font-size: 1.05rem;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-mark span {
+        display: block;
+        font-size: 0.78rem;
+        color: var(--ink-mute);
+        font-weight: 500;
+      }
+
+      .top-link {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--navy);
+        text-decoration: none;
+        padding: 0.55rem 0.9rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid var(--line);
+        backdrop-filter: blur(8px);
+        transition: transform 0.2s ease, background 0.2s ease;
+      }
+
+      .top-link:hover {
+        transform: translateY(-1px);
+        background: #fff;
+      }
+
+      /* —— hero —— */
+      .hero {
+        padding: 2.5rem 0 1.5rem;
+      }
+
+      .hero-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--navy);
+        margin: 0 0 1rem;
+      }
+
+      .hero-kicker::before {
+        content: '';
+        width: 0.55rem;
+        height: 0.55rem;
+        border-radius: 999px;
+        background: var(--blue);
+        box-shadow: 0 0 0 4px var(--glow);
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-family: Newsreader, Georgia, serif;
+        font-weight: 600;
+        font-size: clamp(2.35rem, 5.5vw, 3.75rem);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        max-width: 14ch;
+        color: var(--blue-deep);
+      }
+
+      .hero-lead {
+        margin: 1.1rem 0 0;
+        max-width: 36rem;
+        font-size: 1.08rem;
+        color: var(--ink-soft);
+      }
+
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        margin-top: 1.5rem;
+      }
+
+      .meta-row span {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+        padding: 0.4rem 0.75rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.75);
+        border: 1px solid var(--line);
+      }
+
+      .hero-shot {
+        margin-top: 2rem;
+        border-radius: calc(var(--radius) + 6px);
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        box-shadow:
+          0 1px 0 rgba(255, 255, 255, 0.7) inset,
+          0 28px 60px -28px rgba(11, 44, 107, 0.45);
+        transform: translateY(12px);
+        opacity: 0;
+        animation: rise 0.8s ease 0.1s forwards;
+      }
+
+      .hero-shot img {
+        width: 100%;
+      }
+
+      /* —— sections —— */
+      section {
+        padding: 3.25rem 0;
+      }
+
+      .section-head {
+        margin-bottom: 1.5rem;
+        max-width: 36rem;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-family: Newsreader, Georgia, serif;
+        font-size: clamp(1.7rem, 3.2vw, 2.25rem);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--blue-deep);
+      }
+
+      .section-head p {
+        margin: 0.55rem 0 0;
+        color: var(--ink-soft);
+        font-size: 1rem;
+      }
+
+      /* —— about —— */
+      .about-grid {
+        display: grid;
+        gap: 1.5rem;
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: start;
+      }
+
+      .about-copy {
+        font-size: 1.05rem;
+        color: var(--ink-soft);
+      }
+
+      .about-copy p {
+        margin: 0 0 1rem;
+      }
+
+      .facts {
+        display: grid;
+        gap: 0.75rem;
+      }
+
+      .fact {
+        padding: 1rem 1.1rem;
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid var(--line);
+      }
+
+      .fact strong {
+        display: block;
+        font-size: 0.95rem;
+        margin-bottom: 0.2rem;
+        color: var(--ink);
+      }
+
+      .fact span {
+        font-size: 0.88rem;
+        color: var(--ink-mute);
+      }
+
+      /* —— gallery —— */
+      .gallery {
+        display: grid;
+        gap: 1.1rem;
+      }
+
+      .shot {
+        margin: 0;
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.55s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .shot.is-in {
+        opacity: 1;
+        transform: none;
+      }
+
+      .shot:hover {
+        box-shadow: 0 18px 40px -24px rgba(11, 44, 107, 0.4);
+      }
+
+      .shot img {
+        width: 100%;
+        background: #0f172a;
+      }
+
+      .shot figcaption {
+        padding: 0.9rem 1.05rem 1.05rem;
+        display: grid;
+        gap: 0.2rem;
+      }
+
+      .shot figcaption strong {
+        font-size: 0.98rem;
+        letter-spacing: -0.01em;
+      }
+
+      .shot figcaption span {
+        font-size: 0.86rem;
+        color: var(--ink-mute);
+      }
+
+      .gallery-featured {
+        grid-column: 1 / -1;
+      }
+
+      .gallery-2 {
+        display: grid;
+        gap: 1.1rem;
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+
+      .gallery-3 {
+        display: grid;
+        gap: 1.1rem;
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .gallery-phones {
+        display: grid;
+        gap: 1.1rem;
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .gallery-phones.with-note {
+        grid-template-columns: 1fr 2fr;
+        align-items: end;
+      }
+
+      .shot.phone img {
+        object-fit: cover;
+        aspect-ratio: 9 / 16;
+        object-position: top center;
+      }
+
+      /* —— features list —— */
+      .features {
+        display: grid;
+        gap: 0.85rem;
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .feature {
+        padding: 1.15rem 1.2rem;
+        border-radius: var(--radius);
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(232, 238, 248, 0.75));
+        border: 1px solid var(--line);
+      }
+
+      .feature h3 {
+        margin: 0 0 0.35rem;
+        font-size: 1rem;
+        letter-spacing: -0.01em;
+      }
+
+      .feature p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--ink-mute);
+      }
+
+      /* —— assets —— */
+      .assets {
+        display: grid;
+        gap: 1.1rem;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .asset-banner img {
+        width: 100%;
+      }
+
+      /* —— footer —— */
+      .foot {
+        padding: 2rem 0 3rem;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: space-between;
+        align-items: end;
+      }
+
+      .foot p {
+        margin: 0;
+        max-width: 34rem;
+        font-size: 0.86rem;
+        color: var(--ink-mute);
+      }
+
+      .foot a.cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.75rem 1.15rem;
+        border-radius: 999px;
+        background: var(--blue-deep);
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.92rem;
+        text-decoration: none;
+        transition: transform 0.2s ease, background 0.2s ease;
+      }
+
+      .foot a.cta:hover {
+        transform: translateY(-1px);
+        background: var(--navy);
+      }
+
+      @keyframes rise {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @media (max-width: 860px) {
+        .about-grid,
+        .gallery-2,
+        .gallery-3,
+        .gallery-phones,
+        .gallery-phones.with-note,
+        .features,
+        .assets {
+          grid-template-columns: 1fr;
+        }
+
+        .wrap {
+          width: min(var(--max), calc(100% - 1.5rem));
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .hero-shot,
+        .shot {
+          opacity: 1;
+          transform: none;
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <a class="brand-mark" href="https://www.poliplan.app" target="_blank" rel="noopener">
+          <img src="images/poliplan-logo-app-fpuna.png" alt="PoliPlan" width="40" height="40" />
+          <div>
+            <strong>PoliPlan</strong>
+            <span>Fotos · overview</span>
+          </div>
+        </a>
+        <a class="top-link" href="https://www.poliplan.app" target="_blank" rel="noopener">poliplan.app</a>
+      </header>
+
+      <section class="hero">
+        <p class="hero-kicker">App para la FP-UNA</p>
+        <h1>PoliPlan</h1>
+        <p class="hero-lead">
+          Herramienta para armar y consultar horarios de la Facultad Politécnica UNA:
+          materias, secciones, cruces, exámenes y progreso académico en un solo lugar.
+        </p>
+        <div class="meta-row">
+          <span>Gratis para estudiantes</span>
+          <span>San Lorenzo · Oviedo · Villarrica</span>
+          <span>Datos oficiales de la facultad</span>
+          <span>Web · instalable (PWA)</span>
+        </div>
+        <figure class="hero-shot">
+          <img
+            src="images/poliplan-app-horarios-fpuna-portada.webp"
+            alt="Portada PoliPlan: app en laptop y celular"
+            width="1200"
+            height="630"
+          />
+        </figure>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>Qué es</h2>
+          <p>Resumen corto para pasar a alguien que no conoce la app.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>
+              PoliPlan organiza el caos del horario politecnico: en vez de pelear con PDFs
+              y planillas, el estudiante elige carrera y periodo, arma su semana y ve al
+              instante si hay choques entre secciones.
+            </p>
+            <p>
+              También sirve para seguir materias aprobadas, correlativas habilitadas,
+              laboratorios, exámenes y grupos compartidos con compañeros.
+            </p>
+            <p>
+              Es un proyecto independiente. No representa oficialmente a la FP-UNA ni a la UNA.
+            </p>
+          </div>
+          <div class="facts">
+            <div class="fact">
+              <strong>Para quién</strong>
+              <span>Estudiantes de la Facultad Politécnica UNA</span>
+            </div>
+            <div class="fact">
+              <strong>Problema</strong>
+              <span>Horarios en Excel/PDF, cruces tarde, correlativas a mano</span>
+            </div>
+            <div class="fact">
+              <strong>Sitio</strong>
+              <span><a href="https://www.poliplan.app" target="_blank" rel="noopener">www.poliplan.app</a></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>Mockups principales</h2>
+          <p>Composiciones de marca con la interfaz real.</p>
+        </div>
+        <div class="gallery">
+          <figure class="shot gallery-featured">
+            <img
+              src="images/poliplan-generador-horarios-fpuna.webp"
+              alt="Generador de horarios FP-UNA en escritorio"
+              width="1448"
+              height="1086"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Generador de horarios</strong>
+              <span>Vista de escritorio armando el semestre</span>
+            </figcaption>
+          </figure>
+          <div class="gallery-2">
+            <figure class="shot">
+              <img
+                src="images/poliplan-app-escritorio-y-movil.webp"
+                alt="PoliPlan en escritorio y móvil"
+                width="1448"
+                height="1086"
+                loading="lazy"
+              />
+              <figcaption>
+                <strong>Escritorio + móvil</strong>
+                <span>Misma cuenta, misma semana</span>
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <img
+                src="images/poliplan-app-movil-horarios-fpuna.webp"
+                alt="Horario FP-UNA en el celular"
+                width="1122"
+                height="1402"
+                loading="lazy"
+              />
+              <figcaption>
+                <strong>App móvil</strong>
+                <span>Horario del día en el bolsillo</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>Funciones (capturas)</h2>
+          <p>Pantallas concretas de uso diario.</p>
+        </div>
+        <div class="gallery-2">
+          <figure class="shot">
+            <img
+              src="images/poliplan-horario-semanal-fpuna.webp"
+              alt="Grilla de horario semanal"
+              width="1440"
+              height="900"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Horario semanal</strong>
+              <span>Materias, franjas y aulas en grilla</span>
+            </figcaption>
+          </figure>
+          <figure class="shot">
+            <img
+              src="images/poliplan-detectar-cruces-horarios.webp"
+              alt="Detección de cruces de horario"
+              width="1440"
+              height="900"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Detección de cruces</strong>
+              <span>Avisa cuando dos secciones se pisan</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="gallery-2" style="margin-top: 1.1rem">
+          <figure class="shot">
+            <img
+              src="images/poliplan-buscador-materias-fpuna.webp"
+              alt="Buscador de materias FP-UNA"
+              width="1440"
+              height="900"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Buscador de materias</strong>
+              <span>Carrera, periodo y secciones</span>
+            </figcaption>
+          </figure>
+          <figure class="shot">
+            <img
+              src="images/poliplan-sugerencia-laboratorio.webp"
+              alt="Sugerencia de laboratorio"
+              width="1440"
+              height="900"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Laboratorios</strong>
+              <span>Sugerencias y carga de labs</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="gallery-2" style="margin-top: 1.1rem">
+          <figure class="shot">
+            <img
+              src="images/poliplan-proximos-examenes.webp"
+              alt="Próximos exámenes"
+              width="1440"
+              height="900"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Exámenes</strong>
+              <span>Próximos parciales y finales</span>
+            </figcaption>
+          </figure>
+          <figure class="shot">
+            <img
+              src="images/poliplan-malla-curricular-fpuna.webp"
+              alt="Malla curricular FP-UNA"
+              width="1440"
+              height="900"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Malla / progreso</strong>
+              <span>Avance sobre el plan de estudios</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>En el celular</h2>
+          <p>Capturas verticales para stories, WhatsApp o posts.</p>
+        </div>
+        <div class="gallery-phones">
+          <figure class="shot phone">
+            <img
+              src="images/poliplan-horario-fpuna-celular.webp"
+              alt="Horario en celular"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Horario</strong>
+              <span>Día a día</span>
+            </figcaption>
+          </figure>
+          <figure class="shot phone">
+            <img
+              src="images/poliplan-resumen-semanal-celular.webp"
+              alt="Resumen semanal en celular"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Resumen</strong>
+              <span>Semana completa</span>
+            </figcaption>
+          </figure>
+          <figure class="shot phone">
+            <img
+              src="images/poliplan-progreso-academico-celular.webp"
+              alt="Progreso académico en celular"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Progreso</strong>
+              <span>Materias aprobadas</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="gallery-phones with-note" style="margin-top: 1.1rem">
+          <figure class="shot phone">
+            <img
+              src="images/poliplan-examenes-fpuna-celular.webp"
+              alt="Exámenes en celular"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Exámenes</strong>
+              <span>Vista móvil</span>
+            </figcaption>
+          </figure>
+          <div class="feature">
+            <h3>También disponible</h3>
+            <p>
+              Calendario de exámenes, calculadora de notas y grupos compartidos.
+              Abrí
+              <a href="https://www.poliplan.app" target="_blank" rel="noopener">poliplan.app</a>
+              para verlo en vivo.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>Qué incluye</h2>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <h3>Armado de horario</h3>
+            <p>Elegí carrera, periodo, materias y secciones. La semana se dibuja sola.</p>
+          </div>
+          <div class="feature">
+            <h3>Cruces al instante</h3>
+            <p>Si dos clases se superponen, te lo marca antes de inscribirte.</p>
+          </div>
+          <div class="feature">
+            <h3>Correlativas y progreso</h3>
+            <p>Marcá lo aprobado y ves qué podés cursar según la malla.</p>
+          </div>
+          <div class="feature">
+            <h3>Exámenes y labs</h3>
+            <p>Calendario de parciales/finales y gestión de laboratorios.</p>
+          </div>
+          <div class="feature">
+            <h3>Compartir</h3>
+            <p>Mandá un horario o invitá a un grupo con un link.</p>
+          </div>
+          <div class="feature">
+            <h3>Offline / PWA</h3>
+            <p>Se puede instalar como app y seguir consultando sin conexión.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>Banners listos</h2>
+          <p>Imágenes tipo Open Graph / redes (1200×630).</p>
+        </div>
+        <div class="assets">
+          <figure class="shot asset-banner">
+            <img
+              src="images/poliplan-og-horario.png"
+              alt="Banner: te compartieron un horario"
+              width="1200"
+              height="630"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Compartir horario</strong>
+              <span>poliplan-og-horario.png</span>
+            </figcaption>
+          </figure>
+          <figure class="shot asset-banner">
+            <img
+              src="images/poliplan-og-grupo.png"
+              alt="Banner: unite al grupo en PoliPlan"
+              width="1200"
+              height="630"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Grupos</strong>
+              <span>poliplan-og-grupo.png</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <div>
+          <p>
+            PoliPlan es un proyecto independiente y no representa oficialmente a la FP-UNA ni a la UNA.
+          </p>
+        </div>
+        <a class="cta" href="https://www.poliplan.app" target="_blank" rel="noopener">
+          Abrir poliplan.app →
+        </a>
+      </footer>
+    </div>
+
+    <script>
+      const shots = document.querySelectorAll('.shot')
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-in')
+                io.unobserve(entry.target)
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }
+        )
+        shots.forEach((el) => io.observe(el))
+      } else {
+        shots.forEach((el) => el.classList.add('is-in'))
+      }
+    </script>
+  </body>
+</html>

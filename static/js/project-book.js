@@ -269,12 +269,16 @@ class ProjectBook {
         const links = project.links || {};
         const hasDemo = links.demo && links.demo !== '#';
         const hasCode = links.code && links.code !== '#';
+        const caseStudy = project.caseStudy && project.caseStudy !== '#' ? project.caseStudy : '';
 
         const demoLinkHtml = hasDemo
             ? `<a href="${links.demo}" class="project-link demo" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> <span>Demo</span></a>`
             : '';
         const codeLinkHtml = hasCode
             ? `<a href="${links.code}" class="project-link code" target="_blank" rel="noopener"><i class="fab fa-github"></i> <span>${this.currentLang === 'es' ? 'Código' : 'Code'}</span></a>`
+            : '';
+        const caseStudyHtml = caseStudy
+            ? `<a href="${caseStudy}" class="project-link code" rel="noopener"><i class="fas fa-images"></i> <span>${this.currentLang === 'es' ? 'Overview' : 'Overview'}</span></a>`
             : '';
 
         page.innerHTML = `
@@ -295,6 +299,7 @@ class ProjectBook {
                         </div>
                         <div class="project-links">
                             ${demoLinkHtml}
+                            ${caseStudyHtml}
                             ${codeLinkHtml}
                             <button type="button" class="project-link project-link-more" aria-label="${this.currentLang === 'es' ? 'Ver más' : 'View more'}"><i class="fas fa-arrow-right"></i> <span>${this.currentLang === 'es' ? 'Ver proyecto' : 'View project'}</span></button>
                         </div>

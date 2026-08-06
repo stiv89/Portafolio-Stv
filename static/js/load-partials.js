@@ -1,7 +1,6 @@
 /**
  * Carga header y footer desde partials y los inyecta en #header-partial y #footer-partial.
- * En páginas secundarias (ej. projects.html, shop/) reescribe los enlaces a index.html#sección
- * y marca el ítem activo según la página actual.
+ * En páginas secundarias reescribe los enlaces a index.html#sección.
  */
 (function () {
   'use strict';
@@ -36,14 +35,76 @@
     };
   }
 
-  function applyNavForSubpage() {
-    if (isOnIndexPage()) return;
+  function closeMobileNav() {
+    var navbar = document.getElementById('navbar');
+    var burger = document.getElementById('navBurger');
+    var backdrop = document.getElementById('navBackdrop');
+    if (!navbar) return;
+    navbar.classList.remove('is-open');
+    document.body.classList.remove('nav-open');
+    if (burger) {
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', 'Abrir menú');
+    }
+    if (backdrop) backdrop.hidden = true;
+  }
 
+  function openMobileNav() {
+    var navbar = document.getElementById('navbar');
+    var burger = document.getElementById('navBurger');
+    var backdrop = document.getElementById('navBackdrop');
+    if (!navbar) return;
+    navbar.classList.add('is-open');
+    document.body.classList.add('nav-open');
+    if (burger) {
+      burger.setAttribute('aria-expanded', 'true');
+      burger.setAttribute('aria-label', 'Cerrar menú');
+    }
+    if (backdrop) backdrop.hidden = false;
+  }
+
+  function setupMobileNav() {
+    var navbar = document.getElementById('navbar');
+    var burger = document.getElementById('navBurger');
+    var backdrop = document.getElementById('navBackdrop');
+    if (!navbar || !burger || burger.dataset.bound === '1') return;
+    burger.dataset.bound = '1';
+
+    burger.addEventListener('click', function () {
+      if (navbar.classList.contains('is-open')) closeMobileNav();
+      else openMobileNav();
+    });
+
+    if (backdrop) backdrop.addEventListener('click', closeMobileNav);
+
+    navbar.querySelectorAll('.nav-links a').forEach(function (link) {
+      link.addEventListener('click', closeMobileNav);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeMobileNav();
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 860) closeMobileNav();
+    });
+  }
+
+  function applyNavForSubpage() {
     var ctx = getPageContext();
     var logo = document.querySelector('.logo');
+    var navLinks = document.querySelectorAll('.nav-links a[data-section]');
+
+    if (isOnIndexPage()) {
+      navLinks.forEach(function (link) {
+        link.classList.toggle('active', link.getAttribute('data-section') === 'home');
+      });
+      setupMobileNav();
+      return;
+    }
+
     if (logo) logo.setAttribute('href', ctx.indexUrl);
 
-    var navLinks = document.querySelectorAll('.nav-links a[data-section]');
     navLinks.forEach(function (link) {
       var section = link.getAttribute('data-section');
       if (section === 'shop') {
@@ -61,6 +122,8 @@
         navbar.classList.toggle('scrolled', window.scrollY > 50);
       });
     }
+
+    setupMobileNav();
   }
 
   function loadPartials() {

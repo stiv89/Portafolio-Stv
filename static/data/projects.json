@@ -1,23 +1,127 @@
 {
-  "categories": ["DEVELOPMENT", "UX", "MARKETING"],
+  "filters": [
+    "ALL",
+    "Fullstack",
+    "SaaS",
+    "UX/UI",
+    "Marketing",
+    "Mobile"
+  ],
+  "categories": [
+    "DEVELOPMENT",
+    "UX",
+    "MARKETING"
+  ],
+  "stats": {
+    "years": "2022 — 2026"
+  },
   "projects": [
+    {
+      "id": 0,
+      "type": "DEVELOPMENT",
+      "size": "wide",
+      "accent": "#2b6ef2",
+      "tags": [
+        "Fullstack",
+        "SaaS",
+        "Mobile",
+        "UX/UI"
+      ],
+      "title": {
+        "es": "PoliPlan",
+        "en": "PoliPlan"
+      },
+      "category": {
+        "es": "Aplicación Web · PWA",
+        "en": "Web App · PWA"
+      },
+      "description": {
+        "es": "App para armar y consultar horarios de la FP-UNA: materias, secciones, cruces, exámenes y progreso académico en un solo lugar.",
+        "en": "App to build and check FP-UNA schedules: courses, sections, conflicts, exams, and academic progress in one place."
+      },
+      "image": "static/images/projects/DEVELOPMENT/poliplan/cover.webp",
+      "images": [
+        "static/images/projects/DEVELOPMENT/poliplan/cover.webp",
+        "static/images/projects/DEVELOPMENT/poliplan/generator.webp",
+        "static/images/projects/DEVELOPMENT/poliplan/weekly.webp",
+        "static/images/projects/DEVELOPMENT/poliplan/mobile.webp",
+        "static/images/projects/DEVELOPMENT/poliplan/conflicts.webp"
+      ],
+      "technologies": [
+        "JavaScript",
+        "PWA",
+        "Web App",
+        "UX/UI"
+      ],
+      "problem": {
+        "es": "Los horarios de la FP-UNA viven en PDFs y planillas; detectar cruces y seguir correlativas es manual y lento.",
+        "en": "FP-UNA schedules live in PDFs and spreadsheets; spotting conflicts and tracking prerequisites is manual and slow."
+      },
+      "solution": {
+        "es": "Una PWA que arma el semestre, marca choques al instante, muestra malla/progreso y funciona en escritorio y móvil.",
+        "en": "A PWA that builds the semester, flags conflicts instantly, shows curriculum progress, and works on desktop and mobile."
+      },
+      "role": {
+        "es": "Producto, diseño y desarrollo end-to-end",
+        "en": "Product, design, and end-to-end development"
+      },
+      "duration": {
+        "es": "2025 — presente",
+        "en": "2025 — present"
+      },
+      "links": {
+        "demo": "https://www.poliplan.app",
+        "code": "#"
+      },
+      "caseStudy": "poliplan/"
+    },
     {
       "id": 1,
       "type": "DEVELOPMENT",
+      "size": "md",
+      "accent": "#0f766e",
+      "tags": [
+        "Fullstack",
+        "SaaS"
+      ],
       "title": {
-        "es": "Sistema SAAS",
-        "en": "SAAS SYSTEM"
+        "es": "Sistema SaaS",
+        "en": "SaaS System"
       },
       "category": {
         "es": "Aplicación Web",
         "en": "Web Application"
       },
       "description": {
-        "es": "Sistema completo de gestión desarrollado con tecnologías modernas y escalables",
-        "en": "Complete management system built with modern and scalable technologies"
+        "es": "Sistema completo de gestión desarrollado con tecnologías modernas y escalables.",
+        "en": "Complete management system built with modern and scalable technologies."
       },
       "image": "static/images/projects/DEVELOPMENT/project0_image1.png",
-      "technologies": ["Django", "React", "PostgreSQL", "Docker"],
+      "images": [
+        "static/images/projects/DEVELOPMENT/project0_image1.png"
+      ],
+      "technologies": [
+        "Django",
+        "React",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "problem": {
+        "es": "Operaciones dispersas sin una plataforma unificada para gestionar el día a día.",
+        "en": "Scattered operations without a unified platform for day-to-day management."
+      },
+      "solution": {
+        "es": "Backend Django + frontend React con PostgreSQL y deploy containerizado.",
+        "en": "Django backend + React frontend with PostgreSQL and containerized deploy."
+      },
+      "role": {
+        "es": "Full-stack developer",
+        "en": "Full-stack developer"
+      },
+      "duration": {
+        "es": "2024",
+        "en": "2024"
+      },
       "links": {
         "demo": "#",
         "code": "#"
@@ -26,6 +130,12 @@
     {
       "id": 2,
       "type": "UX",
+      "size": "md",
+      "accent": "#7c3aed",
+      "tags": [
+        "UX/UI",
+        "Mobile"
+      ],
       "title": {
         "es": "Diseño de login",
         "en": "Login Design"
@@ -35,11 +145,35 @@
         "en": "UX/UI Design"
       },
       "description": {
-        "es": "Experiencia de usuario moderna y accesible para aplicación móvil",
-        "en": "Modern and accessible user experience for mobile application"
+        "es": "Experiencia de usuario moderna y accesible para aplicación móvil.",
+        "en": "Modern and accessible user experience for mobile application."
       },
       "image": "static/images/projects/UX/project1_image1.png",
-      "technologies": ["Figma", "Adobe XD", "User Research", "Prototyping"],
+      "images": [
+        "static/images/projects/UX/project1_image1.png"
+      ],
+      "technologies": [
+        "Figma",
+        "Adobe XD",
+        "User Research",
+        "Prototyping"
+      ],
+      "problem": {
+        "es": "Flujos de acceso confusos que frenaban el onboarding.",
+        "en": "Confusing access flows that slowed onboarding."
+      },
+      "solution": {
+        "es": "Login limpio, jerarquía clara y microinteracciones pensadas para móvil.",
+        "en": "Clean login, clear hierarchy, and mobile-first microinteractions."
+      },
+      "role": {
+        "es": "UX/UI designer",
+        "en": "UX/UI designer"
+      },
+      "duration": {
+        "es": "2024",
+        "en": "2024"
+      },
       "links": {
         "demo": "#",
         "code": "#"
@@ -48,20 +182,50 @@
     {
       "id": 3,
       "type": "UX",
+      "size": "md",
+      "accent": "#c026d3",
+      "tags": [
+        "UX/UI",
+        "SaaS"
+      ],
       "title": {
-        "es": "Diseño de interfaz plataforma workpy",
-        "en": "Workpy Platform Interface Design"
+        "es": "Workpy",
+        "en": "Workpy"
       },
       "category": {
         "es": "Diseño de Producto",
         "en": "Product Design"
       },
       "description": {
-        "es": "Diseño completo de red social para conseguir trabajo enfocada en conversión y usabilidad",
-        "en": "Complete social network design focused on conversion and usability"
+        "es": "Diseño completo de red social para conseguir trabajo enfocada en conversión y usabilidad.",
+        "en": "Complete social network design focused on conversion and usability."
       },
       "image": "static/images/projects/UX/project1_image2.png",
-      "technologies": ["Sketch", "InVision", "User Testing", "Wireframing"],
+      "images": [
+        "static/images/projects/UX/project1_image2.png"
+      ],
+      "technologies": [
+        "Sketch",
+        "InVision",
+        "User Testing",
+        "Wireframing"
+      ],
+      "problem": {
+        "es": "Buscar trabajo en redes genéricas es ruidoso y poco orientado a resultados.",
+        "en": "Job hunting on generic social apps is noisy and low-signal."
+      },
+      "solution": {
+        "es": "Producto social enfocado en perfiles, matching y flujos de postulación.",
+        "en": "A social product focused on profiles, matching, and application flows."
+      },
+      "role": {
+        "es": "Product designer",
+        "en": "Product designer"
+      },
+      "duration": {
+        "es": "2023 — 2024",
+        "en": "2023 — 2024"
+      },
       "links": {
         "demo": "#",
         "code": "#"
@@ -70,6 +234,12 @@
     {
       "id": 4,
       "type": "UX",
+      "size": "md",
+      "accent": "#0891b2",
+      "tags": [
+        "UX/UI",
+        "SaaS"
+      ],
       "title": {
         "es": "Dashboard Analítico",
         "en": "Analytics Dashboard"
@@ -79,11 +249,36 @@
         "en": "Interface Design"
       },
       "description": {
-        "es": "Panel de control con visualización de datos clara y funcional para plataforma de clínica médica",
-        "en": "Control panel with clear and functional data visualization for medical clinic platform"
+        "es": "Panel de control con visualización de datos clara para plataforma de clínica médica.",
+        "en": "Control panel with clear data visualization for a medical clinic platform."
       },
       "image": "static/images/projects/UX/project2_image2.jpg",
-      "technologies": ["Figma", "Design System", "Data Viz", "Mobile First"],
+      "images": [
+        "static/images/projects/UX/project2_image2.jpg",
+        "static/images/projects/UX/project2_image3.jpg"
+      ],
+      "technologies": [
+        "Figma",
+        "Design System",
+        "Data Viz",
+        "Mobile First"
+      ],
+      "problem": {
+        "es": "Datos clínicos difíciles de escanear en pantallas densas.",
+        "en": "Clinical data that was hard to scan in dense screens."
+      },
+      "solution": {
+        "es": "Dashboard con jerarquía visual, cards y métricas accionables.",
+        "en": "A dashboard with visual hierarchy, cards, and actionable metrics."
+      },
+      "role": {
+        "es": "UI designer",
+        "en": "UI designer"
+      },
+      "duration": {
+        "es": "2024",
+        "en": "2024"
+      },
       "links": {
         "demo": "#",
         "code": "#"
@@ -92,6 +287,12 @@
     {
       "id": 5,
       "type": "UX",
+      "size": "md",
+      "accent": "#ea580c",
+      "tags": [
+        "UX/UI",
+        "Mobile"
+      ],
       "title": {
         "es": "Sistema de Reservas",
         "en": "Booking System"
@@ -101,11 +302,35 @@
         "en": "Digital Experience"
       },
       "description": {
-        "es": "Plataforma intuitiva para reservas con flujo optimizado",
-        "en": "Intuitive booking platform with optimized flow"
+        "es": "Plataforma intuitiva para reservas con flujo optimizado.",
+        "en": "Intuitive booking platform with an optimized flow."
       },
       "image": "static/images/projects/UX/project2_image3.jpg",
-      "technologies": ["Adobe XD", "User Flow", "Prototyping", "Accessibility"],
+      "images": [
+        "static/images/projects/UX/project2_image3.jpg"
+      ],
+      "technologies": [
+        "Adobe XD",
+        "User Flow",
+        "Prototyping",
+        "Accessibility"
+      ],
+      "problem": {
+        "es": "Reservar tomaba demasiados pasos y generaba abandono.",
+        "en": "Booking took too many steps and caused drop-off."
+      },
+      "solution": {
+        "es": "Flujo corto, estados claros y diseño accesible.",
+        "en": "A short flow, clear states, and accessible design."
+      },
+      "role": {
+        "es": "UX designer",
+        "en": "UX designer"
+      },
+      "duration": {
+        "es": "2024",
+        "en": "2024"
+      },
       "links": {
         "demo": "#",
         "code": "#"
@@ -114,20 +339,52 @@
     {
       "id": 6,
       "type": "UX",
+      "size": "md",
+      "accent": "#2563eb",
+      "tags": [
+        "UX/UI",
+        "Mobile"
+      ],
       "title": {
-        "es": "Rediseño Landing Page App Financiera",
-        "en": "Financial App Landing Page Redesign"
+        "es": "Landing App Financiera",
+        "en": "Fintech Landing"
       },
       "category": {
         "es": "Diseño Web",
         "en": "Web Design"
       },
       "description": {
-        "es": "Rediseño completo de página de aterrizaje para aplicación financiera moderna",
-        "en": "Complete landing page redesign for modern financial application"
+        "es": "Rediseño de landing para una aplicación financiera moderna.",
+        "en": "Landing redesign for a modern financial application."
       },
       "image": "static/images/projects/UX/project3_image1.jpg",
-      "technologies": ["Figma", "Motion Design", "iOS Guidelines", "Material Design"],
+      "images": [
+        "static/images/projects/UX/project3_image1.jpg",
+        "static/images/projects/UX/project3_image2.jpg",
+        "static/images/projects/UX/project3_image3.jpg"
+      ],
+      "technologies": [
+        "Figma",
+        "Motion Design",
+        "iOS Guidelines",
+        "Material Design"
+      ],
+      "problem": {
+        "es": "La landing no comunicaba confianza ni el valor del producto.",
+        "en": "The landing failed to communicate trust or product value."
+      },
+      "solution": {
+        "es": "Narrativa visual limpia, secciones claras y CTAs fuertes.",
+        "en": "Clean visual narrative, clear sections, and strong CTAs."
+      },
+      "role": {
+        "es": "UI/UX designer",
+        "en": "UI/UX designer"
+      },
+      "duration": {
+        "es": "2024 — 2025",
+        "en": "2024 — 2025"
+      },
       "links": {
         "demo": "#",
         "code": "#"
@@ -136,20 +393,50 @@
     {
       "id": 7,
       "type": "UX",
+      "size": "md",
+      "accent": "#4f46e5",
+      "tags": [
+        "UX/UI"
+      ],
       "title": {
-        "es": "Rediseño Landing Page App Financiera",
-        "en": "Financial App Landing Page Redesign"
+        "es": "Centro de Ayuda Fintech",
+        "en": "Fintech Help Center"
       },
       "category": {
         "es": "Diseño de Plataforma",
         "en": "Platform Design"
       },
       "description": {
-        "es": "Esta pantalla muestra el rediseño de la pagina del centro de ayuda de la landing page de una aplicación financiera, con un enfoque en mejorar la accesibilidad y la experiencia del usuario",
-        "en": "This screen shows the redesign of the help center page of the landing page of a financial application, with a focus on improving accessibility and user experience"
+        "es": "Rediseño del centro de ayuda enfocado en accesibilidad y encontrar respuestas rápido.",
+        "en": "Help center redesign focused on accessibility and finding answers fast."
       },
       "image": "static/images/projects/UX/project3_image2.jpg",
-      "technologies": ["Sketch", "Usability Testing", "Information Architecture", "Responsive"],
+      "images": [
+        "static/images/projects/UX/project3_image2.jpg",
+        "static/images/projects/UX/project3_image3.jpg"
+      ],
+      "technologies": [
+        "Sketch",
+        "Usability Testing",
+        "Information Architecture",
+        "Responsive"
+      ],
+      "problem": {
+        "es": "Los usuarios no encontraban respuestas sin contactar soporte.",
+        "en": "Users couldn't find answers without contacting support."
+      },
+      "solution": {
+        "es": "Arquitectura de información clara, búsqueda y categorías escaneables.",
+        "en": "Clear information architecture, search, and scannable categories."
+      },
+      "role": {
+        "es": "UX designer",
+        "en": "UX designer"
+      },
+      "duration": {
+        "es": "2025",
+        "en": "2025"
+      },
       "links": {
         "demo": "#",
         "code": "#"
@@ -158,20 +445,49 @@
     {
       "id": 9,
       "type": "MARKETING",
+      "size": "md",
+      "accent": "#f97316",
+      "tags": [
+        "Marketing"
+      ],
       "title": {
-        "es": "Gestión de Redes Sociales",
-        "en": "Social Media Management"
+        "es": "Digita — Redes",
+        "en": "Digita — Social"
       },
       "category": {
         "es": "Marketing Digital",
         "en": "Digital Marketing"
       },
       "description": {
-        "es": "Estrategia completa de gestión de redes sociales para marcas locales, incluyendo creación de contenido, community management y análisis de métricas",
-        "en": "Complete social media management strategy for local brands, including content creation, community management and metrics analysis"
+        "es": "Gestión de redes y contenido para marca digital local.",
+        "en": "Social management and content for a local digital brand."
       },
       "image": "static/images/marketing and design/digitared.png",
-      "technologies": ["Instagram", "Facebook", "Twitter", "Canva", "Hootsuite", "Analytics"],
+      "images": [
+        "static/images/marketing and design/digitared.png"
+      ],
+      "technologies": [
+        "Instagram",
+        "Facebook",
+        "Canva",
+        "Analytics"
+      ],
+      "problem": {
+        "es": "Presencia inconsistente y poco reconocimiento de marca.",
+        "en": "Inconsistent presence and low brand recognition."
+      },
+      "solution": {
+        "es": "Calendario editorial, piezas consistentes y seguimiento de métricas.",
+        "en": "Editorial calendar, consistent assets, and metrics tracking."
+      },
+      "role": {
+        "es": "Community / content",
+        "en": "Community / content"
+      },
+      "duration": {
+        "es": "2023 — 2024",
+        "en": "2023 — 2024"
+      },
       "links": {
         "demo": "#",
         "code": "#"
@@ -180,20 +496,50 @@
     {
       "id": 10,
       "type": "MARKETING",
+      "size": "md",
+      "accent": "#dc2626",
+      "tags": [
+        "Marketing"
+      ],
       "title": {
-        "es": "Diseño de Flyers y Material Publicitario",
-        "en": "Flyers and Advertising Material Design"
+        "es": "Flyers & Print",
+        "en": "Flyers & Print"
       },
       "category": {
         "es": "Diseño Gráfico",
         "en": "Graphic Design"
       },
       "description": {
-        "es": "Diseños creativos de flyers, posters y material publicitario para campañas de marketing offline y eventos",
-        "en": "Creative designs of flyers, posters and advertising material for offline marketing campaigns and events"
+        "es": "Flyers, posters y material publicitario para campañas offline y eventos.",
+        "en": "Flyers, posters, and print assets for offline campaigns and events."
       },
       "image": "static/images/marketing and design/flyers.jpeg",
-      "technologies": ["Adobe Illustrator", "Photoshop", "InDesign", "Branding", "Print Design"],
+      "images": [
+        "static/images/marketing and design/flyers.jpeg",
+        "static/images/marketing and design/flyer.jpeg"
+      ],
+      "technologies": [
+        "Illustrator",
+        "Photoshop",
+        "InDesign",
+        "Branding"
+      ],
+      "problem": {
+        "es": "Piezas que no destacaban en el entorno físico del evento.",
+        "en": "Assets that didn't stand out in physical event environments."
+      },
+      "solution": {
+        "es": "Composiciones fuertes, tipografía expresiva y jerarquía de mensaje.",
+        "en": "Bold compositions, expressive type, and message hierarchy."
+      },
+      "role": {
+        "es": "Diseñador gráfico",
+        "en": "Graphic designer"
+      },
+      "duration": {
+        "es": "2022 — 2024",
+        "en": "2022 — 2024"
+      },
       "links": {
         "demo": "#",
         "code": "#"
@@ -202,43 +548,54 @@
     {
       "id": 11,
       "type": "MARKETING",
+      "size": "md",
+      "accent": "#db2777",
+      "tags": [
+        "Marketing",
+        "UX/UI"
+      ],
       "title": {
-        "es": "Campaña de Branding para Startup",
-        "en": "Branding Campaign for Startup"
+        "es": "Dex Nails Branding",
+        "en": "Dex Nails Branding"
       },
       "category": {
         "es": "Identidad de Marca",
         "en": "Brand Identity"
       },
       "description": {
-        "es": "Desarrollo completo de identidad visual para startup tecnológica, incluyendo logo, paleta de colores y aplicaciones en redes sociales",
-        "en": "Complete visual identity development for tech startup, including logo, color palette and social media applications"
+        "es": "Identidad visual para marca local: logo, paleta y aplicaciones en redes.",
+        "en": "Visual identity for a local brand: logo, palette, and social applications."
       },
       "image": "static/images/marketing and design/dexnailsred.png",
-      "technologies": ["Logo Design", "Brand Guidelines", "Social Media Kit", "Adobe Creative Suite"],
+      "images": [
+        "static/images/marketing and design/dexnailsred.png",
+        "static/images/marketing and design/elenared.png"
+      ],
+      "technologies": [
+        "Logo Design",
+        "Brand Guidelines",
+        "Social Media Kit"
+      ],
+      "problem": {
+        "es": "Marca sin sistema visual coherente entre canales.",
+        "en": "A brand without a coherent visual system across channels."
+      },
+      "solution": {
+        "es": "Kit de marca aplicable a print y redes con reglas simples.",
+        "en": "A brand kit for print and social with simple rules."
+      },
+      "role": {
+        "es": "Brand designer",
+        "en": "Brand designer"
+      },
+      "duration": {
+        "es": "2023",
+        "en": "2023"
+      },
       "links": {
         "demo": "#",
         "code": "#"
       }
     }
-  ],
-  "bookCover": {
-    "title": "PORTAFOLIO",
-    "subtitle": "ESTEBAN JARA",
-    "year": "2025"
-  },
-  "backCover": {
-    "title": {
-      "es": "¿Te gusta lo que ves?",
-      "en": "Do you like what you see?"
-    },
-    "subtitle": {
-      "es": "Hablemos de tu próximo proyecto",
-      "en": "Let's talk about your next project"
-    },
-    "ctaText": {
-      "es": "Contactame",
-      "en": "Contact Me"
-    }
-  }
+  ]
 }
