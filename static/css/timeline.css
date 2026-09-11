@@ -113,6 +113,12 @@
   color: var(--ink-2, #3a3530);
 }
 
+.experience-note {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-3, #7a736a);
+}
+
 .experience-desc {
   margin: 0;
   max-width: 52ch;

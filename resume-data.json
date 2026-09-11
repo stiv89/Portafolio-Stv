@@ -31,6 +31,17 @@
   },
   "experienciaLaboral": [
     {
+      "puesto": "Developer",
+      "empresa": "Digita - digita.com.py",
+      "periodo": "October 2024 - Present",
+      "descripcionAdicional": "Proyecto independiente en equipo",
+      "responsabilidades": [
+        "Desarrollo y mantenimiento de funcionalidades frontend y backend para aplicaciones web.",
+        "Implementación de interfaces de usuario utilizando React, priorizando claridad de interacción y usabilidad.",
+        "Optimización de flujos de usuario y rendimiento de la plataforma."
+      ]
+    },
+    {
       "puesto": "Frontend Developer",
       "empresa": "CABAL PARAGUAY LTDA",
       "periodo": "Ene - May 2025",
