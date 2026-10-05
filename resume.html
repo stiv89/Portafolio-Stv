@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Resume - Esteban Jara</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         * {
             margin: 0;
@@ -113,16 +113,30 @@
         }
 
         .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
             font-size: 12px;
         }
 
         .skill-category {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            width: 48%;
+            margin-bottom: 12px;
+        }
+
+        .skill-category .skill-item {
+            margin: 0 8px 8px 0;
+        }
+
+        .entry,
+        .skills-block,
+        .skills-grid,
+        .certs,
+        .skill-category {
+            break-inside: avoid;
+            page-break-inside: avoid;
         }
 
         .skill-label {
@@ -205,6 +219,11 @@
             background-color: #0052a3;
         }
 
+        body.cv-pending .container,
+        body.cv-pending #export-pdf {
+            visibility: hidden;
+        }
+
         @media print {
             body {
                 background-color: #fff;
@@ -220,7 +239,8 @@
         }
     </style>
 </head>
-<body>
+<body class="cv-pending">
+    <noscript><style>body.cv-pending .container, body.cv-pending #export-pdf { visibility: visible; }</style></noscript>
 
     <div class="container">
         <header>
@@ -229,43 +249,43 @@
         </header>
 
         <section>
-            <div class="section-title">Employment History</div>
+            <div class="section-title" data-es="Experiencia laboral" data-en="Employment History">Employment History</div>
             
             <div class="entry">
                 <div class="entry-header">
-                    <span class="entry-title">Developer</span>
-                    <span class="entry-date">October 2024 - Present</span>
+                    <span class="entry-title" data-es="Desarrollador" data-en="Developer">Developer</span>
+                    <span class="entry-date" data-es="Octubre 2024 - Actualidad" data-en="October 2024 - Present">October 2024 - Present</span>
                 </div>
-                <div class="entry-company">Digita - <a href="https://digita.com.py" target="_blank" rel="noopener noreferrer">digita.com.py</a> <em>(Proyecto independiente en equipo)</em></div>
+                <div class="entry-company">Digita - <a href="https://digita.com.py" target="_blank" rel="noopener noreferrer">digita.com.py</a> <em data-es="(Proyecto independiente en equipo)" data-en="(Independent team project)">(Independent team project)</em></div>
                 <ul class="bullet-list">
-                    <li>Desarrollo y mantenimiento de funcionalidades frontend y backend para aplicaciones web.</li>
-                    <li>Implementación de interfaces de usuario utilizando React, priorizando claridad de interacción y usabilidad.</li>
-                    <li>Optimización de flujos de usuario y rendimiento de la plataforma.</li>
+                    <li data-es="Desarrollo y mantenimiento de funcionalidades frontend y backend para aplicaciones web." data-en="Developed and maintained frontend and backend features for web applications.">Developed and maintained frontend and backend features for web applications.</li>
+                    <li data-es="Implementación de interfaces de usuario utilizando React, priorizando claridad de interacción y usabilidad." data-en="Built user interfaces with React, prioritizing clear interaction and usability.">Built user interfaces with React, prioritizing clear interaction and usability.</li>
+                    <li data-es="Optimización de flujos de usuario y rendimiento de la plataforma." data-en="Optimized user flows and platform performance.">Optimized user flows and platform performance.</li>
                 </ul>
             </div>
 
             <div class="entry">
                 <div class="entry-header">
-                    <span class="entry-title">Frontend Developer</span>
-                    <span class="entry-date">Ene - May 2025</span>
+                    <span class="entry-title" data-es="Desarrollador Frontend" data-en="Frontend Developer">Frontend Developer</span>
+                    <span class="entry-date" data-es="Ene - May 2025" data-en="Jan - May 2025">Jan - May 2025</span>
                 </div>
                 <div class="entry-company">CABAL PARAGUAY LTDA</div>
                 <ul class="bullet-list">
-                    <li>Mantenimiento y monitoreo de sistemas internos utilizados en procesos operativos y financieros.</li>
-                    <li>Procesamiento y validación de datos dentro de aplicaciones web y herramientas internas.</li>
-                    <li>Identificación y resolución de inconsistencias en registros y reportes del sistema.</li>
+                    <li data-es="Mantenimiento y monitoreo de sistemas internos utilizados en procesos operativos y financieros." data-en="Maintained and monitored internal systems used in operational and financial processes.">Maintained and monitored internal systems used in operational and financial processes.</li>
+                    <li data-es="Procesamiento y validación de datos dentro de aplicaciones web y herramientas internas." data-en="Processed and validated data in web applications and internal tools.">Processed and validated data in web applications and internal tools.</li>
+                    <li data-es="Identificación y resolución de inconsistencias en registros y reportes del sistema." data-en="Identified and resolved inconsistencies in system records and reports.">Identified and resolved inconsistencies in system records and reports.</li>
                 </ul>
             </div>
 
             <div class="entry">
                 <div class="entry-header">
-                    <span class="entry-title">Hospitality Team Member — Work & Travel USA</span>
+                    <span class="entry-title" data-es="Equipo de hospitalidad — Work & Travel USA" data-en="Hospitality Team Member — Work & Travel USA">Hospitality Team Member — Work & Travel USA</span>
                     <span class="entry-date">2023 - 2024</span>
                 </div>
                 <div class="entry-company">Hyatt Regency Lake Tahoe - Reno, NV</div>
-                <div class="entry-description">Work and Travel Program</div>
+                <div class="entry-description" data-es="Programa Work and Travel" data-en="Work and Travel Program">Work and Travel Program</div>
                 <ul class="bullet-list">
-                    <li>Trabajé en el área de Food & Beverage durante el programa Work and Travel, rotando y realizando tareas básicas de soporte.</li>
+                    <li data-es="Trabajé en el área de Food & Beverage durante el programa Work and Travel, rotando y realizando tareas básicas de soporte." data-en="Worked in Food & Beverage during the Work and Travel program, rotating through basic support tasks.">Worked in Food & Beverage during the Work and Travel program, rotating through basic support tasks.</li>
                 </ul>
             </div>
 
@@ -273,20 +293,29 @@
         </section>
 
         <section>
-            <div class="section-title">Education</div>
+            <div class="section-title" data-es="Educación" data-en="Education">Education</div>
+
+            <div class="entry">
+                <div class="entry-header">
+                    <span class="entry-title">Computer Engineering</span>
+                    <span class="entry-date" data-es="Agosto 2026 - Actualidad" data-en="August 2026 - Present">August 2026 - Present</span>
+                </div>
+                <div class="entry-company">Wichita State University, Wichita, Kansas</div>
+                <div class="entry-description" data-es="Gané una beca del Estado paraguayo para estudiar un semestre." data-en="Awarded a scholarship from the Paraguayan government to study for one semester.">Awarded a scholarship from the Paraguayan government to study for one semester.</div>
+            </div>
             
             <div class="entry">
                 <div class="entry-header">
                     <span class="entry-title">Computer Engineering</span>
-                    <span class="entry-date">2021-2026</span>
+                    <span class="entry-date" data-es="2021 - Actualidad" data-en="2021 - Present">2021 - Present</span>
                 </div>
                 <div class="entry-company">Universidad Nacional de Asunción, Paraguay</div>
-                <div class="coursework"><span class="coursework-label">Relevant Coursework:</span> Data Structures and Algorithms 3, Frontend, Probability and Statistics, Numerical methods, Databases</div>
+                <div class="coursework"><span class="coursework-label" data-es="Materias relevantes:" data-en="Relevant Coursework:">Relevant Coursework:</span> <span data-es="Estructuras de datos y algoritmos 3, Frontend, Probabilidad y estadística, Métodos numéricos, Bases de datos" data-en="Data Structures and Algorithms 3, Frontend, Probability and Statistics, Numerical methods, Databases">Data Structures and Algorithms 3, Frontend, Probability and Statistics, Numerical methods, Databases</span></div>
             </div>
 
             <div class="entry">
                 <div class="entry-header">
-                    <span class="entry-title">Upper Intermediate English</span>
+                    <span class="entry-title" data-es="Inglés nivel intermedio-alto" data-en="Upper Intermediate English">Upper Intermediate English</span>
                     <span class="entry-date">2019-2020</span>
                 </div>
                 <div class="entry-company">ANGLO (Paraguayan British Cultural Association)</div>
@@ -294,25 +323,25 @@
 
             <div class="entry">
                 <div class="entry-header">
-                    <span class="entry-title">Intermediate level</span>
+                    <span class="entry-title" data-es="Nivel intermedio" data-en="Intermediate level">Intermediate level</span>
                     <span class="entry-date">2018</span>
                 </div>
                 <div class="entry-company">CCPA (Paraguayan American Cultural Center)</div>
             </div>
         </section>
 
-        <section>
-            <div class="section-title">Skills</div>
+        <section class="skills-block">
+            <div class="section-title" data-es="Habilidades" data-en="Skills">Skills</div>
             <div class="skills-grid">
                 <div class="skill-category">
-                    <div class="skill-label">Programming Languages</div>
+                    <div class="skill-label" data-es="Lenguajes de programación" data-en="Programming Languages">Programming Languages</div>
                     <div class="skill-item">Python</div>
                     <div class="skill-item">JavaScript</div>
                     <div class="skill-item">React/Native</div>
                     <div class="skill-item">React</div>
                 </div>
                 <div class="skill-category">
-                    <div class="skill-label">Tools & Frameworks</div>
+                    <div class="skill-label" data-es="Herramientas y frameworks" data-en="Tools & Frameworks">Tools & Frameworks</div>
                     <div class="skill-item">Django</div>
                     <div class="skill-item">Figma</div>
                     <div class="skill-item">Git/GitHub</div>
@@ -321,13 +350,13 @@
                     <div class="skill-item">Postman</div>
                 </div>
                 <div class="skill-category">
-                    <div class="skill-label">Design</div>
+                    <div class="skill-label" data-es="Diseño" data-en="Design">Design</div>
                     <div class="skill-item">UX/UI</div>
                     <div class="skill-item">Design systems</div>
                     <div class="skill-item">User Research & Testing</div>
                 </div>
                 <div class="skill-category">
-                    <div class="skill-label">Additional Skills</div>
+                    <div class="skill-label" data-es="Habilidades adicionales" data-en="Additional Skills">Additional Skills</div>
                     <div class="skill-item">REST APIs</div>
                     <div class="skill-item">Unit Testing</div>
                     <div class="skill-item">Integration Testing</div>
@@ -335,8 +364,8 @@
             </div>
         </section>
 
-        <section>
-            <div class="section-title">Certifications</div>
+        <section class="certs">
+            <div class="section-title" data-es="Certificaciones" data-en="Certifications">Certifications</div>
             <ul class="bullet-list">
                 <li><a href="https://www.coursera.org/account/accomplishments/specialization/CXNR5SHXIY51">Google UX Design (2024)</a></li>
                 <li><a href="https://www.udemy.com/certificate/UC-e5d5a854-d3f0-4dba-8544-fb19a3845a02/">The Complete Full-Stack Web Development Bootcamp 2025</a></li>
@@ -346,17 +375,89 @@
         </section>
     </div>
 
-    <button id="export-pdf">Exportar a PDF</button>
+    <button id="export-pdf" data-es="Exportar a PDF" data-en="Export to PDF">Export to PDF</button>
 
     <script>
+        var US_TIMEZONES = {
+            'America/New_York': 1,
+            'America/Detroit': 1,
+            'America/Chicago': 1,
+            'America/Menominee': 1,
+            'America/Indiana/Indianapolis': 1,
+            'America/Indiana/Knox': 1,
+            'America/Indiana/Marengo': 1,
+            'America/Indiana/Petersburg': 1,
+            'America/Indiana/Tell_City': 1,
+            'America/Indiana/Vevay': 1,
+            'America/Indiana/Vincennes': 1,
+            'America/Indiana/Winamac': 1,
+            'America/Kentucky/Louisville': 1,
+            'America/Kentucky/Monticello': 1,
+            'America/North_Dakota/Beulah': 1,
+            'America/North_Dakota/Center': 1,
+            'America/North_Dakota/New_Salem': 1,
+            'America/Denver': 1,
+            'America/Boise': 1,
+            'America/Phoenix': 1,
+            'America/Los_Angeles': 1,
+            'America/Anchorage': 1,
+            'America/Juneau': 1,
+            'America/Nome': 1,
+            'America/Sitka': 1,
+            'America/Yakutat': 1,
+            'America/Metlakatla': 1,
+            'America/Adak': 1,
+            'Pacific/Honolulu': 1
+        };
+
+        function isUnitedStatesTimezone() {
+            try {
+                var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+                return !!US_TIMEZONES[tz];
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function detectCvLanguage() {
+            var browser = (navigator.language || navigator.userLanguage || '').toLowerCase();
+            var saved = (localStorage.getItem('portfolio-lang') || '').toLowerCase();
+            var speaksEnglish = browser.indexOf('en') === 0;
+            if (isUnitedStatesTimezone() || speaksEnglish || saved === 'en') return 'en';
+            return 'es';
+        }
+
+        function applyCvLanguage(lang) {
+            document.documentElement.lang = lang;
+            document.title = lang === 'en' ? 'Resume - Esteban Jara' : 'CV - Esteban Jara';
+            document.querySelectorAll('[data-es][data-en]').forEach(function (el) {
+                var text = el.getAttribute(lang === 'en' ? 'data-en' : 'data-es');
+                if (text != null) el.textContent = text;
+            });
+            window.__cvLang = lang;
+            document.body.classList.remove('cv-pending');
+        }
+
+        applyCvLanguage(detectCvLanguage());
+
+        if (window.__cvLang !== 'en') {
+            fetch('https://ipapi.co/json/')
+                .then(function (response) { return response.json(); })
+                .then(function (data) {
+                    if (data && data.country_code === 'US') applyCvLanguage('en');
+                })
+                .catch(function () {});
+        }
+
         document.getElementById('export-pdf').addEventListener('click', () => {
             const element = document.querySelector('.container');
             const opt = {
                 margin: 0.5,
-                filename: 'Resume_Esteban_Jara.pdf',
+                filename: window.__cvLang === 'en' ? 'Resume_Esteban_Jara.pdf' : 'CV_Esteban_Jara.pdf',
                 image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2 },
-                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+                html2canvas: { scale: 2, scrollY: 0 },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' },
+                pagebreak: { mode: ['css', 'legacy'], avoid: ['.entry', '.skills-block', '.certs'] }
             };
             html2pdf().set(opt).from(element).save();
         });

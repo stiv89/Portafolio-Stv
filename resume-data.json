@@ -6,9 +6,16 @@
   },
   "educacion": [
     {
+      "institucion": "Wichita State University",
+      "titulo": "Computer Engineering",
+      "periodo": "August 2026 - Present",
+      "ubicacion": "Wichita, Kansas",
+      "descripcion": "Awarded a scholarship from the Paraguayan government to study for one semester."
+    },
+    {
       "institucion": "Universidad Nacional de Asunción",
       "titulo": "Computer Engineering",
-      "periodo": "2021-2026",
+      "periodo": "2021 - Present",
       "ubicacion": "Paraguay",
       "cursosRelevantes": "Data Structures and Algorithms 3, Frontend, Probability and Statistics, Numerical methods, Databases"
     },
