@@ -1,42 +1,45 @@
 {
   "nombre": "Esteban Jara",
+  "titulo": "Software Developer | Backend & Product Engineering",
+  "perfil": "Desarrollador de software con enfoque en backend y experiencia en frontend, plataformas SaaS y desarrollo de productos digitales.",
   "contacto": {
     "email": "ejara176@gmail.com",
-    "telefono": "(595) 971 528 690"
+    "telefono": "(595) 971 528 690",
+    "web": "estebanjara.com"
   },
   "educacion": [
     {
-      "institucion": "Wichita State University",
-      "titulo": "Computer Engineering",
-      "periodo": "August 2026 - Present",
-      "ubicacion": "Wichita, Kansas",
-      "descripcion": "Awarded a scholarship from the Paraguayan government to study for one semester."
+      "institucion": "Wichita State University (Exchange)",
+      "titulo": "Intercambio académico internacional — BECAL",
+      "periodo": "Agosto – Diciembre 2026",
+      "ubicacion": "Estados Unidos"
     },
     {
       "institucion": "Universidad Nacional de Asunción",
-      "titulo": "Computer Engineering",
-      "periodo": "2021 - Present",
-      "ubicacion": "Paraguay",
-      "cursosRelevantes": "Data Structures and Algorithms 3, Frontend, Probability and Statistics, Numerical methods, Databases"
-    },
-    {
-      "institucion": "ANGLO (Paraguayan British Cultural Association)",
-      "titulo": "Upper Intermediate English",
-      "periodo": "2019-2020"
-    },
-    {
-      "institucion": "CCPA (Paraguayan American Cultural Center)",
-      "titulo": "Intermediate level",
-      "periodo": "2018"
+      "titulo": "Ingeniería en Informática",
+      "periodo": "2021 - Actualidad",
+      "ubicacion": "Paraguay"
     }
   ],
   "habilidades": {
-    "lenguajes": ["Python", "JavaScript", "React/Native", "React", "Django", "Flask"],
-    "herramientas": ["Django", "Figma", "Git/GitHub", "Notion", "Trello", "MySQL", "Postman", "jQuery", "AWS (EC2, ECS, S3, RDS)", "GCP", "Zapier"],
-    "diseno": ["UX/UI", "Design systems", "User Research & Testing"],
-    "adicionales": ["REST APIs", "Unit Testing", "Integration Testing", "Zope", "Five9"]
+    "backend": ["Python", "Django", "Java", "REST APIs", "PostgreSQL", "SQL"],
+    "frontend": ["JavaScript", "TypeScript", "React", "React Native", "Next.js", "HTML / CSS"],
+    "herramientas": ["Git / GitHub", "Docker", "Supabase", "Figma", "UX/UI", "Design Systems"]
   },
   "experienciaLaboral": [
+    {
+      "puesto": "Fundador y Desarrollador Full Stack",
+      "empresa": "PoliPlan",
+      "web": "poliplan.app",
+      "periodo": "Enero 2026 - Actualidad",
+      "descripcionAdicional": "Proyecto independiente",
+      "responsabilidades": [
+        "Desarrollo de una plataforma web progresiva (PWA) de planificación académica para estudiantes universitarios.",
+        "Implementación de autenticación, sincronización en la nube, persistencia de datos y funcionamiento offline.",
+        "Desarrollo de funcionalidades para la importación de horarios y gestión de grupos de estudiantes.",
+        "Gestión del producto, despliegue y mejora continua a partir del feedback de los usuarios."
+      ]
+    },
     {
       "puesto": "Developer",
       "empresa": "Digita - digita.com.py",
@@ -49,22 +52,22 @@
       ]
     },
     {
-      "puesto": "Frontend Developer",
+      "puesto": "Desarrollador Frontend",
       "empresa": "CABAL PARAGUAY LTDA",
+      "web": "cabal.coop.py",
       "periodo": "Ene - May 2025",
       "responsabilidades": [
-        "Mantenimiento y monitoreo de sistemas internos utilizados en procesos operativos y financieros.",
-        "Procesamiento y validación de datos dentro de aplicaciones web y herramientas internas.",
-        "Identificación y resolución de inconsistencias en registros y reportes del sistema."
+        "Mantenimiento y optimización de aplicaciones financieras multi-tenant desarrolladas con React.",
+        "Implementación de funcionalidades, mejoras y resolución de errores.",
+        "Mantenimiento de integraciones entre aplicaciones web y móviles mediante WebViews."
       ]
     },
     {
-      "puesto": "Hospitality Team Member — Work & Travel USA",
-      "empresa": "Hyatt Regency Lake Tahoe - Reno, NV",
+      "puesto": "Intern",
+      "empresa": "Hyatt Regency Lake Tahoe - Estados Unidos",
       "periodo": "2023 - 2024",
-      "descripcionAdicional": "Work & Travel USA",
       "responsabilidades": [
-        "Trabajé en el área de Food & Beverage durante el programa Work and Travel, rotando y realizando tareas básicas de soporte."
+        "Trabajé en las áreas de Food & Beverage durante el programa Work and Travel, realizando rotaciones y tareas básicas de soporte."
       ]
     }
   ],
@@ -74,7 +77,15 @@
       "ano": "2024"
     },
     {
-      "nombre": "The Complete 2025 Web Development Bootcamp",
+      "nombre": "The Complete Full-Stack Web Development Bootcamp 2025",
+      "ano": "2025"
+    },
+    {
+      "nombre": "EF SET English Certificate 68/100 (C1 Advanced)",
+      "ano": "2025"
+    },
+    {
+      "nombre": "Programming Foundations with JavaScript, HTML and CSS - Duke University",
       "ano": "2025"
     }
   ]

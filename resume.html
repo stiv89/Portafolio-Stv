@@ -42,6 +42,13 @@
             margin-bottom: 8px;
         }
 
+        .headline {
+            font-size: 13px;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 6px;
+        }
+
         .contact-info {
             font-size: 12px;
             color: #555;
@@ -122,8 +129,14 @@
         .skill-category {
             display: flex;
             flex-wrap: wrap;
-            width: 48%;
+            width: 32%;
             margin-bottom: 12px;
+        }
+
+        @media (max-width: 640px) {
+            .skill-category {
+                width: 100%;
+            }
         }
 
         .skill-category .skill-item {
@@ -245,12 +258,32 @@
     <div class="container">
         <header>
             <div class="name">Esteban Jara</div>
+            <div class="headline" data-es="Desarrollador de software | Backend y producto" data-en="Software Developer | Backend & Product Engineering">Software Developer | Backend & Product Engineering</div>
             <div class="contact-info">Paraguay, (595) 971 528 690, <a href="https://estebanjara.com">estebanjara.com</a>, ejara176@gmail.com</div>
         </header>
 
         <section>
+            <div class="section-title" data-es="Perfil" data-en="Profile">Profile</div>
+            <p class="profile-text" data-es="Desarrollador de software con enfoque en backend y experiencia en frontend, plataformas SaaS y desarrollo de productos digitales." data-en="Software developer focused on backend, with experience in frontend, SaaS platforms, and digital product development.">Software developer focused on backend, with experience in frontend, SaaS platforms, and digital product development.</p>
+        </section>
+
+        <section>
             <div class="section-title" data-es="Experiencia laboral" data-en="Employment History">Employment History</div>
-            
+
+            <div class="entry">
+                <div class="entry-header">
+                    <span class="entry-title" data-es="Fundador y Desarrollador Full Stack | PoliPlan" data-en="Founder and Full Stack Developer | PoliPlan">Founder and Full Stack Developer | PoliPlan</span>
+                    <span class="entry-date" data-es="Enero 2026 - Actualidad" data-en="January 2026 - Present">January 2026 - Present</span>
+                </div>
+                <div class="entry-company"><span data-es="Proyecto independiente" data-en="Independent project">Independent project</span> · <a href="https://poliplan.app" target="_blank" rel="noopener noreferrer">poliplan.app</a></div>
+                <ul class="bullet-list">
+                    <li data-es="Desarrollo de una plataforma web progresiva (PWA) de planificación académica para estudiantes universitarios." data-en="Built a progressive web app (PWA) for academic planning aimed at university students.">Built a progressive web app (PWA) for academic planning aimed at university students.</li>
+                    <li data-es="Implementación de autenticación, sincronización en la nube, persistencia de datos y funcionamiento offline." data-en="Implemented authentication, cloud sync, data persistence, and offline support.">Implemented authentication, cloud sync, data persistence, and offline support.</li>
+                    <li data-es="Desarrollo de funcionalidades para la importación de horarios y gestión de grupos de estudiantes." data-en="Built features for schedule import and student group management.">Built features for schedule import and student group management.</li>
+                    <li data-es="Gestión del producto, despliegue y mejora continua a partir del feedback de los usuarios." data-en="Owned the product, deployment, and continuous improvement from user feedback.">Owned the product, deployment, and continuous improvement from user feedback.</li>
+                </ul>
+            </div>
+
             <div class="entry">
                 <div class="entry-header">
                     <span class="entry-title" data-es="Desarrollador" data-en="Developer">Developer</span>
@@ -269,23 +302,22 @@
                     <span class="entry-title" data-es="Desarrollador Frontend" data-en="Frontend Developer">Frontend Developer</span>
                     <span class="entry-date" data-es="Ene - May 2025" data-en="Jan - May 2025">Jan - May 2025</span>
                 </div>
-                <div class="entry-company">CABAL PARAGUAY LTDA</div>
+                <div class="entry-company">CABAL PARAGUAY LTDA — <a href="https://www.cabal.coop.py/" target="_blank" rel="noopener noreferrer">cabal.coop.py</a></div>
                 <ul class="bullet-list">
-                    <li data-es="Mantenimiento y monitoreo de sistemas internos utilizados en procesos operativos y financieros." data-en="Maintained and monitored internal systems used in operational and financial processes.">Maintained and monitored internal systems used in operational and financial processes.</li>
-                    <li data-es="Procesamiento y validación de datos dentro de aplicaciones web y herramientas internas." data-en="Processed and validated data in web applications and internal tools.">Processed and validated data in web applications and internal tools.</li>
-                    <li data-es="Identificación y resolución de inconsistencias en registros y reportes del sistema." data-en="Identified and resolved inconsistencies in system records and reports.">Identified and resolved inconsistencies in system records and reports.</li>
+                    <li data-es="Mantenimiento y optimización de aplicaciones financieras multi-tenant desarrolladas con React." data-en="Maintained and optimized multi-tenant financial applications built with React.">Maintained and optimized multi-tenant financial applications built with React.</li>
+                    <li data-es="Implementación de funcionalidades, mejoras y resolución de errores." data-en="Implemented features, improvements, and bug fixes.">Implemented features, improvements, and bug fixes.</li>
+                    <li data-es="Mantenimiento de integraciones entre aplicaciones web y móviles mediante WebViews." data-en="Maintained integrations between web and mobile apps through WebViews.">Maintained integrations between web and mobile apps through WebViews.</li>
                 </ul>
             </div>
 
             <div class="entry">
                 <div class="entry-header">
-                    <span class="entry-title" data-es="Equipo de hospitalidad — Work & Travel USA" data-en="Hospitality Team Member — Work & Travel USA">Hospitality Team Member — Work & Travel USA</span>
+                    <span class="entry-title" data-es="Pasante" data-en="Intern">Intern</span>
                     <span class="entry-date">2023 - 2024</span>
                 </div>
-                <div class="entry-company">Hyatt Regency Lake Tahoe - Reno, NV</div>
-                <div class="entry-description" data-es="Programa Work and Travel" data-en="Work and Travel Program">Work and Travel Program</div>
+                <div class="entry-company" data-es="Hyatt Regency Lake Tahoe - Estados Unidos" data-en="Hyatt Regency Lake Tahoe - United States">Hyatt Regency Lake Tahoe - United States</div>
                 <ul class="bullet-list">
-                    <li data-es="Trabajé en el área de Food & Beverage durante el programa Work and Travel, rotando y realizando tareas básicas de soporte." data-en="Worked in Food & Beverage during the Work and Travel program, rotating through basic support tasks.">Worked in Food & Beverage during the Work and Travel program, rotating through basic support tasks.</li>
+                    <li data-es="Trabajé en las áreas de Food & Beverage durante el programa Work and Travel, realizando rotaciones y tareas básicas de soporte." data-en="Worked in Food & Beverage during the Work and Travel program, rotating through basic support tasks.">Worked in Food & Beverage during the Work and Travel program, rotating through basic support tasks.</li>
                 </ul>
             </div>
 
@@ -297,36 +329,18 @@
 
             <div class="entry">
                 <div class="entry-header">
-                    <span class="entry-title">Computer Engineering</span>
-                    <span class="entry-date" data-es="Agosto 2026 - Actualidad" data-en="August 2026 - Present">August 2026 - Present</span>
+                    <span class="entry-title" data-es="Intercambio académico internacional — BECAL" data-en="International academic exchange — BECAL">International academic exchange — BECAL</span>
+                    <span class="entry-date" data-es="Agosto – Diciembre 2026" data-en="August – December 2026">August – December 2026</span>
                 </div>
-                <div class="entry-company">Wichita State University, Wichita, Kansas</div>
-                <div class="entry-description" data-es="Gané una beca del Estado paraguayo para estudiar un semestre." data-en="Awarded a scholarship from the Paraguayan government to study for one semester.">Awarded a scholarship from the Paraguayan government to study for one semester.</div>
+                <div class="entry-company" data-es="Wichita State University (Exchange), Estados Unidos" data-en="Wichita State University (Exchange), United States">Wichita State University (Exchange), United States</div>
             </div>
             
             <div class="entry">
                 <div class="entry-header">
-                    <span class="entry-title">Computer Engineering</span>
+                    <span class="entry-title" data-es="Ingeniería en Informática" data-en="Computer Engineering">Computer Engineering</span>
                     <span class="entry-date" data-es="2021 - Actualidad" data-en="2021 - Present">2021 - Present</span>
                 </div>
                 <div class="entry-company">Universidad Nacional de Asunción, Paraguay</div>
-                <div class="coursework"><span class="coursework-label" data-es="Materias relevantes:" data-en="Relevant Coursework:">Relevant Coursework:</span> <span data-es="Estructuras de datos y algoritmos 3, Frontend, Probabilidad y estadística, Métodos numéricos, Bases de datos" data-en="Data Structures and Algorithms 3, Frontend, Probability and Statistics, Numerical methods, Databases">Data Structures and Algorithms 3, Frontend, Probability and Statistics, Numerical methods, Databases</span></div>
-            </div>
-
-            <div class="entry">
-                <div class="entry-header">
-                    <span class="entry-title" data-es="Inglés nivel intermedio-alto" data-en="Upper Intermediate English">Upper Intermediate English</span>
-                    <span class="entry-date">2019-2020</span>
-                </div>
-                <div class="entry-company">ANGLO (Paraguayan British Cultural Association)</div>
-            </div>
-
-            <div class="entry">
-                <div class="entry-header">
-                    <span class="entry-title" data-es="Nivel intermedio" data-en="Intermediate level">Intermediate level</span>
-                    <span class="entry-date">2018</span>
-                </div>
-                <div class="entry-company">CCPA (Paraguayan American Cultural Center)</div>
             </div>
         </section>
 
@@ -334,32 +348,31 @@
             <div class="section-title" data-es="Habilidades" data-en="Skills">Skills</div>
             <div class="skills-grid">
                 <div class="skill-category">
-                    <div class="skill-label" data-es="Lenguajes de programación" data-en="Programming Languages">Programming Languages</div>
+                    <div class="skill-label" data-es="Backend" data-en="Backend">Backend</div>
                     <div class="skill-item">Python</div>
-                    <div class="skill-item">JavaScript</div>
-                    <div class="skill-item">React/Native</div>
-                    <div class="skill-item">React</div>
-                </div>
-                <div class="skill-category">
-                    <div class="skill-label" data-es="Herramientas y frameworks" data-en="Tools & Frameworks">Tools & Frameworks</div>
                     <div class="skill-item">Django</div>
-                    <div class="skill-item">Figma</div>
-                    <div class="skill-item">Git/GitHub</div>
-                    <div class="skill-item">Notion</div>
-                    <div class="skill-item">Trello</div>
-                    <div class="skill-item">Postman</div>
-                </div>
-                <div class="skill-category">
-                    <div class="skill-label" data-es="Diseño" data-en="Design">Design</div>
-                    <div class="skill-item">UX/UI</div>
-                    <div class="skill-item">Design systems</div>
-                    <div class="skill-item">User Research & Testing</div>
-                </div>
-                <div class="skill-category">
-                    <div class="skill-label" data-es="Habilidades adicionales" data-en="Additional Skills">Additional Skills</div>
+                    <div class="skill-item">Java</div>
                     <div class="skill-item">REST APIs</div>
-                    <div class="skill-item">Unit Testing</div>
-                    <div class="skill-item">Integration Testing</div>
+                    <div class="skill-item">PostgreSQL</div>
+                    <div class="skill-item">SQL</div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-label" data-es="Frontend" data-en="Frontend">Frontend</div>
+                    <div class="skill-item">JavaScript</div>
+                    <div class="skill-item">TypeScript</div>
+                    <div class="skill-item">React</div>
+                    <div class="skill-item">React Native</div>
+                    <div class="skill-item">Next.js</div>
+                    <div class="skill-item">HTML / CSS</div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-label" data-es="Herramientas y diseño" data-en="Tools & Design">Tools & Design</div>
+                    <div class="skill-item">Git / GitHub</div>
+                    <div class="skill-item">Docker</div>
+                    <div class="skill-item">Supabase</div>
+                    <div class="skill-item">Figma</div>
+                    <div class="skill-item">UX/UI</div>
+                    <div class="skill-item">Design Systems</div>
                 </div>
             </div>
         </section>
